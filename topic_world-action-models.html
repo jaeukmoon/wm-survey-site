@@ -148,7 +148,7 @@ article.dd{padding:22px 18px}
 <main>
   <p class="sum muted">🗄 레거시 주제 — 2026-12-12부터 추가 수집과 요약을 멈췄습니다. 기존 카드는 그대로 보존됩니다. 다시 켜려면 topics.json에서 status를 active로 바꿉니다.</p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">1169</span></button><button class="chip" onclick="filterGroup('WM',this)">WM<span class="n">79</span></button><button class="chip" onclick="filterGroup('WAM',this)">WAM<span class="n">471</span></button><button class="chip" onclick="filterGroup('VLA',this)">VLA<span class="n">407</span></button><button class="chip" onclick="filterGroup('기타',this)">기타<span class="n">212</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">1169</span></button><button class="chip" data-g="WM" onclick="filterGroup(this.dataset.g,this)">WM<span class="n">79</span></button><button class="chip" data-g="WAM" onclick="filterGroup(this.dataset.g,this)">WAM<span class="n">471</span></button><button class="chip" data-g="VLA" onclick="filterGroup(this.dataset.g,this)">VLA<span class="n">407</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">212</span></button></div>
   <section>
     <h2 class="date">2026-12-02 · 9편</h2>
     <article class="card" data-group="WAM">
@@ -13687,7 +13687,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-12 12:15 · WM_surveybot</footer>
+<footer>built 2026-12-12 12:34 · WM_surveybot</footer>
 <button id="qtab" onclick="qToggle()">❓ 질문</button>
 <aside id="qdrawer" hidden>
   <div style="display:flex;justify-content:space-between;align-items:center">

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WM / VLA Survey</title>
+<style>
+:root{--panel:#fff;--ink:#1a1f2e;--mut:#6b7280;--line:#e6e8ee;--accent:#3b5bdb}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;color:var(--ink);background:#f4f6fb}
+header{background:linear-gradient(135deg,#0b1020,#1e293b);color:#fff;padding:26px 20px}
+header .wrap{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header h1{margin:0 0 6px;font-size:24px;letter-spacing:-.3px}
+header h1 a{color:#fff;text-decoration:none}
+header p{margin:0;color:#aab3c5;font-size:13px}
+header p a{color:#9db4ff}
+.nav{display:flex;gap:10px}
+.btn{display:inline-block;padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:700;text-decoration:none;cursor:pointer;border:0}
+.btn.primary{background:#3b5bdb;color:#fff}
+.btn.primary:hover{background:#4c6ef5}
+.btn.ghost{background:rgba(255,255,255,.12);color:#e7ecf5;border:1px solid rgba(255,255,255,.25)}
+.btn.ghost:hover{background:rgba(255,255,255,.2)}
+#upd-status{font-size:12px;color:#ffdeb0;margin-top:6px;min-height:14px}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 64px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mut);font-size:13px;font-weight:700;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip .n{opacity:.65;font-weight:600;margin-left:4px;font-size:11.5px}
+h2.date{font-size:15px;color:var(--mut);font-weight:600;margin:30px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.card{display:grid;grid-template-columns:340px 1fr;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card.big{border-left:4px solid #e03131}
+.card.pending{border-left:4px solid #f59f00;background:#fffdf5}
+.card .L{min-width:0}
+.card h3{margin:0 0 8px;font-size:16px;line-height:1.35}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--accent);text-decoration:underline}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.badge{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:#eef1f7;color:#374151}
+.badge.org{background:#ffe3e3;color:#c92a2a}
+.badge.conf{background:#e7f5ff;color:#1971c2}
+.badge.arxiv{background:#f1f3f5;color:#495057}
+.badge.up{background:#fff4e6;color:#e8590c}
+.badge.bw{background:#fff3bf;color:#9a6700}
+.badge.pri{font-weight:800;letter-spacing:.2px;cursor:help;border:1px solid transparent}
+.badge.pri.gA{background:#12b886;color:#fff}
+.badge.pri.gB{background:#40c057;color:#fff}
+.badge.pri.gC{background:#fab005;color:#3d2c00}
+.badge.pri.gD{background:#fd7e14;color:#fff}
+.badge.pri.gE{background:#e9ecef;color:#868e96}
+.badge.rig{background:#eef2ff;color:#3b4a8a;font-weight:700;cursor:help;border:1px solid #dbe1f5}
+.badge.rig.dd{background:#e6fcf5;color:#0b7285;border-color:#63e6be}
+.R{min-width:0}
+.sum{margin:0 0 10px;font-size:14px;color:#374151;line-height:1.6}
+.muted{color:#9aa3b2;font-style:italic}
+.f{font-size:13px;color:#4b5563;display:flex;gap:8px;align-items:baseline;margin:6px 0}
+.lbl{flex:0 0 56px;color:#94a3b8;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.pm{margin:0;padding-left:18px;line-height:1.55}
+.pm.plus li::marker{content:"+ ";color:#2b8a3e;font-weight:700}
+.pm.minus li::marker{content:"− ";color:#c92a2a;font-weight:700}
+.catv{font-weight:600;padding:1px 8px;border-radius:6px}
+.catv.catknown{background:#ebfbee;color:#2b8a3e}
+.catv.catnew{background:#fff4e6;color:#e8590c}
+.f.col{flex-direction:column;align-items:stretch;gap:5px}
+.cmps{display:flex;flex-wrap:wrap;gap:5px}
+.cmp{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#3b4ba8;border:1px solid #dfe3fb}
+.scoretab{border-collapse:collapse;width:100%;font-size:12px;margin-top:2px}
+.scoretab th,.scoretab td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.scoretab th{background:#f1f3f9;color:#475569;font-weight:700;font-size:11px}
+.scoretab td.mt{color:#64748b;white-space:nowrap}
+.scoretab td.me{font-weight:800;color:#2b8a3e;white-space:nowrap}
+.scoretab .note{color:#9aa3b2;font-size:10.5px}
+.fig{max-width:100%;max-height:200px;object-fit:contain;border-radius:10px;border:1px solid var(--line);margin:10px 0 0;background:#fff}
+.meta{font-size:12px;color:var(--mut)}
+.meta a{color:var(--accent);text-decoration:none}.meta a:hover{text-decoration:underline}
+.empty{color:var(--mut);font-size:14px;padding:30px 0}
+footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:12px}
+.dd-list{list-style:none;padding:0}
+.dd-list li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:10px 0}
+.dd-list a{font-size:16px;font-weight:700;color:var(--ink);text-decoration:none}
+.dd-list a:hover{color:var(--accent)}
+.dd-list .src{font-size:12px;color:var(--mut);margin-top:4px}
+article.dd{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px 34px;line-height:1.7;font-size:15px}
+article.dd img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+article.dd pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overflow-x:auto;font-size:13px}
+article.dd code{background:#eef1f7;padding:1px 5px;border-radius:4px;font-size:13px}
+article.dd pre code{background:none;padding:0}
+article.dd table{border-collapse:collapse;width:100%;font-size:13.5px}
+article.dd th,article.dd td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+article.dd th{background:#f1f3f9}
+article.dd blockquote{border-left:4px solid #c5cae9;margin:10px 0;padding:4px 14px;color:#4b5563;background:#f8f9ff}
+@media(max-width:760px){
+.card{grid-template-columns:1fr;gap:10px}
+header .wrap{flex-direction:column;align-items:stretch;min-width:0}
+.nav{width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;padding-bottom:4px;scrollbar-width:thin}
+.nav .btn{flex:0 0 auto;white-space:nowrap}
+main{padding:18px 14px 56px}
+article.dd{padding:22px 18px}
+}
+</style><style>
+#qtab{position:fixed;right:0;top:45%;z-index:60;writing-mode:vertical-rl;padding:14px 9px;border:1px solid var(--line);border-right:none;border-radius:10px 0 0 10px;background:#3b5bdb;color:#fff;font-weight:700;cursor:pointer;font-size:13px;letter-spacing:2px}
+#qtab:hover{background:#4c6ef5}
+#qdrawer{position:fixed;right:0;top:0;height:100%;width:360px;max-width:92vw;z-index:70;background:var(--panel,#fff);border-left:1px solid var(--line);box-shadow:-4px 0 18px rgba(16,24,40,.14);padding:18px;overflow-y:auto;font-size:13.5px;box-sizing:border-box}
+#qdrawer h3{margin:0;font-size:15px}
+#qdrawer .qx{border:none;background:none;font-size:16px;cursor:pointer;color:#64748b}
+#qdrawer .qhint{color:#64748b;font-size:12px;margin:8px 0 10px}
+#qselbox{background:#f8f9ff;border:1px solid #dbe1f5;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:12px}
+#qselbox .qsellbl{font-weight:700;color:#3b4a8a;margin-right:6px}
+#qselbox button{float:right;border:none;background:none;color:#94a3b8;cursor:pointer;font-size:11px}
+#qtext{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:9px;font-size:13.5px;font-family:inherit;resize:vertical}
+#qsave{width:100%;margin-top:8px;padding:9px;border:none;border-radius:8px;background:#3b5bdb;color:#fff;font-weight:700;cursor:pointer}
+#qsave:hover{background:#4c6ef5}
+#qmsg{font-size:12px;color:#2b8a3e;margin:7px 0;min-height:16px}
+.qlisthead{font-weight:700;font-size:12.5px;color:#475569;margin:14px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+#qlist{list-style:none;margin:0;padding:0}
+#qlist li{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:7px 0;position:relative}
+#qlist li a{font-weight:700;font-size:12.5px}
+#qlist .qbody{margin:4px 0 2px;white-space:pre-wrap}
+#qlist .qmeta{color:#94a3b8;font-size:11px}
+#qlist .qdel{position:absolute;right:8px;top:8px;border:none;background:none;color:#c92a2a;cursor:pointer;font-size:11px}
+#qlist .qempty{border:none;color:#94a3b8;padding:4px 0}
+</style>
+<script defer src="/visitor-counter.js" data-site="wm-survey-site"></script></head>
+<body>
+<!-- hub-nav: cross-site hub links (1단계 시험 — 이 블록 삭제로 원복) -->
+<nav style="display:flex;align-items:center;gap:14px;padding:6px 18px;font-size:12px;border-bottom:1px solid rgba(127,127,127,.25)">
+  <span style="opacity:.55;letter-spacing:.12em;font-size:10px">HUB</span>
+  <a href="https://jaeukmoon.github.io/TSF/" style="color:inherit;opacity:.7;text-decoration:none">📈 TSF</a>
+  <strong style="opacity:.9">🤖 WAM</strong>
+</nav>
+<!-- /hub-nav -->
+<header><div class="wrap">
+  <div>
+    <h1><a href="index.html">주제 요청</a></h1>
+    <p>폰에서 주제 추가·중지 · <a href="index.html">← 주제 목록</a></p>
+    <div id="upd-status"></div>
+  </div>
+  <div class="nav">
+    <a class="btn ghost" href="index.html">논문 서베이</a>
+    <a class="btn ghost" href="deepdives.html">📚 딥다이브</a>
+    <a class="btn ghost" href="background.html">🧠 배경지식</a>
+    <a class="btn ghost" href="datasets.html">📊 데이터셋</a>
+    <a class="btn ghost" href="study_physicalai.html">PhysicalAI</a>
+    <a class="btn ghost" href="study_applied_engineering.html">Applied Engineering</a>
+    <a class="btn ghost" href="lab.html">🔒 Lab</a>
+    <a class="btn ghost" href="https://github.com/jaeukmoon/wm-survey-site/issues/new?labels=suggestion&title=%5B%EC%A0%9C%EC%95%88%5D%20&body=%23%23%20%EC%A0%9C%EC%95%88%20%EC%9C%A0%ED%98%95%20%28%ED%95%B4%EB%8B%B9%EC%97%90%20x%20%ED%91%9C%EC%8B%9C%29%0A-%20%5B%20%5D%20%EB%85%BC%EB%AC%B8%20%EC%B6%94%EA%B0%80%20%28arXiv%20%EB%A7%81%ED%81%AC/%EC%A0%9C%EB%AA%A9%29%0A-%20%5B%20%5D%20%EB%B0%B0%EA%B2%BD%EC%A7%80%EC%8B%9D%20%EC%A3%BC%EC%A0%9C%20%EC%B6%94%EA%B0%80%0A-%20%5B%20%5D%20%EA%B8%B0%EB%8A%A5%20%EC%A0%9C%EC%95%88%0A%0A%23%23%20%EB%82%B4%EC%9A%A9%0A%0A" target="_blank" rel="noopener">💡 건의</a>
+    <button class="btn primary" onclick="runUpdate()">⟳ 논문 업데이트</button>
+  </div>
+</div></header>
+<main>
+  <p class="sum muted">요청은 비공개 저장소 <code>jaeukmoon/wm-survey-requests</code>에 파일로 남고, 수집 PC가 10분마다 확인해 처리합니다.
+  처리 결과는 아래 목록에 나옵니다. 이 페이지는 공개지만 본인 토큰이 없으면 아무것도 쓸 수 없습니다.</p>
+  <section><h2 class="date">🔑 토큰</h2>
+  <p class="muted">GitHub fine-grained token: 저장소는 <code>jaeukmoon/wm-survey-requests</code> 하나만, 권한은 Contents 읽기·쓰기만.
+  토큰은 이 기기 브라우저(localStorage)에만 저장됩니다.</p>
+  <input id="tok" type="password" placeholder="github_pat_…" style="width:100%;box-sizing:border-box;padding:8px;margin:4px 0 10px;font-size:15px">
+  <button class="btn primary" onclick="saveToken()">저장</button> <button class="btn ghost" onclick="forgetToken()">지우기</button>
+  <span id="tokstate" class="muted"></span></section>
+  <section><h2 class="date">＋ 새 주제</h2>
+  <label>제목<input id="t-title" maxlength="80" placeholder="예: Robot code-as-policy after RAX" style="width:100%;box-sizing:border-box;padding:8px;margin:4px 0 10px;font-size:15px"></label>
+  <label>무엇을 모을지 (설명)<textarea id="t-desc" maxlength="2000" rows="5" placeholder="어떤 논문을 모으고 싶은지, 무엇은 빼야 하는지" style="width:100%;box-sizing:border-box;padding:8px;margin:4px 0 10px;font-size:15px"></textarea></label>
+  <label>꼭 들어갈 키워드 (쉼표로 구분, 선택)<input id="t-kw" placeholder="code as policy, robot api" style="width:100%;box-sizing:border-box;padding:8px;margin:4px 0 10px;font-size:15px"></label>
+  <label>핵심 논문 arXiv id (쉼표로 구분, 최대 10개, 선택)<input id="t-seed" placeholder="2612.13193, 2611.09892" style="width:100%;box-sizing:border-box;padding:8px;margin:4px 0 10px;font-size:15px"></label>
+  <label>하루 카드 작성 상한<select id="t-cap" style="width:100%;box-sizing:border-box;padding:8px;margin:4px 0 10px;font-size:15px"><option>4</option><option selected>8</option><option>12</option></select></label>
+  <button class="btn primary" onclick="addTopic()">주제 추가 요청</button></section>
+  <section><h2 class="date">⇄ 주제 상태 변경</h2>
+  <select id="s-topic" style="width:100%;box-sizing:border-box;padding:8px;margin:4px 0 10px;font-size:15px"></select>
+  <select id="s-status" style="width:100%;box-sizing:border-box;padding:8px;margin:4px 0 10px;font-size:15px"><option value="active">active (수집)</option><option value="paused">paused (일시 중지)</option>
+  <option value="legacy">legacy (수집 영구 중단, 카드 보존)</option></select>
+  <button class="btn primary" onclick="setStatus()">상태 변경 요청</button></section>
+  <p id="msg" class="sum"></p>
+  <section><h2 class="date">🧾 최근 요청</h2><div id="recent"><p class="muted">토큰을 저장하면 보입니다.</p></div></section>
+  <script>
+const REPO = "jaeukmoon/wm-survey-requests", TOPICS = [{"id": "agentic-robotics", "title": "Agentic Robotics", "status": "active"}, {"id": "world-action-models", "title": "WM / WAM / VLA", "status": "legacy"}], API = 'https://api.github.com/repos/' + REPO + '/contents/';
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&]/g,'&amp;').replace(/[<]/g,'&lt;').replace(/[>]/g,'&gt;').replace(/["]/g,'&quot;');
+let busy = false;
+function token(){ return localStorage.getItem('wmReqToken') || ''; }
+function saveToken(){ const v = $('tok').value.trim(); if(v){ localStorage.setItem('wmReqToken', v); $('tok').value=''; } showToken(); }
+function forgetToken(){ localStorage.removeItem('wmReqToken'); showToken(); }
+function showToken(){ $('tokstate').textContent = token() ? '토큰 저장됨 (이 기기 브라우저에만)' : '토큰 없음'; if(token()) load(); }
+function b64(s){ let bin=''; new TextEncoder().encode(s).forEach(b => bin += String.fromCharCode(b)); return btoa(bin); }
+function unb64(s){ return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')), c => c.charCodeAt(0))); }
+async function gh(path, opts){
+  const r = await fetch(API + path, Object.assign({cache:'no-store', headers:{'Authorization':'Bearer '+token(),'Accept':'application/vnd.github+json'}}, opts||{}));
+  if(r.status === 404) return null;
+  if(!r.ok) throw new Error('GitHub ' + r.status + ': ' + (await r.text()).slice(0,200));
+  return r.json();
+}
+async function send(body, label){
+  if(!token()){ $('msg').textContent = '먼저 토큰을 저장하세요.'; return; }
+  const now = new Date(), stamp = now.toISOString().replace(/[-:]/g,'').replace('T','-').slice(0,15);
+  const name = stamp + '-' + Math.random().toString(36).slice(2,7) + '.json';
+  body.requested_at = now.toISOString();
+  if(busy) return;
+  busy = true; document.querySelectorAll('button.primary').forEach(b => b.disabled = true);
+  $('msg').textContent = '보내는 중…';
+  try{
+    await gh('requests/' + name, {method:'PUT', body: JSON.stringify({message: 'request: ' + label, content: b64(JSON.stringify(body, null, 1))})});
+    $('msg').textContent = '요청을 남겼습니다 (' + name + '). 수집 PC가 10분 안에 처리합니다.';
+    load();
+  }catch(e){ $('msg').textContent = '실패: ' + e.message; }
+  finally{ busy = false; document.querySelectorAll('button.primary').forEach(b => b.disabled = false); }
+}
+function addTopic(){
+  const title = $('t-title').value.trim(), desc = $('t-desc').value.trim();
+  if(!title || !desc){ $('msg').textContent = '제목과 설명은 필수입니다.'; return; }
+  send({kind:'add_topic', title:title, description:desc, keywords:$('t-kw').value, seed_papers:$('t-seed').value,
+        daily_cap: parseInt($('t-cap').value, 10)}, 'add topic ' + title);
+}
+function setStatus(){
+  send({kind:'set_status', topic_id:$('s-topic').value, status:$('s-status').value}, 'set ' + $('s-topic').value + ' ' + $('s-status').value);
+}
+async function load(){
+  const box = $('recent');
+  try{
+    const reqs = (await gh('requests') || []).filter(f => f.name.endsWith('.json')).map(f => f.name).sort().reverse().slice(0, 10);
+    const results = new Set((await gh('results') || []).map(f => f.name));
+    const rows = [];
+    for(const name of reqs){
+      let state = '⏳ 대기 (수집 PC가 아직 처리 전)';
+      if(results.has(name)){
+        try{
+          const f = await gh('results/' + name), r = JSON.parse(unb64(f.content));
+          const icon = {done:'✅', rejected:'⛔', failed:'❌', waiting:'⏸'}[r.status] || '';
+          state = icon + ' ' + r.status + (r.topic_id ? ' · ' + r.topic_id : '') + ' — ' + (r.message || '');
+        }catch(e){ state = '결과 파일을 읽지 못했습니다'; }
+      }
+      rows.push('<li><code>' + esc(name) + '<\/code><div class="src">' + esc(state) + '<\/div><\/li>');
+    }
+    box.innerHTML = rows.length ? '<ul class="dd-list">' + rows.join('') + '<\/ul>' : '<p class="muted">아직 요청이 없습니다.<\/p>';
+  }catch(e){ box.textContent = '목록을 읽지 못했습니다: ' + e.message; }
+}
+window.addEventListener('DOMContentLoaded', () => {
+  $('s-topic').innerHTML = TOPICS.map(t => '<option value="' + esc(t.id) + '">' + esc(t.title) + ' (' + esc(t.status) + ')<\/option>').join('');
+  showToken();
+});
+</script>
+</main>
+<footer>built 2026-12-12 12:34 · WM_surveybot</footer>
+<button id="qtab" onclick="qToggle()">❓ 질문</button>
+<aside id="qdrawer" hidden>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h3>❓ 질문함</h3><button class="qx" onclick="qToggle()">✕</button>
+  </div>
+  <p class="qhint">여기 남긴 질문은 다음 Claude 세션이 읽고 해당 페이지 내용을 보강한다. 본문을 드래그한 채 열면 그 문장이 함께 저장된다. (state/questions.json)</p>
+  <div id="qselbox" hidden><button onclick="qClearSel()">지우기</button><span class="qsellbl">선택한 문장</span><div id="qseltxt"></div></div>
+  <textarea id="qtext" rows="4" placeholder="이 페이지에서 헷갈리는 점 / 보강하고 싶은 내용..."></textarea>
+  <button id="qsave" onclick="qSave()">저장</button>
+  <div id="qmsg"></div>
+  <div class="qlisthead">대기 중 질문 (open)</div>
+  <ul id="qlist"></ul>
+</aside>
+<script>
+async function runUpdate(){
+  const st = document.getElementById('upd-status');
+  st.textContent = '업데이트 중… (arXiv/HF 수집 → 사이트 재생성, 1~2분)';
+  try{
+    const r = await fetch('/api/update', {method:'POST'});
+    const j = await r.json();
+    st.textContent = j.summary || JSON.stringify(j);
+    if(j.ok) setTimeout(()=>location.reload(), 1500);
+  }catch(e){
+    st.textContent = '서버가 없습니다 — 터미널에서 `python surveybot/serve.py` 실행 후 http://localhost:8777 로 접속하세요. (요약·딥다이브 생성은 Claude 세션에서 /wm-survey)';
+  }
+}
+</script>
+<script>
+let _qsel = '';
+document.addEventListener('selectionchange', () => {
+  const s = String(window.getSelection() || '').trim();
+  if (s) _qsel = s.slice(0, 400);
+});
+function qToggle(){
+  const d = document.getElementById('qdrawer');
+  d.hidden = !d.hidden;
+  if (!d.hidden) { qShowSel(); qLoad(); }
+}
+function qShowSel(){
+  const box = document.getElementById('qselbox');
+  box.hidden = !_qsel;
+  if (_qsel) document.getElementById('qseltxt').textContent = _qsel;
+}
+function qClearSel(){ _qsel = ''; qShowSel(); }
+async function qLoad(){
+  const ul = document.getElementById('qlist');
+  try {
+    const r = await fetch('/api/questions');
+    const j = await r.json();
+    const qs = j.questions || [];
+    ul.innerHTML = qs.length ? '' : '<li class="qempty">없음</li>';
+    for (const q of qs) {
+      const li = document.createElement('li');
+      const a = document.createElement('a'); a.href = q.page || '#';
+      a.textContent = q.title || q.page || '(페이지 미상)';
+      const t = document.createElement('div'); t.className = 'qbody'; t.textContent = q.text;
+      const meta = document.createElement('span'); meta.className = 'qmeta'; meta.textContent = q.ts + ' · ' + q.id;
+      const del = document.createElement('button'); del.className = 'qdel'; del.textContent = '삭제';
+      del.onclick = () => qDismiss(q.id);
+      li.append(a, t, meta, del);
+      ul.appendChild(li);
+    }
+  } catch (e) {
+    ul.innerHTML = '<li class="qempty">서버 필요 — python surveybot/serve.py 실행 후 localhost:8777 접속</li>';
+  }
+}
+async function qSave(){
+  const txt = document.getElementById('qtext').value.trim();
+  const msg = document.getElementById('qmsg');
+  if (!txt) { msg.textContent = '내용을 입력하세요'; return; }
+  const h1 = document.querySelector('h1');
+  const payload = {
+    page: location.pathname.split('/').pop() || 'index.html',
+    title: h1 ? h1.innerText.trim() : document.title,
+    selection: _qsel, text: txt,
+  };
+  try {
+    const r = await fetch('/api/question', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+    const j = await r.json();
+    if (j.ok) {
+      msg.textContent = '저장됨 (' + j.id + ') — 다음 Claude 세션에서 처리';
+      document.getElementById('qtext').value = ''; _qsel = ''; qShowSel(); qLoad();
+    } else msg.textContent = j.summary || '저장 실패';
+  } catch (e) {
+    msg.textContent = '서버 필요 — python surveybot/serve.py 실행 후 localhost:8777 접속';
+  }
+}
+async function qDismiss(id){
+  try {
+    await fetch('/api/question_dismiss', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id})});
+    qLoad();
+  } catch (e) {}
+}
+</script>
+</body></html>
