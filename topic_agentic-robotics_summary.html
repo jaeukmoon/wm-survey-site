@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WM / VLA Survey</title>
+<style>
+:root{--panel:#fff;--ink:#1a1f2e;--mut:#6b7280;--line:#e6e8ee;--accent:#3b5bdb}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;color:var(--ink);background:#f4f6fb}
+header{background:linear-gradient(135deg,#0b1020,#1e293b);color:#fff;padding:26px 20px}
+header .wrap{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header h1{margin:0 0 6px;font-size:24px;letter-spacing:-.3px}
+header h1 a{color:#fff;text-decoration:none}
+header p{margin:0;color:#aab3c5;font-size:13px}
+header p a{color:#9db4ff}
+.nav{display:flex;gap:10px}
+.btn{display:inline-block;padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:700;text-decoration:none;cursor:pointer;border:0}
+.btn.primary{background:#3b5bdb;color:#fff}
+.btn.primary:hover{background:#4c6ef5}
+.btn.ghost{background:rgba(255,255,255,.12);color:#e7ecf5;border:1px solid rgba(255,255,255,.25)}
+.btn.ghost:hover{background:rgba(255,255,255,.2)}
+#upd-status{font-size:12px;color:#ffdeb0;margin-top:6px;min-height:14px}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 64px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mut);font-size:13px;font-weight:700;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip .n{opacity:.65;font-weight:600;margin-left:4px;font-size:11.5px}
+h2.date{font-size:15px;color:var(--mut);font-weight:600;margin:30px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.card{display:grid;grid-template-columns:340px 1fr;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card.big{border-left:4px solid #e03131}
+.card.pending{border-left:4px solid #f59f00;background:#fffdf5}
+.card .L{min-width:0}
+.card h3{margin:0 0 8px;font-size:16px;line-height:1.35}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--accent);text-decoration:underline}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.badge{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:#eef1f7;color:#374151}
+.badge.org{background:#ffe3e3;color:#c92a2a}
+.badge.conf{background:#e7f5ff;color:#1971c2}
+.badge.arxiv{background:#f1f3f5;color:#495057}
+.badge.up{background:#fff4e6;color:#e8590c}
+.badge.bw{background:#fff3bf;color:#9a6700}
+.badge.pri{font-weight:800;letter-spacing:.2px;cursor:help;border:1px solid transparent}
+.badge.pri.gA{background:#12b886;color:#fff}
+.badge.pri.gB{background:#40c057;color:#fff}
+.badge.pri.gC{background:#fab005;color:#3d2c00}
+.badge.pri.gD{background:#fd7e14;color:#fff}
+.badge.pri.gE{background:#e9ecef;color:#868e96}
+.badge.rig{background:#eef2ff;color:#3b4a8a;font-weight:700;cursor:help;border:1px solid #dbe1f5}
+.badge.rig.dd{background:#e6fcf5;color:#0b7285;border-color:#63e6be}
+.R{min-width:0}
+.sum{margin:0 0 10px;font-size:14px;color:#374151;line-height:1.6}
+.muted{color:#9aa3b2;font-style:italic}
+.f{font-size:13px;color:#4b5563;display:flex;gap:8px;align-items:baseline;margin:6px 0}
+.lbl{flex:0 0 56px;color:#94a3b8;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.pm{margin:0;padding-left:18px;line-height:1.55}
+.pm.plus li::marker{content:"+ ";color:#2b8a3e;font-weight:700}
+.pm.minus li::marker{content:"− ";color:#c92a2a;font-weight:700}
+.catv{font-weight:600;padding:1px 8px;border-radius:6px}
+.catv.catknown{background:#ebfbee;color:#2b8a3e}
+.catv.catnew{background:#fff4e6;color:#e8590c}
+.f.col{flex-direction:column;align-items:stretch;gap:5px}
+.cmps{display:flex;flex-wrap:wrap;gap:5px}
+.cmp{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#3b4ba8;border:1px solid #dfe3fb}
+.scoretab{border-collapse:collapse;width:100%;font-size:12px;margin-top:2px}
+.scoretab th,.scoretab td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.scoretab th{background:#f1f3f9;color:#475569;font-weight:700;font-size:11px}
+.scoretab td.mt{color:#64748b;white-space:nowrap}
+.scoretab td.me{font-weight:800;color:#2b8a3e;white-space:nowrap}
+.scoretab .note{color:#9aa3b2;font-size:10.5px}
+.fig{max-width:100%;max-height:200px;object-fit:contain;border-radius:10px;border:1px solid var(--line);margin:10px 0 0;background:#fff}
+.meta{font-size:12px;color:var(--mut)}
+.meta a{color:var(--accent);text-decoration:none}.meta a:hover{text-decoration:underline}
+.empty{color:var(--mut);font-size:14px;padding:30px 0}
+footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:12px}
+.dd-list{list-style:none;padding:0}
+.dd-list li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:10px 0}
+.dd-list a{font-size:16px;font-weight:700;color:var(--ink);text-decoration:none}
+.dd-list a:hover{color:var(--accent)}
+.dd-list .src{font-size:12px;color:var(--mut);margin-top:4px}
+article.dd{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px 34px;line-height:1.7;font-size:15px}
+article.dd img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+article.dd pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overflow-x:auto;font-size:13px}
+article.dd code{background:#eef1f7;padding:1px 5px;border-radius:4px;font-size:13px}
+article.dd pre code{background:none;padding:0}
+article.dd table{border-collapse:collapse;width:100%;font-size:13.5px}
+article.dd th,article.dd td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+article.dd th{background:#f1f3f9}
+article.dd blockquote{border-left:4px solid #c5cae9;margin:10px 0;padding:4px 14px;color:#4b5563;background:#f8f9ff}
+@media(max-width:760px){
+.card{grid-template-columns:1fr;gap:10px}
+header .wrap{flex-direction:column;align-items:stretch;min-width:0}
+.nav{width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;padding-bottom:4px;scrollbar-width:thin}
+.nav .btn{flex:0 0 auto;white-space:nowrap}
+main{padding:18px 14px 56px}
+article.dd{padding:22px 18px}
+}
+</style><style>
+#qtab{position:fixed;right:0;top:45%;z-index:60;writing-mode:vertical-rl;padding:14px 9px;border:1px solid var(--line);border-right:none;border-radius:10px 0 0 10px;background:#3b5bdb;color:#fff;font-weight:700;cursor:pointer;font-size:13px;letter-spacing:2px}
+#qtab:hover{background:#4c6ef5}
+#qdrawer{position:fixed;right:0;top:0;height:100%;width:360px;max-width:92vw;z-index:70;background:var(--panel,#fff);border-left:1px solid var(--line);box-shadow:-4px 0 18px rgba(16,24,40,.14);padding:18px;overflow-y:auto;font-size:13.5px;box-sizing:border-box}
+#qdrawer h3{margin:0;font-size:15px}
+#qdrawer .qx{border:none;background:none;font-size:16px;cursor:pointer;color:#64748b}
+#qdrawer .qhint{color:#64748b;font-size:12px;margin:8px 0 10px}
+#qselbox{background:#f8f9ff;border:1px solid #dbe1f5;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:12px}
+#qselbox .qsellbl{font-weight:700;color:#3b4a8a;margin-right:6px}
+#qselbox button{float:right;border:none;background:none;color:#94a3b8;cursor:pointer;font-size:11px}
+#qtext{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:9px;font-size:13.5px;font-family:inherit;resize:vertical}
+#qsave{width:100%;margin-top:8px;padding:9px;border:none;border-radius:8px;background:#3b5bdb;color:#fff;font-weight:700;cursor:pointer}
+#qsave:hover{background:#4c6ef5}
+#qmsg{font-size:12px;color:#2b8a3e;margin:7px 0;min-height:16px}
+.qlisthead{font-weight:700;font-size:12.5px;color:#475569;margin:14px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+#qlist{list-style:none;margin:0;padding:0}
+#qlist li{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:7px 0;position:relative}
+#qlist li a{font-weight:700;font-size:12.5px}
+#qlist .qbody{margin:4px 0 2px;white-space:pre-wrap}
+#qlist .qmeta{color:#94a3b8;font-size:11px}
+#qlist .qdel{position:absolute;right:8px;top:8px;border:none;background:none;color:#c92a2a;cursor:pointer;font-size:11px}
+#qlist .qempty{border:none;color:#94a3b8;padding:4px 0}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/marked-katex-extension@5/lib/index.umd.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+<script defer src="/visitor-counter.js" data-site="wm-survey-site"></script></head>
+<body>
+<!-- hub-nav: cross-site hub links (1단계 시험 — 이 블록 삭제로 원복) -->
+<nav style="display:flex;align-items:center;gap:14px;padding:6px 18px;font-size:12px;border-bottom:1px solid rgba(127,127,127,.25)">
+  <span style="opacity:.55;letter-spacing:.12em;font-size:10px">HUB</span>
+  <a href="https://jaeukmoon.github.io/TSF/" style="color:inherit;opacity:.7;text-decoration:none">📈 TSF</a>
+  <strong style="opacity:.9">🤖 WAM</strong>
+</nav>
+<!-- /hub-nav -->
+<header><div class="wrap">
+  <div>
+    <h1><a href="index.html">Agentic Robotics · 주제 요약</a></h1>
+    <p><a href="topic_agentic-robotics.html">← Agentic Robotics 카드 목록</a></p>
+    <div id="upd-status"></div>
+  </div>
+  <div class="nav">
+    <a class="btn ghost" href="index.html">논문 서베이</a>
+    <a class="btn ghost" href="deepdives.html">📚 딥다이브</a>
+    <a class="btn ghost" href="background.html">🧠 배경지식</a>
+    <a class="btn ghost" href="datasets.html">📊 데이터셋</a>
+    <a class="btn ghost" href="study_physicalai.html">PhysicalAI</a>
+    <a class="btn ghost" href="study_applied_engineering.html">Applied Engineering</a>
+    <a class="btn ghost" href="lab.html">🔒 Lab</a>
+    <a class="btn ghost" href="https://github.com/jaeukmoon/wm-survey-site/issues/new?labels=suggestion&title=%5B%EC%A0%9C%EC%95%88%5D%20&body=%23%23%20%EC%A0%9C%EC%95%88%20%EC%9C%A0%ED%98%95%20%28%ED%95%B4%EB%8B%B9%EC%97%90%20x%20%ED%91%9C%EC%8B%9C%29%0A-%20%5B%20%5D%20%EB%85%BC%EB%AC%B8%20%EC%B6%94%EA%B0%80%20%28arXiv%20%EB%A7%81%ED%81%AC/%EC%A0%9C%EB%AA%A9%29%0A-%20%5B%20%5D%20%EB%B0%B0%EA%B2%BD%EC%A7%80%EC%8B%9D%20%EC%A3%BC%EC%A0%9C%20%EC%B6%94%EA%B0%80%0A-%20%5B%20%5D%20%EA%B8%B0%EB%8A%A5%20%EC%A0%9C%EC%95%88%0A%0A%23%23%20%EB%82%B4%EC%9A%A9%0A%0A" target="_blank" rel="noopener">💡 건의</a>
+    <button class="btn primary" onclick="runUpdate()">⟳ 논문 업데이트</button>
+  </div>
+</div></header>
+<main>
+  <h2 class="date">🧭 주제 요약 · 2026-12-12 기준 · 카드 9장 · gemini-4-neon-high</h2>
+  <article class="dd" id="dd-body"><p class="muted">렌더링 중… (오프라인이면 CDN 로드 실패 — 원본: topic_reports/agentic-robotics.md)</p></article>
+  <script>
+  const MD = "## 한눈에 보기\n\nAgentic Robotics는 LLM, VLM, coding agent가 실행 하네스를 통해 직접 명령, 코드 합성, 스킬·도구 조율, 정책 감독, 자기개선 및 평가 방식으로 로봇을 제어하고 개선하는 연구 분야다. 실행 측면에서는 coding agent가 시연 접촉 조각이나 기하학적 프리미티브·로컬 VLA를 Python 프로그램과 관측 기반 실행 하네스로 결합하거나([2612.14378], [2612.12633]), VLM·LLM이 파지 가능성 판단이나 능동적 물리 속성 추정을 거쳐 하위 조작 스킬을 조율하는 흐름이 중심을 이룬다([2612.16579], [2612.13239]). 자기개선 측면에서는 에이전트가 로봇 개발 경험을 플랫폼 독립적 task skill로 증류해 타 로봇에 전이하거나([2612.17072]), 시뮬레이터 스냅샷 탐색으로 LLM teacher 라이브러리와 standalone VLA student를 공진화시키고([2612.13474]), 더 나아가 VLA의 LoRA 가중치 편집이나 embodied counterfactual 진단을 통해 catastrophic forgetting을 직접 수리하는 연구로 확장되고 있다([2612.16706], [2612.14682]). 동시에 VLM agent, action-conditioned world model(ACWM), 학습된 로봇 정책을 동일 과제와 분포 변화 조건에서 함께 평가하는 공유 벤치마크 연구는 에이전트와 정책이 상호보완적 강점을 지니면서도 시각 변화와 실패 후 물리적 복구에서 공통 취약성을 보임을 드러낸다([2612.15228]). 전반적으로 이 분야는 LLM·VLM을 단독 고수준 플래너로 두는 단계를 넘어, 촉각·기하·물리 지각과 로컬 VLA를 결합한 하이브리드 하네스 및 오프라인에서 VLA를 진단·편집·데이터 증강하는 에이전트-정책 공진화 방향으로 수렴하고 있다([2612.14378], [2612.13474], [2612.12633], [2612.16706], [2612.14682]).\n\n## 분류\n\n### 코드 합성 및 하이브리드 실행 조율\n\nCoding agent가 로봇 API, 기하학적 모션 프리미티브, 접촉 시연 조각 또는 bounded local VLA를 Python 프로그램과 상태 기반 실행 하네스로 결합해 장기 조작이나 정교한 양손 작업을 수행하는 접근이다. 시뮬레이터 contact ground truth나 대규모 정책 재학습에 의존하는 대신, 시각·촉각·고유수용 피드백과 실패 복구 로직을 코드 및 실행 모니터로 통합한다.\n\n- [2612.14378] Dataset as Policy (DaP): 양손 촉각 teleoperation 데이터셋을 손끝 힘 접촉 변화 지점 기준의 contact snippet compatibility graph로 분해하고, coding agent가 stereo shape fitting과 촉각 폐루프 검증을 거쳐 Python 작업 프로그램을 합성·적응한다.\n- [2612.12633] Observation-Guided Coordination (HexaShell Monitor hybrid): HexaShell code-writing planner와 로컬 Xiaomi XR1 VLA 사이의 파지·추출·놓기 핸드오프를 RGB·고유수용 기반 내부 visual Monitor, controller-state synchronization, position memory로 조율한다.\n\n### 지각·물리 추론 기반 스킬 조율\n\nVLM 또는 LLM 에이전트가 시각·촉각 기반의 능동적 지각이나 파지 가능성(grasp-affordance) 판단을 먼저 수행한 뒤, 그 결과에 따라 하위 조작 스킬이나 파라미터화된 행동 프리미티브를 선택·제어하는 접근이다. 단일 종단간(monolithic) 정책이 접촉이 복잡한 단계 전환이나 물리 속성 변화에 취약하다는 점을 보완하기 위해, 고수준 판단·추론과 저수준 실행을 명시적으로 분리한다.\n\n- [2612.16579] REUSE: Fine-tuned PaliGemma LoRA VLM planner가 3인칭·손목 카메라 영상으로 현재 도구 파지가 지시된 사용에 적합한지 판정해 regrasp 여부를 게이팅하고, backward-chained RL stage teachers 및 distilled tactile VLA(FTP-1)로 실행을 위임한다.\n- [2612.13239] PhysGuide: Persistent LLM agent가 능동적 시촉각 탐색 도구와 frozen global Transformer 추정기로 마찰·질량·무게중심·회전관성·Young's modulus를 정량 추정한 뒤, 물리 추론을 거쳐 parameterized action-primitive chunks를 폐루프 실행한다.\n\n### 경험 증류 및 교사-학생 공진화\n\n에이전트의 반복적 조작 경험이나 실패 복구 시도를 재사용 가능한 명시적 task skill·규칙 라이브러리로 증류해, 다른 로봇 플랫폼으로 전이하거나 독립 실행형 VLA 학생 정책을 개선하는 접근이다. 플랫폼 종속적 인터페이스와 과제 지식을 분리하거나 시뮬레이터 스냅샷 기반 contrastive reflection을 활용해, 적응 비용과 행동 분포 이동을 줄이면서 일반화 성능을 높인다.\n\n- [2612.17072] OpenSauce: Coding agent의 개발 경험(전략, 적용 조건, 실패 대처법, 참고 코드)을 플랫폼 독립적 task skill로 증류해 플랫폼 종속적 environment MCP와 분리하고, 시연 수집이나 가중치 학습 없이 새 시뮬레이터·실제 로봇에 코드로 적응시킨다.\n- [2612.13474] CoEvoDAgger: 시뮬레이터 스냅샷 롤백이 가능한 reversible exploration tree와 zero-cost student handback을 통해 frozen LLM teacher의 trigger-gated rule/skill 라이브러리와 standalone VLA student(pi0.5)를 retention-aware fine-tuning으로 공진화시킨다.\n\n### 에이전트 주도 VLA 연속학습 진단 및 가중치 수리\n\nCoding agent가 로봇을 직접 실시간 제어하는 대신, 오프라인 진단·편집 하네스 안에서 학습된 VLA 정책의 catastrophic forgetting과 행동 결함을 규명하고 업데이트를 수행하는 접근이다. 단순 학습 손실(telemetry)만으로는 포착되지 않는 행동 퇴행이나 가중치 간섭을 counterfactual probe나 closed-form weight-space programming으로 다루어, 기존 기술 유지와 신규 과제 습득의 균형을 맞춘다.\n\n- [2612.16706] ALTER: 표준 LoRA fine-tuning 이후 샌드박스된 coding agent가 closed-loop practice rollouts와 isolated MCP 하네스를 이용해 LoRA A factor에 대한 closed-form, gradient-free ridge weight edit 프로그램을 작성·비트 동일 검증하여 망각을 완화한다.\n- [2612.14682] PACE: Coding agent에 manipulation phase funnels, 순서화된 counterfactual probes(instruction/layout swap, same-state fork, module substitution), noise-calibrated paired verification을 호출 도구로 제공해 단계별 망각과 공간적 지름길을 진단하고 phase-indexed replay로 π0.5를 업데이트한다.\n\n### 통합 벤치마크 및 진단 하네스\n\nVLM agent, action-conditioned world model(ACWM), 학습된 로봇 정책처럼 이질적인 구성요소를 동일한 조작 과제와 분포 변화 조건 위에서 나란히 평가하고 실패 원인을 분해하는 접근이다. 최종 성공률뿐 아니라 과정 VQA, 포즈 추종 지표, 상태 복원 기반 의사결정 리플레이(decision replay)를 결합해 예측 오류·해석 오류·물리적 수정 실패를 분리 진단한다.\n\n- [2612.15228] RoboExam: Dual-arm 테이블탑 시뮬레이션 3개 트랙(VLM agent, offline ACWM, closed-loop policy)과 실제 로봇 트랙을 통합하고, 선택적 ACWM 예측 도구를 갖춘 PyRUA-Lean hybrid agent 및 restorable-state decision-replay 진단을 제공한다.\n\n## 비교표\n\n| 논문 | 접근 | 로봇이 받는 것(행동 단위) | 실행 중 모델 호출 | 학습·개선 방식 | 평가 환경 |\n| --- | --- | --- | --- | --- | --- |\n| [2612.17072] OpenSauce | Self-improvement (경험 증류·전이) | Environment MCP·perception service 대상 실행 프로그램(explicit code skills) | 카드에 없음 (적응 시 GPT-6.1-sol 또는 DeepSeek V4.1 Flash가 첫 성공 시까지 코드 작성 후 동결; 런타임 VLA/WAM 미통합) | 시연·가중치 학습 없이 개발 경험을 버전 관리된 task skill로 증류·부트스트래핑 | 시뮬레이터 8종(RoboDojo, RoboSuite, RLBench, RoboCasa, LIBERO, LIBERO-PRO, RoboLab, RoboTwin 2.0), LIBERO-Plus perturbation, 실제 로봇 2종(ARX LIFT3 → AgileX NERO) |\n| [2612.16706] ALTER | Self-improvement (VLA 가중치 편집) | 편집된 LoRA adapter 기반 π0.5 VLA 정책 출력 (세부 행동 단위는 카드에 없음) | 배포 시 원래 LoRA 포맷의 π0.5 VLA만 실행 (GPT-6 Astra coding agent는 학습 후 오프라인 편집·practice rollout 검증에만 호출) | 표준 gradient LoRA fine-tuning 후 coding agent의 closed-form, gradient-free ridge weight editing | LIBERO-PRO 시뮬레이션(ss0, gs1 단일 및 2-task 순차; LIBERO-Spatial/Goal/Object/10 기반; 실제 로봇 없음) |\n| [2612.16579] REUSE | Skill orchestration (파지 판단·인핸드 재배치) | 고정 도구별 subtask 선택(regrasp vs. direct use) 및 하위 tactile VLA(FTP-1)·RL teachers·reorientation experts 제어 | 실행 중 VLM planner(PaliGemma LoRA)가 3인칭·손목 영상으로 파지 판단·게이팅 후 tactile VLA/RL teacher 호출 | Backward-chained privileged PPO RL teachers 학습, 시뮬레이터 predicate 자동 라벨링 VLM LoRA fine-tuning, tactile VLA(FTP-1) distillation | 커스텀 MuJoCo 벤치마크(Wuji Hand 2 시뮬레이션; claw hammer, scissors, pencil; 실제 로봇 없음) |\n| [2612.15228] RoboExam | Harness/Benchmark (통합 평가·진단) | 트랙별 상이: VLM tool-based control(Track 1), 생성 코드 + 선택적 ACWM 예측 도구(PyRUA-Lean), closed-loop policy 행동 | Track 1·PyRUA-Lean은 실행 중 VLM(및 선택적 ACWM) 호출; 정책 트랙은 closed-loop policy 실행 | 온라인 자기개선 없음 (벤치마크 평가·restorable-state decision-replay 진단; 정책 학습용 2,400개 시연 제공) | Isaac Sim(dual-arm ARX X5, 24개 과제, 600개 평가 케이스, 5개 조건) + 실제 로봇(dual Piper arms 3종 과제) |\n| [2612.14682] PACE | Self-improvement (VLA 연속학습 진단·수리) | 업데이트된 π0.5 VLA 정책 출력 (세부 행동 단위는 카드에 없음) | 배포 시 π0.5 VLA 실행 (Claude Opus 5.5 + Codex coding agent는 오프라인 Diagnose-Update-Verify 루프에서만 호출) | Phase funnels·counterfactual probes·paired verification 진단 기반 task-agnostic phase-indexed replay 업데이트 | LIBERO-Spatial 시뮬레이션(4-task continual stream, held-out 및 layout-swapped 장면; 실제 로봇 없음) |\n| [2612.14378] DaP | Code as policy (시연 조각 코드 합성) | Teleoperation contact snippets와 비접촉 모션·실패 복구를 조합한 Python task program | 실행 중 coding agent(Claude Opus 5.5)가 추론·복구 시 호출(추론 중 로봇 대기); DaP 로그로 학습한 π0.5 VLA 배포 시 VLA 단독 실행 | 정책 학습 없이 compatibility graph 조합 + stereo shape fitting·촉각 폐루프 적응 + object-centric memory; 검증 로그로 π0.5 VLA fine-tuning | SharpaDex v1.0 및 Sharpa North 실제 양팔 촉각 로봇(병 뚜껑 열기, 점멸 조명 pick-and-place, salt-scooping + towel-wiping, fruit-placement) |\n| [2612.13474] CoEvoDAgger | Self-improvement (교사-학생 공진화 DAgger) | 수집 시 student VLA(pi0.5) 행동과 teacher의 짧은 Python repair program 교대; 배포 시 standalone VLA(pi0.5) 출력 | 학습 루프 실패 시에만 frozen LLM teacher(GPT-6.1 Sol) 호출 후 student로 handback; 최종 배포 시 standalone VLA만 실행 | Reversible snapshot tree + contrastive reflection으로 teacher rule/skill library 진화; student는 selective segment supervision·co-training·LoRA·modality-specific WiSE-FT로 갱신 | RoboCasa365 시뮬레이션(seen/OOD 주방, target·retention·unseen transfer) + Real2Worlds2Real(G2 dual-arm 실제 로봇: Drawer Manipulation, Bowl Stacking) |\n| [2612.13239] PhysGuide | Skill orchestration (능동 물리 지각·제어) | 사전 정의된 active visuo-tactile exploratory sensing protocols 및 parameterized action-primitive chunks | 실행 중 persistent LLM agent(GPT-6.1 Sol)가 탐색 도구, frozen global Transformer 추정기, 행동 프리미티브를 피드백과 순차 호출 | 5-stream shared global Transformer 추정기 사전 학습 후 동결 (LLM agent 가중치 학습 없음, 실행 피드백 기반 폐루프 제어) | PhysVarBench 시뮬레이션(8개 과제: 단일 속성 5 + 복합 속성 3) + 실제 Franka Research 3 과제 4종(RealSense D435 + bilateral Xense tactile sensors) |\n| [2612.12633] HexaShell Monitor hybrid | Code as policy (관측 기반 하이브리드 조율) | Code-writing planner가 호출하는 기하학적 지각·모션 프리미티브와 bounded local VLA(Xiaomi XR1) 간 단계적 핸드오프 | 실행 중 code-writing planner(gpt-6-astra), 내부 visual Monitor(RGB·proprioception), bounded local VLA(Xiaomi XR1) 협동 호출 | 카드에 없음 (온라인 학습 없이 사전 준비된 adapted task skills 노트와 episodic position memory 사용) | RoboCasa365 시뮬레이션(RC50: atomic-seen, composite-seen, composite-unseen household tasks; 실제 로봇 없음) |\n\n## 읽기 순서\n\n1. [2612.15228] RoboExam — VLM agent, ACWM, 학습된 로봇 정책을 동일 과제와 분포 변화 조건에서 비교해 각 계열의 상보적 강점과 공통 병목(시각 변화, 실패 복구 한계)을 가장 먼저 조망할 수 있다.\n2. [2612.13239] PhysGuide — LLM agent가 능동적 시촉각 탐색 도구와 물리 속성 추정기를 호출해 parameterized action primitives를 제어하는 명확한 스킬 조율 구조를 시뮬레이션과 실제 로봇 양쪽에서 익힐 수 있다.\n3. [2612.16579] REUSE — VLM이 시각적 파지 가능성만 판단하고 접촉이 복잡한 실행은 RL·tactile VLA에 위임하는 계층 분해가 왜 단일 monolithic VLA보다 유리한지 확인할 수 있다.\n4. [2612.12633] Observation-Guided Coordination — 코드 작성 플래너와 로컬 VLA를 시뮬레이터 contact truth 없이 관측 기반 visual Monitor와 controller-state synchronization으로 연결하는 하네스 설계 요소를 파악할 수 있다.\n5. [2612.14378] Dataset as Policy (DaP) — 양손 촉각 teleoperation 데이터셋의 contact snippets를 coding agent가 Python 프로그램으로 조합·적응해 실제 로봇 일반화와 VLA 학습 데이터 생성을 동시에 달성하는 방식을 배울 수 있다.\n6. [2612.17072] OpenSauce — 개별 로봇에서의 개발 경험을 플랫폼 종속적 environment MCP와 분리된 명시적 task skill로 증류해 시연·가중치 학습 없이 타 로봇으로 전이하는 패러다임을 이해할 수 있다.\n7. [2612.13474] CoEvoDAgger — 시뮬레이터 스냅샷 탐색과 contrastive reflection으로 LLM teacher의 규칙·스킬 라이브러리와 standalone VLA student를 온라인 인간 감독 없이 공진화시키는 루프를 확인할 수 있다.\n8. [2612.14682] PACE — 에이전트가 로봇을 직접 제어하는 단계에서 나아가 embodied counterfactual 진단 도구로 VLA의 단계별 망각과 공간적 지름길을 찾아 수정하는 관측 인터페이스 설계를 배울 수 있다.\n9. [2612.16706] ALTER — coding agent가 closed-form weight-space programming으로 VLA의 LoRA 가중치를 직접 편집해 catastrophic forgetting을 줄이는 최신 경계와 그 한계(기존 수식 튜닝 vs. 신규 기법 발견)를 점검할 수 있다.\n\n## 빈틈과 다음 질문\n\n- **실제 로봇 검증 공백과 시뮬레이터 특권 의존**: 절반에 가까운 연구가 시뮬레이션에만 머물러 있으며([2612.16706], [2612.16579], [2612.14682], [2612.12633]), 실기 평가를 포함한 경우에도 디지털 트윈 재구성이 필요하거나([2612.13474]) 실기 타깃과 시행 횟수가 제한적이다([2612.17072], [2612.15228], [2612.14378]). 특히 same-state fork·layout swap·attention substitution([2612.14682])이나 reversible snapshot rollback([2612.13474])처럼 시뮬레이터 상태 복원에 기대는 진단·탐색 기법을 물리 환경으로 옮기는 해법은 아직 어느 카드에도 없다.\n- **추론 지연과 접촉 풍부 작업에서의 코드·VLA 경계 충돌**: 코드 기반·에이전트 기반 제어는 시연 없이 크로스 플랫폼 전이와 구성적 일반화에 강하지만([2612.17072], [2612.14378]), 에이전트 추론 중 로봇이 대기해 fine-tuned VLA보다 느리고([2612.14378]) 천 접기 같은 변형체·고접촉 구간에서는 명시적 코드 스킬의 한계가 드러난다([2612.17072]). 반대로 로컬 VLA를 코드 하네스에 결합한 연구([2612.12633])는 시뮬레이션에 한정되고 개별 모듈 ablation이 없어, 실시간 반응성과 범용 추론을 실제 하드웨어에서 함께 검증한 표준 아키텍처는 비어 있다.\n- **시각 변화·실패 복구 취약성과 사전 엔지니어링 비용**: 공유 벤치마크에서 VLM agent·ACWM·학습 정책 모두 시각적 분포 변화에서 가장 큰 성능 저하를 겪었고, 정답 미래 영상을 주어도 실패한 계획의 물리적 복구로 이어지는 경우가 드물었다([2612.15228]). 한편 많은 시스템이 보정된 카메라·environment MCP([2612.17072], [2612.13239]), 사전 정의된 탐색 프로토콜·도구별 subtask 어휘([2612.13239], [2612.16579]), 미리 작성된 task notes([2612.12633]), 또는 동일 형태 teleoperation 데이터셋과 촉각 센서([2612.14378])를 전제하므로, 미보정·신규 하드웨어에서 이 사전 구축 비용을 줄이는 방법이 핵심 미해결 과제다.\n- **장기 연속학습 확장성과 에이전트의 실질적 발견 능력**: VLA 연속학습·공진화 연구는 단일 베이스 정책(π0.5)과 2~4개의 짧은 과제 스트림·소수 DAgger 라운드에서만 검증되었으며([2612.16706], [2612.14682], [2612.13474]), 순차 편집 시 LoRA rank가 과제 수에 따라 선형 증가하거나([2612.16706]), phase-indexed replay가 전체 합산 점수에서는 uniform replay와 유사하고(151 vs. 150/200) 후속 수정이 상쇄적 득실을 낳는 한계가 보고되었다([2612.14682]). 또한 [2612.16706]에서 에이전트가 과제 명세에 제시된 ridge 기법을 튜닝해 단순 기계적 강도 선택 규칙과 비슷한 성능을 보인 점은, 에이전트가 단순 튜너를 넘어 새로운 학습·수리 알고리즘을 자율 발견할 수 있는가라는 질문을 남긴다.\n- **프런티어 모델 편중과 물리적 안전·보안 공백**: 다수 연구가 단일 상용 프런티어 모델(GPT-6.1 Sol, GPT-6 Astra, Claude Opus 5.5)에 의존해 약한 모델이나 오픈웨이트 모델에서의 민감도를 검증하지 않았으며([2612.13474], [2612.13239], [2612.14682]), 모델 분리 배포를 실험한 사례는 소수다([2612.17072]). 공유 스킬을 통한 prompt injection·물리적 안전 위험([2612.17072])이나 자동 충돌 계획·연속 미끄러짐 감지 부재([2612.12633])를 체계적으로 방어하는 안전 하네스 역시 향후 과제로 남아 있다.";
+  window.addEventListener('DOMContentLoaded', () => {
+    const el = document.getElementById('dd-body');
+    // Math must be handled DURING marked parsing (marked-katex-extension), else
+    // marked mangles LaTeX (underscores -> <em>, $$ blocks -> <p>) before KaTeX runs.
+    let katexInMarked = false;
+    try {
+      // nonStandard: true — allow inline $...$ followed immediately by Korean particles (와/는/로),
+      // otherwise the default regex requires whitespace/punctuation after closing $ and skips them.
+      if (window.markedKatex) { marked.use(window.markedKatex({throwOnError: false, nonStandard: true})); katexInMarked = true; }
+    } catch (e) {}
+    // Disable GFM strikethrough: the notes use ~ for "approx"/ranges (1.5~2.8x, ~20,000,
+    // 8~256 GPU); marked pairs two ~ in a line into <del>. Consume ~ runs as literal text.
+    try {
+      marked.use({ extensions: [{
+        name: 'noStrike', level: 'inline',
+        start(s) { return s.indexOf('~'); },
+        tokenizer(s) { const mm = s.match(/^~+/); if (mm) return { type: 'noStrike', raw: mm[0], text: mm[0] }; },
+        renderer(t) { return t.text; }
+      }] });
+    } catch (e) {}
+    el.innerHTML = marked.parse(MD);
+    // Fallback only if the extension failed to load (e.g. offline CDN)
+    if (!katexInMarked && window.renderMathInElement) renderMathInElement(el, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '\\[', right: '\\]', display: true}
+      ], throwOnError: false
+    });
+  });
+  </script>
+</main>
+<footer>built 2026-12-12 14:04 · WM_surveybot</footer>
+<button id="qtab" onclick="qToggle()">❓ 질문</button>
+<aside id="qdrawer" hidden>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h3>❓ 질문함</h3><button class="qx" onclick="qToggle()">✕</button>
+  </div>
+  <p class="qhint">여기 남긴 질문은 다음 Claude 세션이 읽고 해당 페이지 내용을 보강한다. 본문을 드래그한 채 열면 그 문장이 함께 저장된다. (state/questions.json)</p>
+  <div id="qselbox" hidden><button onclick="qClearSel()">지우기</button><span class="qsellbl">선택한 문장</span><div id="qseltxt"></div></div>
+  <textarea id="qtext" rows="4" placeholder="이 페이지에서 헷갈리는 점 / 보강하고 싶은 내용..."></textarea>
+  <button id="qsave" onclick="qSave()">저장</button>
+  <div id="qmsg"></div>
+  <div class="qlisthead">대기 중 질문 (open)</div>
+  <ul id="qlist"></ul>
+</aside>
+<script>
+async function runUpdate(){
+  const st = document.getElementById('upd-status');
+  st.textContent = '업데이트 중… (arXiv/HF 수집 → 사이트 재생성, 1~2분)';
+  try{
+    const r = await fetch('/api/update', {method:'POST'});
+    const j = await r.json();
+    st.textContent = j.summary || JSON.stringify(j);
+    if(j.ok) setTimeout(()=>location.reload(), 1500);
+  }catch(e){
+    st.textContent = '서버가 없습니다 — 터미널에서 `python surveybot/serve.py` 실행 후 http://localhost:8777 로 접속하세요. (요약·딥다이브 생성은 Claude 세션에서 /wm-survey)';
+  }
+}
+</script>
+<script>
+let _qsel = '';
+document.addEventListener('selectionchange', () => {
+  const s = String(window.getSelection() || '').trim();
+  if (s) _qsel = s.slice(0, 400);
+});
+function qToggle(){
+  const d = document.getElementById('qdrawer');
+  d.hidden = !d.hidden;
+  if (!d.hidden) { qShowSel(); qLoad(); }
+}
+function qShowSel(){
+  const box = document.getElementById('qselbox');
+  box.hidden = !_qsel;
+  if (_qsel) document.getElementById('qseltxt').textContent = _qsel;
+}
+function qClearSel(){ _qsel = ''; qShowSel(); }
+async function qLoad(){
+  const ul = document.getElementById('qlist');
+  try {
+    const r = await fetch('/api/questions');
+    const j = await r.json();
+    const qs = j.questions || [];
+    ul.innerHTML = qs.length ? '' : '<li class="qempty">없음</li>';
+    for (const q of qs) {
+      const li = document.createElement('li');
+      const a = document.createElement('a'); a.href = q.page || '#';
+      a.textContent = q.title || q.page || '(페이지 미상)';
+      const t = document.createElement('div'); t.className = 'qbody'; t.textContent = q.text;
+      const meta = document.createElement('span'); meta.className = 'qmeta'; meta.textContent = q.ts + ' · ' + q.id;
+      const del = document.createElement('button'); del.className = 'qdel'; del.textContent = '삭제';
+      del.onclick = () => qDismiss(q.id);
+      li.append(a, t, meta, del);
+      ul.appendChild(li);
+    }
+  } catch (e) {
+    ul.innerHTML = '<li class="qempty">서버 필요 — python surveybot/serve.py 실행 후 localhost:8777 접속</li>';
+  }
+}
+async function qSave(){
+  const txt = document.getElementById('qtext').value.trim();
+  const msg = document.getElementById('qmsg');
+  if (!txt) { msg.textContent = '내용을 입력하세요'; return; }
+  const h1 = document.querySelector('h1');
+  const payload = {
+    page: location.pathname.split('/').pop() || 'index.html',
+    title: h1 ? h1.innerText.trim() : document.title,
+    selection: _qsel, text: txt,
+  };
+  try {
+    const r = await fetch('/api/question', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+    const j = await r.json();
+    if (j.ok) {
+      msg.textContent = '저장됨 (' + j.id + ') — 다음 Claude 세션에서 처리';
+      document.getElementById('qtext').value = ''; _qsel = ''; qShowSel(); qLoad();
+    } else msg.textContent = j.summary || '저장 실패';
+  } catch (e) {
+    msg.textContent = '서버 필요 — python surveybot/serve.py 실행 후 localhost:8777 접속';
+  }
+}
+async function qDismiss(id){
+  try {
+    await fetch('/api/question_dismiss', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id})});
+    qLoad();
+  } catch (e) {}
+}
+</script>
+</body></html>
