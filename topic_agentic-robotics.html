@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WM / VLA Survey</title>
+<style>
+:root{--panel:#fff;--ink:#1a1f2e;--mut:#6b7280;--line:#e6e8ee;--accent:#3b5bdb}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;color:var(--ink);background:#f4f6fb}
+header{background:linear-gradient(135deg,#0b1020,#1e293b);color:#fff;padding:26px 20px}
+header .wrap{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header h1{margin:0 0 6px;font-size:24px;letter-spacing:-.3px}
+header h1 a{color:#fff;text-decoration:none}
+header p{margin:0;color:#aab3c5;font-size:13px}
+header p a{color:#9db4ff}
+.nav{display:flex;gap:10px}
+.btn{display:inline-block;padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:700;text-decoration:none;cursor:pointer;border:0}
+.btn.primary{background:#3b5bdb;color:#fff}
+.btn.primary:hover{background:#4c6ef5}
+.btn.ghost{background:rgba(255,255,255,.12);color:#e7ecf5;border:1px solid rgba(255,255,255,.25)}
+.btn.ghost:hover{background:rgba(255,255,255,.2)}
+#upd-status{font-size:12px;color:#ffdeb0;margin-top:6px;min-height:14px}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 64px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mut);font-size:13px;font-weight:700;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip .n{opacity:.65;font-weight:600;margin-left:4px;font-size:11.5px}
+h2.date{font-size:15px;color:var(--mut);font-weight:600;margin:30px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.card{display:grid;grid-template-columns:340px 1fr;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card.big{border-left:4px solid #e03131}
+.card.pending{border-left:4px solid #f59f00;background:#fffdf5}
+.card .L{min-width:0}
+.card h3{margin:0 0 8px;font-size:16px;line-height:1.35}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--accent);text-decoration:underline}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.badge{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:#eef1f7;color:#374151}
+.badge.org{background:#ffe3e3;color:#c92a2a}
+.badge.conf{background:#e7f5ff;color:#1971c2}
+.badge.arxiv{background:#f1f3f5;color:#495057}
+.badge.up{background:#fff4e6;color:#e8590c}
+.badge.bw{background:#fff3bf;color:#9a6700}
+.badge.pri{font-weight:800;letter-spacing:.2px;cursor:help;border:1px solid transparent}
+.badge.pri.gA{background:#12b886;color:#fff}
+.badge.pri.gB{background:#40c057;color:#fff}
+.badge.pri.gC{background:#fab005;color:#3d2c00}
+.badge.pri.gD{background:#fd7e14;color:#fff}
+.badge.pri.gE{background:#e9ecef;color:#868e96}
+.badge.rig{background:#eef2ff;color:#3b4a8a;font-weight:700;cursor:help;border:1px solid #dbe1f5}
+.badge.rig.dd{background:#e6fcf5;color:#0b7285;border-color:#63e6be}
+.R{min-width:0}
+.sum{margin:0 0 10px;font-size:14px;color:#374151;line-height:1.6}
+.muted{color:#9aa3b2;font-style:italic}
+.f{font-size:13px;color:#4b5563;display:flex;gap:8px;align-items:baseline;margin:6px 0}
+.lbl{flex:0 0 56px;color:#94a3b8;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.pm{margin:0;padding-left:18px;line-height:1.55}
+.pm.plus li::marker{content:"+ ";color:#2b8a3e;font-weight:700}
+.pm.minus li::marker{content:"− ";color:#c92a2a;font-weight:700}
+.catv{font-weight:600;padding:1px 8px;border-radius:6px}
+.catv.catknown{background:#ebfbee;color:#2b8a3e}
+.catv.catnew{background:#fff4e6;color:#e8590c}
+.f.col{flex-direction:column;align-items:stretch;gap:5px}
+.cmps{display:flex;flex-wrap:wrap;gap:5px}
+.cmp{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#3b4ba8;border:1px solid #dfe3fb}
+.scoretab{border-collapse:collapse;width:100%;font-size:12px;margin-top:2px}
+.scoretab th,.scoretab td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.scoretab th{background:#f1f3f9;color:#475569;font-weight:700;font-size:11px}
+.scoretab td.mt{color:#64748b;white-space:nowrap}
+.scoretab td.me{font-weight:800;color:#2b8a3e;white-space:nowrap}
+.scoretab .note{color:#9aa3b2;font-size:10.5px}
+.fig{max-width:100%;max-height:200px;object-fit:contain;border-radius:10px;border:1px solid var(--line);margin:10px 0 0;background:#fff}
+.meta{font-size:12px;color:var(--mut)}
+.meta a{color:var(--accent);text-decoration:none}.meta a:hover{text-decoration:underline}
+.empty{color:var(--mut);font-size:14px;padding:30px 0}
+footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:12px}
+.dd-list{list-style:none;padding:0}
+.dd-list li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:10px 0}
+.dd-list a{font-size:16px;font-weight:700;color:var(--ink);text-decoration:none}
+.dd-list a:hover{color:var(--accent)}
+.dd-list .src{font-size:12px;color:var(--mut);margin-top:4px}
+article.dd{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px 34px;line-height:1.7;font-size:15px}
+article.dd img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+article.dd pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overflow-x:auto;font-size:13px}
+article.dd code{background:#eef1f7;padding:1px 5px;border-radius:4px;font-size:13px}
+article.dd pre code{background:none;padding:0}
+article.dd table{border-collapse:collapse;width:100%;font-size:13.5px}
+article.dd th,article.dd td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+article.dd th{background:#f1f3f9}
+article.dd blockquote{border-left:4px solid #c5cae9;margin:10px 0;padding:4px 14px;color:#4b5563;background:#f8f9ff}
+@media(max-width:760px){
+.card{grid-template-columns:1fr;gap:10px}
+header .wrap{flex-direction:column;align-items:stretch;min-width:0}
+.nav{width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;padding-bottom:4px;scrollbar-width:thin}
+.nav .btn{flex:0 0 auto;white-space:nowrap}
+main{padding:18px 14px 56px}
+article.dd{padding:22px 18px}
+}
+</style><style>
+#qtab{position:fixed;right:0;top:45%;z-index:60;writing-mode:vertical-rl;padding:14px 9px;border:1px solid var(--line);border-right:none;border-radius:10px 0 0 10px;background:#3b5bdb;color:#fff;font-weight:700;cursor:pointer;font-size:13px;letter-spacing:2px}
+#qtab:hover{background:#4c6ef5}
+#qdrawer{position:fixed;right:0;top:0;height:100%;width:360px;max-width:92vw;z-index:70;background:var(--panel,#fff);border-left:1px solid var(--line);box-shadow:-4px 0 18px rgba(16,24,40,.14);padding:18px;overflow-y:auto;font-size:13.5px;box-sizing:border-box}
+#qdrawer h3{margin:0;font-size:15px}
+#qdrawer .qx{border:none;background:none;font-size:16px;cursor:pointer;color:#64748b}
+#qdrawer .qhint{color:#64748b;font-size:12px;margin:8px 0 10px}
+#qselbox{background:#f8f9ff;border:1px solid #dbe1f5;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:12px}
+#qselbox .qsellbl{font-weight:700;color:#3b4a8a;margin-right:6px}
+#qselbox button{float:right;border:none;background:none;color:#94a3b8;cursor:pointer;font-size:11px}
+#qtext{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:9px;font-size:13.5px;font-family:inherit;resize:vertical}
+#qsave{width:100%;margin-top:8px;padding:9px;border:none;border-radius:8px;background:#3b5bdb;color:#fff;font-weight:700;cursor:pointer}
+#qsave:hover{background:#4c6ef5}
+#qmsg{font-size:12px;color:#2b8a3e;margin:7px 0;min-height:16px}
+.qlisthead{font-weight:700;font-size:12.5px;color:#475569;margin:14px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+#qlist{list-style:none;margin:0;padding:0}
+#qlist li{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:7px 0;position:relative}
+#qlist li a{font-weight:700;font-size:12.5px}
+#qlist .qbody{margin:4px 0 2px;white-space:pre-wrap}
+#qlist .qmeta{color:#94a3b8;font-size:11px}
+#qlist .qdel{position:absolute;right:8px;top:8px;border:none;background:none;color:#c92a2a;cursor:pointer;font-size:11px}
+#qlist .qempty{border:none;color:#94a3b8;padding:4px 0}
+</style>
+<script defer src="/visitor-counter.js" data-site="wm-survey-site"></script></head>
+<body>
+<!-- hub-nav: cross-site hub links (1단계 시험 — 이 블록 삭제로 원복) -->
+<nav style="display:flex;align-items:center;gap:14px;padding:6px 18px;font-size:12px;border-bottom:1px solid rgba(127,127,127,.25)">
+  <span style="opacity:.55;letter-spacing:.12em;font-size:10px">HUB</span>
+  <a href="https://jaeukmoon.github.io/TSF/" style="color:inherit;opacity:.7;text-decoration:none">📈 TSF</a>
+  <strong style="opacity:.9">🤖 WAM</strong>
+</nav>
+<!-- /hub-nav -->
+<header><div class="wrap">
+  <div>
+    <h1><a href="index.html">Agentic Robotics</a></h1>
+    <p>LLM·VLM·코딩 에이전트가 하네스로 로봇을 제어하는 연구 — 직접 명령, 코드, 스킬/도구, 정책 감독, 기억·자기개선, 벤치마크 · <a href="index.html">← 주제 목록</a></p>
+    <div id="upd-status"></div>
+  </div>
+  <div class="nav">
+    <a class="btn ghost" href="index.html">논문 서베이</a>
+    <a class="btn ghost" href="deepdives.html">📚 딥다이브</a>
+    <a class="btn ghost" href="background.html">🧠 배경지식</a>
+    <a class="btn ghost" href="datasets.html">📊 데이터셋</a>
+    <a class="btn ghost" href="study_physicalai.html">PhysicalAI</a>
+    <a class="btn ghost" href="study_applied_engineering.html">Applied Engineering</a>
+    <a class="btn ghost" href="lab.html">🔒 Lab</a>
+    <a class="btn ghost" href="https://github.com/jaeukmoon/wm-survey-site/issues/new?labels=suggestion&title=%5B%EC%A0%9C%EC%95%88%5D%20&body=%23%23%20%EC%A0%9C%EC%95%88%20%EC%9C%A0%ED%98%95%20%28%ED%95%B4%EB%8B%B9%EC%97%90%20x%20%ED%91%9C%EC%8B%9C%29%0A-%20%5B%20%5D%20%EB%85%BC%EB%AC%B8%20%EC%B6%94%EA%B0%80%20%28arXiv%20%EB%A7%81%ED%81%AC/%EC%A0%9C%EB%AA%A9%29%0A-%20%5B%20%5D%20%EB%B0%B0%EA%B2%BD%EC%A7%80%EC%8B%9D%20%EC%A3%BC%EC%A0%9C%20%EC%B6%94%EA%B0%80%0A-%20%5B%20%5D%20%EA%B8%B0%EB%8A%A5%20%EC%A0%9C%EC%95%88%0A%0A%23%23%20%EB%82%B4%EC%9A%A9%0A%0A" target="_blank" rel="noopener">💡 건의</a>
+    <button class="btn primary" onclick="runUpdate()">⟳ 논문 업데이트</button>
+  </div>
+</div></header>
+<main>
+  <p class="sum muted">🧭 주제 요약은 카드가 3장 이상 모이면 만들어집니다 (현재 0장).</p>
+  <section>
+    <h2 class="date">⏳ 요약 전 후보 (2026-12-11 수집 · 81편)</h2>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2610.19600" target="_blank" rel="noopener">Cracking Mobile Manipulation: From Failure Diagnosis to Agentic Robot System</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2610.19600</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Recent vision-language-action (VLA) models have shown strong performance on local robot manipulation, yet their success does not readily translate to long-horizon mobile manipulation. In our experiments, a pretrained sub…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2610.19155" target="_blank" rel="noopener">FACT: A Multimodal Force-Action-Track Foundation Model for Human-to-Robot Dexterity</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2610.19155</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Human demonstrations offer a scalable alternative to costly robot data collection for dexterous manipulation, but most human datasets lack force measurements. Dexterous manipulation requires not only visual and proprioce…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2610.40565" target="_blank" rel="noopener">Gym-Anything for Robotics: Scaling physical simulations with digital agents</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2610.40565</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Realistic, fast robotics simulations could enable large-scale training of embodied AI models that transfer to the real world. However, despite decades of progress, available simulations cover only a narrow range of real-…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2610.42053" target="_blank" rel="noopener">REA: A Routed Embodied Agent Runtime for Asynchronous Brain-Cerebellum Control</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2610.42053</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Foundation models are becoming remarkably reliable at high-level reasoning, yet they remain too slow and costly to serve as fine-grained controllers. Conversely, fast policies like VLAs and whole-body controllers offer m…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2610.42141" target="_blank" rel="noopener">RoboArchitect: Automating the Design of Robotic Agents with Persistent Memory</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2610.42141</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Recent work shows that a frozen robot policy performs far better inside an agent harness, where control code decides when to query the policy, consult vision tools, or command the arm directly. Yet today these harnesses …</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.03622" target="_blank" rel="noopener">D&amp;A: Decoupling Description and Assessment Enables VLMs as Zero-Shot Robotic Reward Models</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.03622</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Vision-Language Models (VLMs) hold promise for zero-shot video task-progress estimation in robot learning, yet existing frameworks frequently suffer from confirmation bias, hallucinating progress in failed executions due…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.03138" target="_blank" rel="noopener">KlaskTron: An Open-Source Platform for Physical Adversarial Multi-Agent RL</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.03138</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Progress in robot learning, particularly physical multi-agent reinforcement learning (MARL), is currently challenged by a limited availability of accessible, standardized benchmarks. While simulation-based MARL has produ…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.04974" target="_blank" rel="noopener">LLMs as MDP Designers: A Dependency-Aware Agentic Framework for Automated Robot Policy Generation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.04974</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — We investigate the automated generation of executable robot reinforcement learning (RL) policies from natural-language task descriptions. Rather than using large language models (LLMs) as execution-time decision makers, …</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2609.05178" target="_blank" rel="noopener">LIBERO-RECOVER: Beyond Task Success Towards Failure Recovery in Robotic Manipulation Models</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2609.05178</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Vision-Language-Action (VLA) or World Action (WAM) models have recently demonstrated remarkable performance in robotic manipulation. On LIBERO, SOTA method have achieved nearly 100\% success rates, seemingly suggesting t…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.24494" target="_blank" rel="noopener">RECLAIM: Robot-Vision-Informed Adversarial Patch Defense via Embodied Attention Feedback</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.24494</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Vision-language-action policies control embodied agents through a perception-action loop grounded in physical interaction, where adversarial patches can corrupt action predictions and thereby alter subsequent observation…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2606.24152" target="_blank" rel="noopener">Autonomous Video Generation for Self-Evolving World Models</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2606.24152</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Large-scale video generation models are increasingly described as world models because they can learn rich spatiotemporal regularities from visual data. We argue that an ideal world model should benefit in a self-evolvin…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.25656" target="_blank" rel="noopener">A$^2$-VLA: Adapting Vision-Language-Action Policies to New Tools through Agentic Affordance Discovery</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.25656</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Tools with different shapes can have similar functions, but transferring manipulation skills across tools requires understanding how tool geometry relates to the specific task and adjusting the manipulation strategy acco…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.25580" target="_blank" rel="noopener">FlashX: Scaling Robotic Experience Reuse for Embodied Agents with CBA-Based NAND Flash</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.25580</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Embodied agents are emerging as a promising paradigm for complex robotic tasks, leveraging Vision-Language-Action (VLA) and World Action Models (WAMs) to generate actions through Diffusion Transformer (DiT)-based iterati…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.09892" target="_blank" rel="noopener">On Agentic Manipulation Policies</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.09892</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Recent work on robot manipulation has focused on specialist policies trained on demonstrations. We show that generalist AI models can control manipulators more reliably than specialist policies such as vision-language-ac…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2604.26509" target="_blank" rel="noopener">3D Generation for Embodied AI and Robotic Simulation: A Survey</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2604.26509</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Embodied AI and robotic systems increasingly depend on scalable, diverse, and physically grounded 3D content for simulation-based training and real-world deployment. While 3D generative modeling has advanced rapidly, emb…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.29377" target="_blank" rel="noopener">Contact Harness: Enabling VLM Agents to Perform Contact-Rich Manipulation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.29377</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Agents built on pretrained VLMs have demonstrated zero-shot control of real robots, but vision alone is often insufficient for reliable contact-state assessment in contact-rich manipulation. Force and tactile feedback pr…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.34778" target="_blank" rel="noopener">Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.34778</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Recent vision-language models (VLMs) can act as robot-use agents that understand diverse scenes and control robots through policy code and tools. However, they predict 3D gripper poses poorly even with extended reasoning…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.41846" target="_blank" rel="noopener">Harness$^2$: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.41846</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Robot agents built on vision-language models (VLMs) now lead general manipulation benchmarks, yet they still fail at fine-grained manipulation, where success depends on millimeter alignment and stable contact. These agen…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.41797" target="_blank" rel="noopener">RoMA: VLM as Universal Robot Policy via Environment Scaling</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.41797</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Everyday world knowledge, coding, 2D grounding, and mathematics already give vision-language models (VLMs) the capabilities to model 3D physical scenes in code and infer 3D geometry from RGB images. We introduce RoMA, sh…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.41757" target="_blank" rel="noopener">WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.41757</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Evaluating embodied world models requires assessing physical plausibility, 3D geometry, and instruction-aligned behavior across diverse simulators, embodiments, and rollout modes. Existing benchmarks rely on fixed task s…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.41729" target="_blank" rel="noopener">Navigation Code World Model: Decoupling Semantic Path Planning from Visual Rendering</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.41729</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Language-guided mobile navigation benefits from world models that forecast future egocentric views before acting. However, mode collapse and weak cross-domain generalization persist in navigation video world models built…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.41697" target="_blank" rel="noopener">WB-RSI: Recursive Self-Improvement for Humanoid Whole-Body Manipulation through World-Model Planning and Active Perception</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.41697</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Humanoid robots deployed for whole-body manipulation should improve from their own experience rather than wait for offline retraining. Achieving such recursive self-improvement (RSI) on humanoids requires accumulating an…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.41658" target="_blank" rel="noopener">RAPID: Architecture-Agnostic Post-Training for Real-World Humanoid Manipulation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.41658</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Humanoid robots promise versatile deployment across domestic and industrial settings by unifying legged mobility with bimanual dexterity. While pretrained vision-language-action (VLA) models, world action models (WAMs), …</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.41643" target="_blank" rel="noopener">HoloMotion-2 Technical Report</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.41643</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Achieving general purpose humanoid control requires moving beyond rigid, single format tracking interfaces to serve diverse upstream systems, from teleoperators and motion planners to high level embodied agents. This cal…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.41449" target="_blank" rel="noopener">A Dataset and Benchmark for End-of-Life Desktop Disassembly</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.41449</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — End-of-life (EoL) desktop disassembly requires understanding the product&#x27;s current state, identifying and locating components, and determining subsequent operations for both computer-assisted human disassembly and roboti…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.41406" target="_blank" rel="noopener">Look Before You Jump In: A Closed-Loop Benchmark of Household Hazards for VLM Agents and VLAs</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.41406</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Large models now control robots, either as vision-language-action models (VLAs) or as vision-language model (VLM) agents that call motion tools. A harmless instruction can still cause harm when the scene is dangerous, su…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.41314" target="_blank" rel="noopener">RIFT: How Faithfully Can Agents Reconstruct Interactive Worlds?</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.41314</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Reconstructing physically interactive 3D environments from a single casual photograph offers a low-cost path to scalable robot learning, yet requires inferring occluded cavities and part kinematics from static outer surf…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.41005" target="_blank" rel="noopener">TwinScaler: Scaling Up Real-world Robot Demonstrations via Automated Digital Twin Reconstruction, Identification, and Simulation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.41005</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Robot learning requires scalable robot data; however, real-world data collection is costly and simulation data suffer from sim-real gaps in visual appearance, spatial geometry, interaction outcomes, and physical properti…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.40769" target="_blank" rel="noopener">RoboVerify: A Self-Verification Framework for Agentic Robotics</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.40769</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Large language model (LLM) agents are a promising way to control robots, but frontier agents are costly. A hierarchical design eases this: a vision-language-action (VLA) policy (System 1) executes most manipulation steps…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.40749" target="_blank" rel="noopener">Code2RSI: Towards Recursive Self-Improvement for Real-to-Sim Code World Models</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.40749</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Generative models have shown promise in constructing interactive world. However, these worlds can appear visually plausible and exhibit desired outcomes without faithfully modeling the underlying physical interactions th…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.40563" target="_blank" rel="noopener">CaAP: Code as Adaptive Policies for Cold-Start Robot Manipulation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.40563</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Code-as-policy methods enable robot manipulation without task-specific training, but they often achieve low zero-shot success and require extensive interaction to adapt to new tasks. We present CaAP, a framework that imp…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.35981" target="_blank" rel="noopener">Stage by Stage: Coordinating Vision-Language-Action Policy and Code-as-Policy for Long-Horizon Manipulation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.35981</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Hierarchical embodied agents for long-horizon manipulation increasingly leverage vision-language models (VLMs) to coordinate pretrained vision-language-action (VLA) policies and Code-as-Policy programs. However, executor…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.39507" target="_blank" rel="noopener">KitchenVLM: Vision-Language Corrections for Robotic Execution of Human Tasks</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.39507</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — In this paper, we present KitchenVLM, a multimodal framework for generating and optimizing executable robot actions from human instructional videos. While recent advances in video understanding and step generation have s…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.02446" target="_blank" rel="noopener">WASD: Writing Agents Steer Dreams</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.02446</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — General-purpose agents offer strong spatial and task reasoning but are too slow for closed-loop control; robotic foundation models (RFMs) act at the control rate but struggle in out-of-distribution states. Combining them…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.02290" target="_blank" rel="noopener">GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.02290</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Developing reliable robot controllers for long-horizon manipulation requires iterative debugging, task-specific adaptation, and the reuse of previously acquired capabilities. We introduce GigaEvo-Robotics, an agentic evo…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.01746" target="_blank" rel="noopener">Agentic AI for Long-Horizon Robotic Tasks: A Qualitative Comparison of Design Approaches</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.01746</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Large language models (LLMs) have given rise to digital agents that plan, call tools and reflect on their own outputs. A growing number of robot frameworks transfer this pattern to long-horizon physical tasks, using a fo…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.01632" target="_blank" rel="noopener">Re-enact, Don&#x27;t Reconstruct: Compiling Human Videos into Physically Grounded Humanoid Data</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.01632</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Useful demonstrations for humanoid learning span diverse scenes and tasks, satisfy physical constraints, and carry dense per-frame annotations. Human videos are a scalable source, typically used by reconstructing and ret…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.00978" target="_blank" rel="noopener">Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.00978</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — General-purpose agents excel at reasoning, planning, and tool use, yet reliable physical task completion remains challenging. World-action models (WAMs) can bridge this gap, but physical capability alone does not make th…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.00957" target="_blank" rel="noopener">RoboSimReady: Can Coding Agents Construct Simulation from Real Observation for Robot Interaction?</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.00957</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Simulation is a proving ground for robot learning and evaluation, yet building high-fidelity simulated worlds still demands costly manual effort. Despite rapid gains in coding agents, it remains unclear whether they can …</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.00636" target="_blank" rel="noopener">Physical AI through Touch: From Embodied Perception and Learning to Foundation and World Models for Robotic Manipulation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.00636</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Robotic manipulation requires the acquisition and regulation of physical interactions under uncertainty. This review develops an interaction-centric perspective on Physical AI in which tactile observations are generated …</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.00289" target="_blank" rel="noopener">Proxy2Policy: From a Single Image to Robot Policies via a Proxy Scene</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.00289</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Synthesizing demonstrations in reconstructed scenes reduces costly manual data collection for robot policy learning. For scalable deployment, we study demonstration synthesis from a single RGB-D image. However, effective…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.00190" target="_blank" rel="noopener">Large Language and Vision-Language Models as World Models: A Survey</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.00190</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Recent advances have reframed Artificial Intelligence (AI) around world models, internal simulators that predict environmental dynamics and support general intelligence. This review surveys Large Language Models (LLMs) a…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.06301" target="_blank" rel="noopener">Agentic Policies: A Tutorial</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.06301</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — General-purpose policies are a goal of modern robotics. One route is to train ever-larger robot foundation models on as much robot data as possible, as internet-scale data did for language models. But robot data is scarc…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.06252" target="_blank" rel="noopener">Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.06252</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Many imitation learning robot policies are trained in simulation on demonstrations from a teacher, privileged code that reads ground-truth object states and contacts. However, these policies can perform poorly and substa…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.05836" target="_blank" rel="noopener">Beyond Motion Execution: Benchmarking Embodied Agents on Wet-Lab Operations and Procedures</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.05836</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Completing a manipulation sequence does not guarantee wet-lab task success: an agent may still spill a reagent, miss a target mass, or overshoot a titration endpoint. We therefore introduce a 20-task dual-arm simulation …</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.05579" target="_blank" rel="noopener">Agentic Hill Climbing: Test-Time Policy Optimization for Robot Learning</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.05579</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Must a robot reason at every step to benefit from a general-purpose agent&#x27;s capabilities? We investigate a different paradigm: using agent computation to improve a robot policy rather than requiring the agent to control …</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.05107" target="_blank" rel="noopener">HandoffSelect: External Skill Retrieval and World-Model-Guided Selection for Robotic Manipulation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.05107</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — When a robot agent reviews its execution history, it may find that its existing skills cannot meet a task requirement. It can import established skills from the web to fill the gap. As the library grows, however, several…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.05002" target="_blank" rel="noopener">Lower Cost, Better Actions: ManipISA for Open-Weight Robot Agents</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.05002</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Robot-use agents (RUAs) built on large language models (LLMs) now compete with vision-language-action (VLA) models and world action models (WAMs) on robot manipulation leaderboards. We ask how far agents can go when thei…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2610.12457" target="_blank" rel="noopener">SpatialHarness: Augmenting Spatial Observability for Precise Robotic Manipulation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2610.12457</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Frontier multimodal foundation models (e.g., GPT-6 Astra) have recently shown strong potential for direct robotic control, yet their performance on precise manipulation remains limited. We argue that an important source …</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2511.18112" target="_blank" rel="noopener">EchoVLA: Robotic Vision-Language-Action Model with Synergistic Declarative Memory for Mobile Manipulation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2511.18112</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Recent progress in Vision-Language-Action (VLA) models has enabled embodied agents to interpret multimodal instructions and perform complex tasks. However, existing VLAs are mostly confined to short-horizon, table-top ma…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.03411" target="_blank" rel="noopener">USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.03411</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Simulation-ready everyday objects are essential for robot learning in simulation, where policies must handle objects that combine physically different parts. Existing generators cannot give every part of an object its ow…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.04162" target="_blank" rel="noopener">DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.04162</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Training a single high-frequency motor control policy that captures many skills with reinforcement learning (RL) increasingly requires many GPUs working together. Yet today&#x27;s pipelines run simulation, data storage, and p…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2606.10614" target="_blank" rel="noopener">Dexterous Point Policy: Learning Point-based Dexterous Hand Policies from Human Demonstrations</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2606.10614</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Robotic foundation models pre-trained on human demonstration videos have shown promise, but a significant embodiment gap remains when the resulting policies are deployed on real robots. A common remedy is to fine-tune th…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.03110" target="_blank" rel="noopener">InterTrojan: Interaction-Aware Backdoor Attacks on Multi-Agent Vision-Language-Action Systems</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.03110</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Vision-language-action (VLA) models are moving from single-robot control to teams of embodied agents that share a workspace, observe one another, and coordinate over long horizons. This shift creates a new attack surface…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.03051" target="_blank" rel="noopener">CONMAN: Steering LLM Agent Actions via Contrastive World Model Manipulation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.03051</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Large language model (LLM) agents can enhance action planning by leveraging a world model (WM) to predict the resulting next state for each candidate action, which is then scored by an evaluator to guide action selection…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.02556" target="_blank" rel="noopener">SageVLA-D0: A Dual-System Framework for High-Frequency Interaction-Aware Dexterous Manipulation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.02556</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Generalist vision-language-action(VLA) policies can generate task-level plans, but dexterous manipulation requires adapting ongoing actions to changing contact conditions while preserving task intent. We present SageVLA-…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.11007" target="_blank" rel="noopener">ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.11007</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Robot datasets continue to grow, yet a new embodiment can still lack training data for tasks already demonstrated on other robots. Differences in mechanics, action interfaces, and camera observations limit the transfer o…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.11498" target="_blank" rel="noopener">Humanoid World: A Comprehensive Benchmark for Humanoid Loco-Manipulation from Simulation to the Real World</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.11498</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Humanoid robots need to coordinate locomotion, posture, and dexterous hand actions in human environments, yet collecting demonstrations by teleoperation is costly and hard to scale across embodiments. Simulation is a sca…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.10550" target="_blank" rel="noopener">Dex-DAgger: Correcting Dexterous Hand Policies with a Compliant Active Leader Glove</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.10550</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Human-in-the-loop DAgger improves a robot policy by training on human corrections of its failures. Correcting a dexterous hand requires feedback of the policy&#x27;s intended action and of the hand&#x27;s contact with the object. …</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.10458" target="_blank" rel="noopener">Patch, Don&#x27;t Retrain: Can LLM Agents Program the Weights of a Complex Robot Policy?</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.10458</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Autoresearch agents built on large language models (LLMs) improve software by proposing, testing, and merging changes to code. Recent work suggests that LLMs can also read and write neural network weights directly. We as…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2511.11478" target="_blank" rel="noopener">Rethinking Progression of Memory State in Robotic Manipulation: An Object-Centric Perspective</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2511.11478</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — As embodied agents operate in increasingly complex environments, the ability to perceive, track, and reason about individual object instances over time becomes essential, especially in tasks requiring sequenced interacti…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.10332" target="_blank" rel="noopener">Code as DAgger: Teaching Robot Policies to Recover through Agentic Coding</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.10332</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — End-to-end robot policies trained on expert demonstrations via imitation learning have achieved great success across wide range of tasks. However, small errors can compound during rollouts, leading policies into out-of-d…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.10228" target="_blank" rel="noopener">Game Agents Are Zero-Shot Robot Agents: Gamified Embodiment Alignment for Contact-Rich Manipulation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.10228</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Prevailing Vision-Language-Action (VLA) paradigms assume dexterous manipulation requires thousands of in-domain robot teleoperation trajectories or policy fine-tuning. Meanwhile, generalist 3D video game foundation agent…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.10080" target="_blank" rel="noopener">PhysicalHarm: Safety Testing of Foundation Models for Robotics</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.10080</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Foundation models are increasingly used for robot control, with language models as robot coding agents and vision-language-action (VLA) policies turning camera images and an instruction into motion. We present PhysicalHa…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.09980" target="_blank" rel="noopener">RoboShadow: Benchmarking Bimanual Manipulation Policies in the Simulated Shadow of a Real Workbench</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.09980</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Generalist manipulation policies -- vision-language-action models (VLAs), world action models (WAMs) and, increasingly, vision-language models (VLMs) acting as policies -- are now ranked on purely simulated benchmarks. T…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.13474" target="_blank" rel="noopener">CoEvoDAgger: A Self-Improving Agentic DAgger Framework for Robot Manipulation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.13474</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Pretrained vision-language-action (VLA) policies often fail to recover once compounding errors push them into out-of-distribution states. DAgger addresses this distribution shift through expert interventions, but online …</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.13239" target="_blank" rel="noopener">PhysGuide: Steering Robotic Actions through Active Physical Perception</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.13239</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Vision-language-action (VLA) models and world-action models (WAMs) enable versatile manipulation, yet tasks sensitive to physical properties require quantitative information that visual and tactile observations do not di…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.12633" target="_blank" rel="noopener">Observation-Guided Coordination of Geometry and Local VLA Policies for Long-Horizon Manipulation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.12633</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Long-horizon manipulation requires deciding when a local action has made enough progress to transfer control between executors. Building on HexaShell, we introduce a stateful agentic execution harness that coordinates ge…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.12561" target="_blank" rel="noopener">HanToken: Compact Visuomotor Policies for Bimanual Dexterous Imitation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.12561</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — In bimanual dexterous imitation, a policy must coordinate dozens of arm and hand joints from limited demonstrations. Pretraining offers additional experience from large real or simulated datasets. We hypothesize that joi…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.11989" target="_blank" rel="noopener">HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.11989</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Despite significant advances in humanoid locomotion and manipulation, existing benchmarks primarily evaluate individual skills or their sequential compositions, overlooking the demands of whole-body coordination over lon…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.08887" target="_blank" rel="noopener">DemoShift-Bench: Are In-Context Learning Robot Policies Ready Beyond Curated Demonstrations?</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.08887</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — In-context learning (ICL) enables robot policies to perform unseen tasks from a human demonstration video without task-specific training. Existing evaluations rely on curated videos closely matched to the robot&#x27;s workspa…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.15228" target="_blank" rel="noopener">RoboExam: A Shared-Task Benchmark for Robotic Components and Systems</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.15228</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Robotic agents increasingly integrate vision-language reasoning, action-outcome prediction, and robot control into interactive control loops. However, vision-language models (VLMs), action-conditioned world models (ACWMs…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.14682" target="_blank" rel="noopener">Loss Goes Down, the Robot Picks the Wrong Bowl: Embodied Priors Make Coding Agents Lifelong Robot Learners</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.14682</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Vision-language-action (VLA) policies must keep learning after deployment, yet continual fine-tuning erases skills in ways that training signals do not reveal: the loss falls while the robot reaches for the wrong object.…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.14607" target="_blank" rel="noopener">SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.14607</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Training generalist embodied agents requires massive closed-loop interaction across manipulation, legged locomotion, indoor navigation, and 3D flight in one physical world. Yet existing simulators lock physics to heavy g…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.14378" target="_blank" rel="noopener">Dataset as Policy: Generalizing Dexterity through Agentic Composition</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.14378</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Imitation learning has brought fine manipulation to multi-fingered robot hands, but every new object, scene, or task still calls for new teleoperated demonstrations and further training. Coding agents built on large lang…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.13899" target="_blank" rel="noopener">CaP-Safe: Benchmarking Adversarial Robustness of Agent-Generated Robot Programs</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.13899</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Coding agents can now program robots by iteratively developing code in simulation and delivering a standalone program that runs without the agent in the loop. However, this emerging programming paradigm introduces a new …</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.13848" target="_blank" rel="noopener">Agentic Progress Estimation for Robotic Tasks</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.13848</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Robot foundation models have achieved remarkable progress in robotic manipulation, yet they often do not verify whether their actions produce the intended effects. Agentic harnesses address this by monitoring execution w…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.17072" target="_blank" rel="noopener">From My Robot to Yours: Turning Local Experience into Transferable Robot Skills</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.17072</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Robot developers accumulate valuable experience when implementing and debugging tasks. To transfer this experience to a new embodiment, camera, or scene, learning-based approaches typically require new data and retrainin…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.16706" target="_blank" rel="noopener">Learn, Then Edit: LLM-Agent Weight-Space Programming for Continual VLA Learning</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.16706</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Vision-language-action (VLA) policies must keep acquiring skills after deployment, but fine-tuning them on a new task can erase the skills they already have. We present, to the best of our knowledge, the first study of w…</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.16579" target="_blank" rel="noopener">REUSE: REgrasping for USE in Task-Conditioned In-Hand Manipulation</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.16579</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — A dexterous hand can change how it holds a tool after picking it up, and tool use often requires it: a claw hammer picked for striking must be rotated in the hand before it can pry, closed scissors must be opened before …</p></div>
+    </article>
+    <article class="card pending" data-group="pending">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.17181" target="_blank" rel="noopener">3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications</a></h3>
+        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.17181</span></div>
+      </div>
+      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and d…</p></div>
+    </article>
+  </section>
+  <h2 class="date">📚 전체 카드</h2>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">0</span></button></div>
+  <p class="empty">아직 카드가 없습니다. 다음 일일 수집·요약 뒤 채워집니다.</p>
+  <script>
+function filterGroup(g, btn){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  if(btn) btn.classList.add('on');
+  document.querySelectorAll('main section').forEach(sec=>{
+    let vis=0;
+    sec.querySelectorAll('article.card').forEach(card=>{
+      const show = (g==='ALL') || (card.getAttribute('data-group')===g);
+      card.style.display = show ? '' : 'none';
+      if(show) vis++;
+    });
+    sec.style.display = vis ? '' : 'none';
+  });
+}
+</script>
+</main>
+<footer>built 2026-12-12 08:16 · WM_surveybot</footer>
+<button id="qtab" onclick="qToggle()">❓ 질문</button>
+<aside id="qdrawer" hidden>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h3>❓ 질문함</h3><button class="qx" onclick="qToggle()">✕</button>
+  </div>
+  <p class="qhint">여기 남긴 질문은 다음 Claude 세션이 읽고 해당 페이지 내용을 보강한다. 본문을 드래그한 채 열면 그 문장이 함께 저장된다. (state/questions.json)</p>
+  <div id="qselbox" hidden><button onclick="qClearSel()">지우기</button><span class="qsellbl">선택한 문장</span><div id="qseltxt"></div></div>
+  <textarea id="qtext" rows="4" placeholder="이 페이지에서 헷갈리는 점 / 보강하고 싶은 내용..."></textarea>
+  <button id="qsave" onclick="qSave()">저장</button>
+  <div id="qmsg"></div>
+  <div class="qlisthead">대기 중 질문 (open)</div>
+  <ul id="qlist"></ul>
+</aside>
+<script>
+async function runUpdate(){
+  const st = document.getElementById('upd-status');
+  st.textContent = '업데이트 중… (arXiv/HF 수집 → 사이트 재생성, 1~2분)';
+  try{
+    const r = await fetch('/api/update', {method:'POST'});
+    const j = await r.json();
+    st.textContent = j.summary || JSON.stringify(j);
+    if(j.ok) setTimeout(()=>location.reload(), 1500);
+  }catch(e){
+    st.textContent = '서버가 없습니다 — 터미널에서 `python surveybot/serve.py` 실행 후 http://localhost:8777 로 접속하세요. (요약·딥다이브 생성은 Claude 세션에서 /wm-survey)';
+  }
+}
+</script>
+<script>
+let _qsel = '';
+document.addEventListener('selectionchange', () => {
+  const s = String(window.getSelection() || '').trim();
+  if (s) _qsel = s.slice(0, 400);
+});
+function qToggle(){
+  const d = document.getElementById('qdrawer');
+  d.hidden = !d.hidden;
+  if (!d.hidden) { qShowSel(); qLoad(); }
+}
+function qShowSel(){
+  const box = document.getElementById('qselbox');
+  box.hidden = !_qsel;
+  if (_qsel) document.getElementById('qseltxt').textContent = _qsel;
+}
+function qClearSel(){ _qsel = ''; qShowSel(); }
+async function qLoad(){
+  const ul = document.getElementById('qlist');
+  try {
+    const r = await fetch('/api/questions');
+    const j = await r.json();
+    const qs = j.questions || [];
+    ul.innerHTML = qs.length ? '' : '<li class="qempty">없음</li>';
+    for (const q of qs) {
+      const li = document.createElement('li');
+      const a = document.createElement('a'); a.href = q.page || '#';
+      a.textContent = q.title || q.page || '(페이지 미상)';
+      const t = document.createElement('div'); t.className = 'qbody'; t.textContent = q.text;
+      const meta = document.createElement('span'); meta.className = 'qmeta'; meta.textContent = q.ts + ' · ' + q.id;
+      const del = document.createElement('button'); del.className = 'qdel'; del.textContent = '삭제';
+      del.onclick = () => qDismiss(q.id);
+      li.append(a, t, meta, del);
+      ul.appendChild(li);
+    }
+  } catch (e) {
+    ul.innerHTML = '<li class="qempty">서버 필요 — python surveybot/serve.py 실행 후 localhost:8777 접속</li>';
+  }
+}
+async function qSave(){
+  const txt = document.getElementById('qtext').value.trim();
+  const msg = document.getElementById('qmsg');
+  if (!txt) { msg.textContent = '내용을 입력하세요'; return; }
+  const h1 = document.querySelector('h1');
+  const payload = {
+    page: location.pathname.split('/').pop() || 'index.html',
+    title: h1 ? h1.innerText.trim() : document.title,
+    selection: _qsel, text: txt,
+  };
+  try {
+    const r = await fetch('/api/question', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)});
+    const j = await r.json();
+    if (j.ok) {
+      msg.textContent = '저장됨 (' + j.id + ') — 다음 Claude 세션에서 처리';
+      document.getElementById('qtext').value = ''; _qsel = ''; qShowSel(); qLoad();
+    } else msg.textContent = j.summary || '저장 실패';
+  } catch (e) {
+    msg.textContent = '서버 필요 — python surveybot/serve.py 실행 후 localhost:8777 접속';
+  }
+}
+async function qDismiss(id){
+  try {
+    await fetch('/api/question_dismiss', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({id})});
+    qLoad();
+  } catch (e) {}
+}
+</script>
+</body></html>
