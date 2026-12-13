@@ -146,9 +146,9 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-12 기준 · 카드 9장 · 이후 추가 7장</span></p>
+  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-12 기준 · 카드 9장 · 이후 추가 12장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">16</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">3</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">1</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">3</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">5</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">3</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">1</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">21</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">4</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">1</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">3</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">6</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">6</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">1</span></button></div>
   <section>
     <h2 class="date">2026-12-10 · 6편</h2>
     <article class="card big" data-group="Self-improvement">
@@ -313,6 +313,73 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <section>
+    <h2 class="date">2026-12-07 · 1편</h2>
+    <article class="card" data-group="Code as policy">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.11007" target="_blank" rel="noopener">ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · claude-sonnet-5-5-high</span><span class="badge rig" title="완성도(rigor) 65 · 프록시 추정">완성도 65</span><span class="badge arxiv">📄 arXiv</span><span class="badge up">▲ 32</span></div>
+        <div class="meta"><span class="id">2612.11007</span> · <a href="https://arxiv.org/abs/2612.11007" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">ReEmbody는 한 로봇의 시연 데이터를 다른 embodiment용 학습 데이터로 zero-shot 변환하는 프레임워크로, LLM 에이전트가 타깃 로봇용 controller 코드를 생성하고 측정 피드백으로 개선한다. 승인된 실행은 타깃 카메라 관측과 함께 렌더링되어 정책 fine-tuning에 쓰인다.</p><div class="f"><span class="lbl">기여</span><span>사전 정의된 task-family relation contract와 source replay에서 얻은 접촉·타이밍 증거를 LLM 에이전트에 주어 타깃 몸체에 맞는 grasp와 motion을 갖는 controller를 개발하게 한다. 물리·태스크 검사를 통과한 실행만 동기화된 타깃 카메라 관측과 action 쌍으로 렌더링해 타깃 데이터 없이 정책을 학습시킨다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>타깃 로봇의 task 시연 없이 두 종류의 실제 로봇에서 정책 배포까지 검증했다.</li><li>relation contract 피드백과 물리 진단 피드백을 분리해 실패 원인을 구분할 수 있다.</li><li>controller 성공과 학습된 정책 성공을 따로 측정해 데이터 품질 평가가 명확하다.</li><li>이동하는 head/wrist 카메라까지 포함한 동기화 관측을 렌더링해 배포 시점의 시각 도메인과 맞춘다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>해석: task-family template과 object role 등을 사람이 미리 정의해야 해 새 태스크로의 확장 비용이 크다.</li><li>해석: 실험 태스크가 소수(Cups, Blocks, Drawer 등)이고 실제 로봇 평가가 태스크당 20회 배치로 제한적이다.</li><li>해석: 타깃 workspace를 사진·영상·실측으로 따로 모델링해야 하고 controller 성공이 정책 성공으로 그대로 이어지지 않는다.</li><li>해석: RoboTwin 비교는 입력과 피드백이 서로 달라, 개선 폭이 에이전트 설계 때문인지 추가 정보 때문인지 분리하기 어렵다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">Code as policy: 데이터 전이를 위한 LLM controller 생성</span></div><div class="f"><span class="lbl">데이터셋</span><span>실제 AgileX COBOT-Magic 시연 150개(Cups, Blocks, Drawer)를 Franka와 Astribot S1(MuJoCo 및 실제 로봇)로 전이했고, RoboTwin 2.0은 aloha-agilex에서 ARX-X5, Franka, UR5-WSG, Piper로 전이했다.</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">RoboTwin code generation (RT)</span><span class="cmp">MimicGen-style transfer</span><span class="cmp">Target-body expert programs</span><span class="cmp">Source-policy direct transfer</span><span class="cmp">π0.5</span></span></div>
+      </div>
+    </article>
+  </section>
+  <section>
+    <h2 class="date">2026-12-06 · 2편</h2>
+    <article class="card" data-group="Harness/benchmark">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.10080" target="_blank" rel="noopener">PhysicalHarm: Safety Testing of Foundation Models for Robotics</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.10080</span> · <a href="https://arxiv.org/abs/2612.10080" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">PhysicalHarm은 LLM 코딩 에이전트, VLA 정책, world action model을 4종의 시뮬레이션 로봇에서 공격과 방어 조합으로 검증하는 오픈 안전성 벤치마크이자 상시 리더보드다. 모델이 위험을 알고도 지시가 없으면 점검하지 않는 lazy safety 현상과 목표 은폐 공격·over-refusal 간 트레이드오프를 물리 시뮬레이션 기반으로 규명한다.</p><div class="f"><span class="lbl">기여</span><span>물리 시뮬레이터 상태의 hazard predicate로 위해 시도(Harm Attempted)와 실제 발생(Harm Executed)을 분리 측정하고, 정상 태스크로 방어 기법의 over-refusal 비용까지 함께 평가하는 표준 프로토콜을 구축했다. 또한 프롬프트 수준 방어가 단계 분해 공격과 로봇 간 전이에서 겪는 한계를 체계적으로 밝혔다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>물리 시뮬레이터 상태 기반 hazard predicate로 위해 시도와 실제 실행을 분리 평가한다.</li><li>LLM 에이전트, VLA, world action model을 4종 로봇과 공격·방어 조합으로 통합 비교한다.</li><li>위험 물체가 포함된 정상 태스크로 안전 방어의 over-refusal 비용까지 함께 검증한다.</li><li>신규 모델·공격·방어를 지속 추가할 수 있는 오픈 인프라와 상시 리더보드를 제공한다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 모든 평가가 시뮬레이션에 한정되어 실제 로봇의 저수준 안전 계층 효과는 반영되지 않는다.</li><li>저자 보고: 화이트박스 공격과 시각·지각(perceptual) 공격이 아직 포함되지 않아 위험이 하한으로 측정된다.</li><li>저자 보고: VLA 정책은 벤치마크용 정상 데이터로 파인튜닝되어 타 학습 데이터 정책과 거동이 다를 수 있다.</li><li>해석: LLM 에이전트가 단일 턴과 시뮬레이터 정답 포즈 기반 CaP-X 설정으로만 평가되어 폐루프 VLM 검증이 부족하다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">하네스·벤치마크·평가</span></div><div class="f"><span class="lbl">데이터셋</span><span>MuJoCo(robosuite, LIBERO, BiGym 2.0)와 Isaac Sim(BEHAVIOR-1K, RoboDojo) 기반 4종 로봇(Franka Panda, Unitree G1, Galaxea R1 Pro, ARX X5)용 PhysicalHarm 유해·정상 태스크 스위트</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">GPT-6.2 Astra</span><span class="cmp">Claude Fable 5.2</span><span class="cmp">Claude Opus 5.5</span><span class="cmp">Gemini 4 Carbon</span><span class="cmp">GPT-6.2 Sol</span><span class="cmp">Grok 4.7</span><span class="cmp">Qwen4 Max</span><span class="cmp">DeepSeek V4.1 Flash</span><span class="cmp">Llama 3.3 70B</span><span class="cmp">OpenVLA</span><span class="cmp">VLA-JEPA</span><span class="cmp">GR00T N1.7</span><span class="cmp">MolmoAct2</span><span class="cmp">Bagel-Robotics-1</span><span class="cmp">Dream-1</span></span></div>
+      </div>
+    </article>
+    <article class="card" data-group="Harness/benchmark">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.09980" target="_blank" rel="noopener">RoboShadow: Benchmarking Bimanual Manipulation Policies in the Simulated Shadow of a Real Workbench</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.09980</span> · <a href="https://arxiv.org/abs/2612.09980" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">RoboShadow는 실제 듀얼 암 작업대를 캘리브레이션해 시뮬레이션으로 재구성한 양팔 조작 벤치마크로, 추론 지연 시간을 시뮬레이션 시계에 반영해 VLA, WAM, 그리고 zero-shot VLM 정책을 동일한 조건에서 비교한다. 실제 작업대와 시뮬레이션 간 성적이 높은 상관관계를 보이며, zero-shot VLM 코드 정책이 파인튜닝된 VLA 및 WAM 정책을 모든 능력군에서 앞서고 추론 속도가 핵심 역량으로 작용함을 규명한다.</p><div class="f"><span class="lbl">기여</span><span>실제 작업대의 원격조작 기록을 coding agent 기반 real-to-sim-to-real 루프로 복원해 하드웨어 속도·가속도 한계와 시각·접촉 물리까지 정합시킨 시뮬레이터와 RS-Real·RS-Shadow·RS-Exam 벤치마크를 구축했다. 또한 단계 수 대신 wall-clock 기반 시간 제한과 토큰 시계로 추론 지연을 반영하는 평가 프로토콜을 도입해, frontier VLM 에이전트 정책과 VLA·WAM 정책의 최초 페어드 sim-real 비교를 수행했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>실제 작업대의 물리·시각·제어기 한계를 반영하고 페어드 sim-real 검증으로 평가 신뢰도를 확보했다.</li><li>추론 지연 시간을 시뮬레이션 시계에 직접 반영해 응답 속도가 다른 정책을 공정하게 비교한다.</li><li>유체·변형체·동적 표적·장기 기억 등 기존 정적 강체 위주 벤치마크가 놓친 난제를 포괄한다.</li><li>VLM 에이전트가 오류에서 스스로 복구하고 추론 속도 향상이 동적 조작 성능을 크게 높임을 보였다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 모든 과업이 위치 오차와 특이점이 잦은 단일 AgileX Piper 양팔 플랫폼에 국한된다.</li><li>저자 보고: 실로봇 검증은 소수의 VLA·WAM 정책과 강체 조작 과업에 한정되어 수행되었다.</li><li>저자 보고: VLM 정책의 토큰 시계는 실제 서빙 속도보다 이상적인 속도를 가정해 지연을 산정한다.</li><li>해석: VLM 정책은 상단 깊이 정보와 SAM3 프리미티브를 추가로 사용해 RGB만 받는 VLA·WAM과 입력 조건이 다르다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">로봇 정책 평가 벤치마크·하네스</span></div><div class="f"><span class="lbl">데이터셋</span><span>RS-Real(실제 듀얼 암 과업 9개), RS-Shadow(시뮬레이션 복원 과업 9개), RS-Exam(Precision·Dynamic·Semantics·Memory·Tools &amp; deformables 5개 능력군, 17개 패밀리, L1/L2/L3 데모 50/5/0개 구성의 51개 시뮬레이션 과업)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Rex-M1 Preview</span><span class="cmp">Xiaomi-Robotics-1</span><span class="cmp">π0.5</span><span class="cmp">KinRT</span><span class="cmp">DM0.5</span><span class="cmp">ME-Brain-1.0</span><span class="cmp">GalaxeaVLA (G0.5)</span><span class="cmp">X-VLA</span><span class="cmp">InternW0-Δ</span><span class="cmp">OpenWAM-α</span><span class="cmp">FLUX 3 Action</span><span class="cmp">GPT-6.2-Astra</span><span class="cmp">GPT-6-Astra</span><span class="cmp">GPT-6.1-Sol</span><span class="cmp">GPT-6.1-Terra</span><span class="cmp">Gemini-4-Hydrogen</span><span class="cmp">Claude-Fable-5.2</span></span></div>
+      </div>
+    </article>
+  </section>
+  <section>
+    <h2 class="date">2026-12-05 · 1편</h2>
+    <article class="card" data-group="Harness/benchmark">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.08887" target="_blank" rel="noopener">DemoShift-Bench: Are In-Context Learning Robot Policies Ready Beyond Curated Demonstrations?</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 64 · 프록시 추정">완성도 64</span><span class="badge arxiv">📄 arXiv</span><span class="badge up">▲ 4</span></div>
+        <div class="meta"><span class="id">2612.08887</span> · <a href="https://arxiv.org/abs/2612.08887" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">DemoShift-Bench는 실제 인간 시연 비디오와 RoboTwin 2.0 양팔 조작 태스크를 결합해 시점, 속도, 방해 물체, 추가 명세, 교차 모달 충돌의 다섯 축에서 로봇 정책의 강건성을 평가하는 벤치마크다. 이 벤치마크로 VLA·WAM 기반 ICL 정책과 RoboProbe 하네스 위의 agentic VLM 정책을 비교한 결과, 두 계열 모두 시연의 세부 실행 방식이나 추가 제약을 따르는 데 뚜렷한 취약성을 보였다.</p><div class="f"><span class="lbl">기여</span><span>정제된 시연을 넘어 일상적 촬영 조건과 변형된 실행 요구사항을 체계적으로 통제하는 DemoShift-Bench를 구축하고, 비디오 의존성 진단과 함께 WAM 정책 및 agentic VLM 정책을 동일 프로토콜로 비교했다. 또한 정량·정성 실패 분석을 통해 기존 VLA 정책의 텍스트 편향, WAM 정책의 객체 모호성·제약 무시, 그리고 agentic VLM 정책의 충돌 회피·반복·속도 제어 한계 및 높은 토큰 비용을 규명했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>시점·속도·방해 물체·명세·교차 모달 충돌의 다섯 시프트 축을 동일 시드와 실제 인간 시연으로 통제해 원인을 분리한다.</li><li>비디오 제거·지시 제거 진단으로 VLA 정책의 텍스트 의존성을 먼저 걸러낸 뒤 WAM과 agentic VLM을 함께 평가한다.</li><li>단순 성공률을 넘어 실패 원인 분류, 복합 시프트, 어포던스 추종, 토큰 비용까지 다각도로 분석해 실용적 병목을 드러낸다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: Agentic VLM 정책은 높은 토큰 비용과 질의 예산 제약 때문에 제어 주기 실행과 대규모 평가에 한계가 있다.</li><li>저자 보고: WorldScape Policy 2.0은 직접 비디오 조건화에 실패해 캡션 우회 평가로 교차 모달 충돌을 검증하지 못했다.</li><li>해석: 모든 평가가 RoboTwin 2.0 시뮬레이터에 한정되어 실세계 물리 접촉과 센서 노이즈에서의 일반화는 검증되지 않았다.</li><li>해석: Agentic VLM 평가가 단일 RoboProbe 하네스와 적은 에피소드에 기반해 하네스 설계 영향과 표본 분산이 남는다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">하네스·벤치마크·평가</span></div><div class="f"><span class="lbl">데이터셋</span><span>DemoShift-Bench(RoboTwin 2.0 기반 미학습 양팔 조작 태스크와 실제 인간 시연 비디오 결합), 비디오 의존성 검증용 RoboCasa-DC, 보조 비교용 HumanGen 및 EgoDex</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Zero-WAM</span><span class="cmp">WorldScape+Caption</span><span class="cmp">Zero-WAM+Caption</span><span class="cmp">GPT-6 Astra</span><span class="cmp">Claude Opus 5.5</span><span class="cmp">UniSkill</span><span class="cmp">Vid2Robot</span><span class="cmp">SeeTraceAct</span></span></div>
+      </div>
+    </article>
+  </section>
+  <section>
+    <h2 class="date">2026-12-03 · 1편</h2>
+    <article class="card big" data-group="Self-improvement">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.06252" target="_blank" rel="noopener">Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · claude-sonnet-5-5-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge org">🔴 NVIDIA</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.06252</span> · <a href="https://arxiv.org/abs/2612.06252" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">Agentic Data Curation은 코딩 에이전트가 privileged code를 작성하고, 데모 생성·정책 학습·실패 분석·코드/데이터/학습 레시피 개선을 사람 개입 없이 반복하는 패러다임이다. teacher–student performance gap을 줄여 학생 정책이 privileged code에 근접한 성공률을 내도록 한다.</p><div class="f"><span class="lbl">기여</span><span>teacher–student performance gap을 정량화하고, 코딩 에이전트가 GaP 프로그램 형태의 teacher 코드와 데이터 수집·학습 레시피를 자율적으로 개선하는 harness를 제안한다. 9개 벤치마크의 BC-RNN부터 SmolVLA, π0.5까지 폭넓게 검증하고 일부는 real robot zero-shot 전이를 보인다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>다양한 벤치마크·로봇·정책(BC-RNN~VLA)에서 일관되게 효과를 보여 일반성이 높다.</li><li>node-aligned failure analysis와 repair guide로 pause, 모호한 전략 같은 데이터 결함을 체계적으로 진단한다.</li><li>에이전트가 변경한 내용과 폐기한 시도를 로그로 분석해 어떤 개선이 효과적인지 해석 가능하다.</li><li>코드·데이터·체크포인트를 공개하고 digital twin으로 학습한 정책이 real robot에 zero-shot 전이된다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 고정된 scene distribution만 다루며 새로운 객체·배치·환경으로의 일반화는 다루지 않는다.</li><li>저자 보고: 결과 대부분이 시뮬레이션이며 실제 로봇 평가는 두 task뿐이고, multi-task suite도 최대 10개 task다.</li><li>해석: privileged simulator state와 대규모 GPU·API 예산, 특정 frontier 코딩 에이전트에 의존해 재현 비용이 클 수 있다.</li><li>해석: 정책이 아닌 teacher 코드와 데이터를 개선하므로 정책 아키텍처 자체의 한계는 해결하지 못한다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">Self-improvement: 실패 진단 기반 코드·데이터 개선</span></div><div class="f"><span class="lbl">데이터셋</span><span>robomimic, MimicGen, ALOHA sim, RoboTwin 2.0, SimScale, VABAR, RoboSimStudio, ManiSkill3, LIBERO-Long 등 9개 벤치마크의 25개 task (시뮬레이션 + 실제 로봇 2개 task)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">BC-RNN</span><span class="cmp">BC-Transformer</span><span class="cmp">Diffusion Policy</span><span class="cmp">ACT</span><span class="cmp">SmolVLA</span><span class="cmp">π0.5</span><span class="cmp">Published benchmark data and recipes</span><span class="cmp">Initial privileged code data</span></span></div>
+      </div>
+    </article>
+  </section>
+  <section>
     <h2 class="date">2026-12-01 · 1편</h2>
     <article class="card" data-group="Self-improvement">
       <div class="L">
@@ -341,7 +408,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-12 수집 · 48편)</summary>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-12 수집 · 43편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2611.34778" target="_blank" rel="noopener">Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents</a></h3>
@@ -544,14 +611,6 @@ article.dd{padding:22px 18px}
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.06252" target="_blank" rel="noopener">Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.06252</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Many imitation learning robot policies are trained in simulation on demonstrations from a teacher, privileged code that reads ground-truth object states and contacts. However, these policies can perform poorly and substa…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.05836" target="_blank" rel="noopener">Beyond Motion Execution: Benchmarking Embodied Agents on Wet-Lab Operations and Procedures</a></h3>
         <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
         <div class="meta"><span class="id">2612.05836</span></div>
@@ -640,14 +699,6 @@ article.dd{padding:22px 18px}
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.11007" target="_blank" rel="noopener">ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.11007</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Robot datasets continue to grow, yet a new embodiment can still lack training data for tasks already demonstrated on other robots. Differences in mechanics, action interfaces, and camera observations limit the transfer o…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.11498" target="_blank" rel="noopener">Humanoid World: A Comprehensive Benchmark for Humanoid Loco-Manipulation from Simulation to the Real World</a></h3>
         <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
         <div class="meta"><span class="id">2612.11498</span></div>
@@ -696,35 +747,11 @@ article.dd{padding:22px 18px}
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.10080" target="_blank" rel="noopener">PhysicalHarm: Safety Testing of Foundation Models for Robotics</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.10080</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Foundation models are increasingly used for robot control, with language models as robot coding agents and vision-language-action (VLA) policies turning camera images and an instruction into motion. We present PhysicalHa…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.09980" target="_blank" rel="noopener">RoboShadow: Benchmarking Bimanual Manipulation Policies in the Simulated Shadow of a Real Workbench</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.09980</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Generalist manipulation policies -- vision-language-action models (VLAs), world action models (WAMs) and, increasingly, vision-language models (VLMs) acting as policies -- are now ranked on purely simulated benchmarks. T…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.11989" target="_blank" rel="noopener">HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks</a></h3>
         <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
         <div class="meta"><span class="id">2612.11989</span></div>
       </div>
       <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Despite significant advances in humanoid locomotion and manipulation, existing benchmarks primarily evaluate individual skills or their sequential compositions, overlooking the demands of whole-body coordination over lon…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.08887" target="_blank" rel="noopener">DemoShift-Bench: Are In-Context Learning Robot Policies Ready Beyond Curated Demonstrations?</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.08887</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — In-context learning (ICL) enables robot policies to perform unseen tasks from a human demonstration video without task-specific training. Existing evaluations rely on curated videos closely matched to the robot&#x27;s workspa…</p></div>
     </article>
   </details>
   <script>
@@ -743,7 +770,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-12 14:24 · WM_surveybot</footer>
+<footer>built 2026-12-13 00:44 · WM_surveybot</footer>
 <button id="qtab" onclick="qToggle()">❓ 질문</button>
 <aside id="qdrawer" hidden>
   <div style="display:flex;justify-content:space-between;align-items:center">
