@@ -146,9 +146,9 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-12 기준 · 카드 9장 · 이후 추가 12장</span></p>
+  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-12 기준 · 카드 9장 · 이후 추가 15장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">21</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">4</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">1</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">3</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">6</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">6</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">1</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">24</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">1</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">5</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">1</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">3</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">6</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">7</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">1</span></button></div>
   <section>
     <h2 class="date">2026-12-10 · 6편</h2>
     <article class="card big" data-group="Self-improvement">
@@ -366,7 +366,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <section>
-    <h2 class="date">2026-12-03 · 1편</h2>
+    <h2 class="date">2026-12-03 · 2편</h2>
     <article class="card big" data-group="Self-improvement">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.06252" target="_blank" rel="noopener">Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates</a></h3>
@@ -376,6 +376,17 @@ article.dd{padding:22px 18px}
       </div>
       <div class="R">
         <p class="sum">Agentic Data Curation은 코딩 에이전트가 privileged code를 작성하고, 데모 생성·정책 학습·실패 분석·코드/데이터/학습 레시피 개선을 사람 개입 없이 반복하는 패러다임이다. teacher–student performance gap을 줄여 학생 정책이 privileged code에 근접한 성공률을 내도록 한다.</p><div class="f"><span class="lbl">기여</span><span>teacher–student performance gap을 정량화하고, 코딩 에이전트가 GaP 프로그램 형태의 teacher 코드와 데이터 수집·학습 레시피를 자율적으로 개선하는 harness를 제안한다. 9개 벤치마크의 BC-RNN부터 SmolVLA, π0.5까지 폭넓게 검증하고 일부는 real robot zero-shot 전이를 보인다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>다양한 벤치마크·로봇·정책(BC-RNN~VLA)에서 일관되게 효과를 보여 일반성이 높다.</li><li>node-aligned failure analysis와 repair guide로 pause, 모호한 전략 같은 데이터 결함을 체계적으로 진단한다.</li><li>에이전트가 변경한 내용과 폐기한 시도를 로그로 분석해 어떤 개선이 효과적인지 해석 가능하다.</li><li>코드·데이터·체크포인트를 공개하고 digital twin으로 학습한 정책이 real robot에 zero-shot 전이된다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 고정된 scene distribution만 다루며 새로운 객체·배치·환경으로의 일반화는 다루지 않는다.</li><li>저자 보고: 결과 대부분이 시뮬레이션이며 실제 로봇 평가는 두 task뿐이고, multi-task suite도 최대 10개 task다.</li><li>해석: privileged simulator state와 대규모 GPU·API 예산, 특정 frontier 코딩 에이전트에 의존해 재현 비용이 클 수 있다.</li><li>해석: 정책이 아닌 teacher 코드와 데이터를 개선하므로 정책 아키텍처 자체의 한계는 해결하지 못한다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">Self-improvement: 실패 진단 기반 코드·데이터 개선</span></div><div class="f"><span class="lbl">데이터셋</span><span>robomimic, MimicGen, ALOHA sim, RoboTwin 2.0, SimScale, VABAR, RoboSimStudio, ManiSkill3, LIBERO-Long 등 9개 벤치마크의 25개 task (시뮬레이션 + 실제 로봇 2개 task)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">BC-RNN</span><span class="cmp">BC-Transformer</span><span class="cmp">Diffusion Policy</span><span class="cmp">ACT</span><span class="cmp">SmolVLA</span><span class="cmp">π0.5</span><span class="cmp">Published benchmark data and recipes</span><span class="cmp">Initial privileged code data</span></span></div>
+      </div>
+    </article>
+    <article class="card" data-group="Code as policy">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.05002" target="_blank" rel="noopener">Lower Cost, Better Actions: ManipISA for Open-Weight Robot Agents</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · claude-sonnet-5-5-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.05002</span> · <a href="https://arxiv.org/abs/2612.05002" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">ManipISA는 LLM이 persistent Python 세션에서 명시적 기하 action target을 코드로 생성하고, 런타임이 모션 계산·실행 모니터링·도달 검증을 맡도록 분리한 robot-use agent 프레임워크이다. 저비용 open-weight LLM으로도 경쟁력 있는 조작 성능을 내면서 성공당 토큰 비용(CPS)을 크게 낮춘다.</p><div class="f"><span class="lbl">기여</span><span>ISA에서 영감을 받은 planner–runtime 계약(위치·자세 의미가 명시된 action instruction, target-preserving 실행, 매 action 후 시각·상태 피드백)을 제안한다. 이를 통해 DeepSeek Flash 같은 저비용 planner로도 RoboDojo, RoboTwin 2.0, RoboCasa365에서 낮은 CPS로 조작을 수행함을 보인다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>기하 계산과 실행 검증을 런타임에 위임해 저비용 LLM planner도 사용할 수 있게 한다.</li><li>CPS 지표로 실패 episode까지 포함한 실질적 토큰 비용을 평가한다.</li><li>ablation으로 SAM 인식, tracking stop, 자동 post-action 이미지의 기여를 분리해 보여 준다.</li><li>여러 planner(DeepSeek, Qwen, GPT-6 Astra, Claude Fable)와 세 벤치마크에서 일관되게 검증한다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 평가가 시뮬레이션에 한정되어 실제 로봇의 calibration 오차나 접촉 동역학에 대한 강건성은 확인되지 않았다.</li><li>저자 보고: geometric arrival이 안정적 grasp나 task 성공을 보장하지 않으며 contact-rich 정밀 조작은 여전히 어렵다.</li><li>해석: 강한 planner(Fable)에서는 Direct 대비 성능 이득이 작고 CPS는 오히려 높아 효과가 planner 강도에 의존한다.</li><li>해석: 비교 대상 기준선의 평가 프로토콜과 seed 수가 서로 달라 동일 조건 비교로 보기 어렵다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">Code as policy: 코드 실행 기반 planner–runtime 하네스</span></div><div class="f"><span class="lbl">데이터셋</span><span>RoboDojo (42 tasks), RoboTwin 2.0, RoboCasa365 (모두 시뮬레이션)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">DeepSeek Flash</span><span class="cmp">Qwen3.8-Flash-Next</span><span class="cmp">GPT-6 Astra</span><span class="cmp">Claude Fable 5.2</span><span class="cmp">π0.5</span><span class="cmp">Hy-Embodied-0.5-VLA</span><span class="cmp">OpenWAM-α</span><span class="cmp">Xiaomi-Robotics-1</span><span class="cmp">uni-robot-agent</span><span class="cmp">PyRUA-Lean</span><span class="cmp">Auriga</span><span class="cmp">HexaShell-Preview</span></span></div>
       </div>
     </article>
   </section>
@@ -394,7 +405,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <section>
-    <h2 class="date">2026-11-30 · 1편</h2>
+    <h2 class="date">2026-11-30 · 2편</h2>
     <article class="card" data-group="기타">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2611.41729" target="_blank" rel="noopener">Navigation Code World Model: Decoupling Semantic Path Planning from Visual Rendering</a></h3>
@@ -406,17 +417,34 @@ article.dd{padding:22px 18px}
         <p class="sum">Navigation Code World Model(NavCWM)은 coding agent가 시각 layer와 충돌 layer가 분리된 실행 가능한 3D 장면 코드를 합성·검증해 의미적 경로 계획과 시각 렌더링을 분리하는 학습 불필요 agentic harness다. 검증된 장면 프로그램은 clearance를 고려한 결정적 경로 계획으로 untextured proxy를 통해 frozen video generator를 zero-shot 조종하고, 실제 3D Gaussian Splatting 스캔에서 질의 가능한 공간 메모리로 쓰인다.</p><div class="f"><span class="lbl">기여</span><span>추정된 metric 3D 재구성과 open-vocabulary semantics를 검증된 Three.js 장면 코드로 융합하는 학습 불필요 코드 공간 내비게이션 world model과 real-to-sim agent harness를 제안해, 결정적 A* 경로 계획을 모듈형 proxy 조건 영상 생성 및 재구성 기반 3DGS 공간 메모리와 분리한다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>시각·충돌 layer가 분리된 사람이 읽을 수 있는 Three.js 장면 코드로 먼 배경이 통행 여유를 줄이는 것을 막고 clearance 기반 결정적 A* 계획을 가능하게 한다.</li><li>Gemini 4, Pi3X metric geometry, SAM 3 semantics를 쓰는 closed-loop harness가 render-and-compare 정렬과 5개 프로그램 검증 게이트로 장면 코드를 반복 개선한다.</li><li>동일한 untextured 3D proxy를 여러 frozen video generator(MiniMax-H3, SolarRenderer, EdenLive)에 fine-tuning 없이 zero-shot 전이해 일관된 궤적을 보인다.</li><li>실제 3DGS 스캔을 한 번 컴파일한 공간 메모리로 대부분 질의를 코드 한 턴에 해결해, episodic keyframe 검색보다 목표 도달과 질의당 토큰 효율이 좋다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: Target-Bench에서 fine-tuned Wan2.2-5B가 여전히 average displacement error와 miss rate가 더 낮고, 실내 3DGS에서 ReMEmbR 대비 이득은 작으며 토큰·지연 절감은 1회 스캔 변환을 제외한 수치다.</li><li>저자 보고: 장면 합성은 근사적 metric 스케일 재구성(Pi3X)에 의존하고, 3DGS 계획은 작은 미모델링 장애물에 대비해 dense point-cloud occupancy를 코드 walkway와 융합해야 한다.</li><li>해석: 모든 평가가 Target-Bench 영상 rollout과 사전 촬영 3DGS 스캔에서의 offline 평가라, 실제 mobile robot closed-loop 배포나 동적 장애물 환경 테스트가 없다.</li><li>해석: Gemini 4, Pi3X, SAM 3 등 무거운 모델에 의존하면서 반복 코드 합성 지연과 1회 변환 오버헤드를 보고하지 않고, 5개 검증 게이트별 ablation도 없다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catnew">코드 월드 모델 (Code World Model)</span></div><div class="f"><span class="lbl">데이터셋</span><span>Target-Bench(실내·실외 의미적 경로 계획 구간)와 open-vocabulary 내비게이션 지시가 있는 실제 3D Gaussian Splatting 스캔 2개(실내 lab, 실외 park).</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Wan2.2-5B</span><span class="cmp">Sora 2</span><span class="cmp">Veo 3.1</span><span class="cmp">Wan2.2-Flash</span><span class="cmp">MiniMax-H3</span><span class="cmp">SparseVideoNav</span><span class="cmp">ImagiNav</span><span class="cmp">SolarRenderer</span><span class="cmp">EdenLive</span><span class="cmp">ReMEmbR</span></span></div>
       </div>
     </article>
+    <article class="card" data-group="Direct control">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2611.41797" target="_blank" rel="noopener">RoMA: VLM as Universal Robot Policy via Environment Scaling</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 66 · 프록시 추정">완성도 66</span><span class="badge arxiv">📄 arXiv</span><span class="badge up">▲ 9</span></div>
+        <div class="meta"><span class="id">2611.41797</span> · <a href="https://arxiv.org/abs/2611.41797" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">RoMA는 VLM 코딩 에이전트가 검증 가능한 SAPIEN 시뮬레이션 환경을 대규모로 합성하고, 그 안에서 후속 학습된 VLM 정책이 2D grounding과 보정된 카메라 광선 산술을 결합해 폐루프(closed-loop)로 로봇을 제어하는 프레임워크입니다. 외부 로봇 데이터나 인간 시연 없이도 미지의 시뮬레이터, 그리퍼, 실제 로봇 환경으로 zero-shot 전이하면서 일반 멀티모달·수학 추론 능력을 유지합니다.</p><div class="f"><span class="lbl">기여</span><span>GPT-6 Astra 코딩 에이전트가 시작·목표·실패 반례 검증을 통과한 check() 함수 포함 SAPIEN 환경을 대량 생성해 환경 필터링, SFT 궤적 선별, GRPO RL 보상에 일관되게 활용합니다. Qwen3.8-27B의 비전 인코더를 고정한 채 후속 학습한 RoMA-27B는 외부 인식 도구 없이 카메라 보정 수치와 RGB 영상만으로 3D 좌표를 계산하고 원시 동작(primitive action)을 다중 턴으로 실행해 cross-simulator 및 sim-to-real zero-shot 전이를 달성합니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>외부 로봇 데이터나 인간 시연 없이 코딩 에이전트로 검증 가능한 대규모 학습 환경을 자동 합성합니다.</li><li>카메라 보정 파라미터와 2D grounding 기반 광선 계산으로 외부 인식 도구 없이 미지 시뮬레이터와 실물에 zero-shot 전이합니다.</li><li>단일 턴 관측, 지속 NOTES, 다중 원시 동작 출력으로 추론 지연과 VLM 호출 횟수를 줄이면서도 높은 정밀도를 확보합니다.</li><li>비전 인코더 고정 및 자체 생성 QA 공동 학습으로 로봇 후속 학습 이후에도 일반 멀티모달·수학 추론 성능을 보존합니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 자기회귀 추론 지연으로 준정적 과제에 적합하며 동적 이동 표적이나 힘 제어 같은 고주파 실시간 제어에는 한계가 있습니다.</li><li>저자 보고: 미지 그리퍼의 미세 접촉, 가림 상황의 장기 하위목표 추적, 혼잡 장면의 세밀한 객체 구분에서 실패가 남아 있습니다.</li><li>저자 보고: 실물 평가가 보정 카메라 기반 단일 PiPER + Pika 탁상 설정에 한정되며 변형 물체·양팔·모바일 조작은 미지원입니다.</li><li>해석: 환경 합성 및 SFT 궤적 생성이 GPT-6 Astra 코딩 에이전트에 의존하며 실물 로봇 평가에는 비교 베이스라인이 없습니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">직접 제어</span></div><div class="f"><span class="lbl">데이터셋</span><span>학습: SAPIEN 합성 환경(OmniObject3D, YCB, Google Scanned Objects, ArtVIP 기반 Franka 및 PiPER + Pika)과 Qwen3.8-27B 자체 생성 QA. 평가: LIBERO-Pro(MuJoCo), RoboLab-120(Isaac Sim), 실물 AgileX PiPER + Pika 탁상 과제, 일반 벤치마크(MATH-500, RealWorldQA, MMMU, MMMU-Pro standard/vision, IFBench, ERQA).</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">PEAR-27B</span><span class="cmp">Guava-4B</span><span class="cmp">Qwen3.8-27B</span><span class="cmp">RoboUniverse-35B-A3B</span><span class="cmp">nanoAstra-9B</span><span class="cmp">Cosmos3-Nano-Policy</span><span class="cmp">π0.5</span><span class="cmp">DreamZero</span><span class="cmp">GR00T N1.6</span></span></div>
+      </div>
+    </article>
   </section>
-  <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-12 수집 · 43편)</summary>
-    <article class="card pending" data-group="pending">
+  <section>
+    <h2 class="date">2026-11-25 · 1편</h2>
+    <article class="card" data-group="Harness/benchmark">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2611.34778" target="_blank" rel="noopener">Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2611.34778</span></div>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2611.34778</span> · <a href="https://arxiv.org/abs/2611.34778" target="_blank" rel="noopener">arXiv</a></div>
+        
       </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Recent vision-language models (VLMs) can act as robot-use agents that understand diverse scenes and control robots through policy code and tools. However, they predict 3D gripper poses poorly even with extended reasoning…</p></div>
+      <div class="R">
+        <p class="sum">VLM의 추론·인지 능력과 VLA·WAM의 정밀 제어를 연결하는 policy harness 설계 공간을 대규모 시뮬레이션과 실로봇 검증으로 체계적으로 분석한 연구입니다. 모델 가중치 수정 없이 인식 그라운딩, 능력 맞춤형 코드 구조, 회귀 검증 기반 사전 진화, 실패 신호 기반 Semi-online 복구를 조합한 기준 레시피 X-Harness를 제시합니다.</p><div class="f"><span class="lbl">기여</span><span>다양한 시뮬레이션 벤치마크와 frozen VLM·VLA·WAM 조합을 동일 프로토콜로 통제 비교해, 모델 능력에 맞춰 인식·행동 수준·코드 형태·사전 진화·런타임 호출 시점을 결정하는 일곱 가지 하네스 설계 원칙을 도출했습니다. 이 원칙을 결합한 X-Harness를 통해 가중치 업데이트 없이도 장기 기억, 다단계 추론, 도메인 시프트 환경에서 기반 정책의 강점을 유지하며 한계를 보완할 수 있음을 보였습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>다양한 시뮬레이션 벤치마크와 frozen VLM·VLA·WAM 조합을 단일 프로토콜로 통제 비교해 실용적인 하네스 설계 원칙을 제시합니다.</li><li>가중치 업데이트 없이도 닫힌 루프 정책 코드와 실패 기반 Semi-online 복구로 기억·추론·도메인 시프트 태스크 성능을 높입니다.</li><li>회귀 검증 기반 코드·툴뱅크 진화와 미관측 시드·시각 변화·로컬 엣지·실로봇 검증까지 폭넓게 일반화를 확인했습니다.</li><li>통합 평가 스위트, 진화된 정책 코드, 대규모 롤아웃 로그를 공개해 에이전트 로보틱스 연구의 재현 가능한 기준선을 제공합니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 3D 모션 프리미티브 중심 정책 코드는 카메라 깊이 대신 단안·다중시점 추정 깊이를 사용할 때 성능 저하가 크게 나타납니다.</li><li>저자 보고: 로컬 오픈웨이트 모델 기반 온라인 복구는 컴파일된 Offline 코드보다 성능이 낮아 추가 향상에는 클라우드 VLM이 필요합니다.</li><li>해석: 태스크별 학습 에피소드를 활용한 사전 코드 진화에 의존하므로 학습 롤아웃이 없는 완전 제로샷 신규 태스크 적용에는 제약이 있습니다.</li><li>해석: 핵심 분석이 시뮬레이션 중심으로 수행되었고 실로봇 검증은 양팔 YAM 플랫폼의 제한된 보조 태스크에만 국한되어 있습니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">하네스·벤치마크·평가</span></div><div class="f"><span class="lbl">데이터셋</span><span>RoboMME, LIBERO / LIBERO-PRO, ManiSkill3, RoboTwin 2.0, RoboCasa365, RoboDojo, SimplerEnv, VLABench 및 양팔 YAM 실로봇 태스크(Two-Bin Object Memory, LED-Counted Bean Scooping)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Gemini 3.8 Flash</span><span class="cmp">Claude Sonnet 5.5</span><span class="cmp">Claude Opus 5.5</span><span class="cmp">Gemini 4 Argon</span><span class="cmp">GPT-6 Astra</span><span class="cmp">Gemini 3.5 Flash-Lite</span><span class="cmp">Qwen3.6-35B-A3B-FP8</span><span class="cmp">Qwen3.6-27B-FP8</span><span class="cmp">π0.5</span><span class="cmp">MME-VLA</span><span class="cmp">π0</span><span class="cmp">RLDX-1</span><span class="cmp">Xiaomi-Robotics-1 (XR-1)</span><span class="cmp">DM0.5</span><span class="cmp">WALL-OSS-1.0-lite</span><span class="cmp">Awomo-0.5I</span></span></div>
+      </div>
     </article>
+  </section>
+  <details>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-12 수집 · 39편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2611.41846" target="_blank" rel="noopener">Harness$^2$: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation</a></h3>
@@ -424,22 +452,6 @@ article.dd{padding:22px 18px}
         <div class="meta"><span class="id">2611.41846</span></div>
       </div>
       <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Robot agents built on vision-language models (VLMs) now lead general manipulation benchmarks, yet they still fail at fine-grained manipulation, where success depends on millimeter alignment and stable contact. These agen…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2611.41797" target="_blank" rel="noopener">RoMA: VLM as Universal Robot Policy via Environment Scaling</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2611.41797</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Everyday world knowledge, coding, 2D grounding, and mathematics already give vision-language models (VLMs) the capabilities to model 3D physical scenes in code and infer 3D geometry from RGB images. We introduce RoMA, sh…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2611.41757" target="_blank" rel="noopener">WorldOlympiad 2.0: Evaluating Embodied World Models with a Self-Evolving Agent Harness and Continuous Action Evaluation</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2611.41757</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Evaluating embodied world models requires assessing physical plausibility, 3D geometry, and instruction-aligned behavior across diverse simulators, embodiments, and rollout modes. Existing benchmarks rely on fixed task s…</p></div>
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
@@ -635,14 +647,6 @@ article.dd{padding:22px 18px}
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.05002" target="_blank" rel="noopener">Lower Cost, Better Actions: ManipISA for Open-Weight Robot Agents</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.05002</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Robot-use agents (RUAs) built on large language models (LLMs) now compete with vision-language-action (VLA) models and world action models (WAMs) on robot manipulation leaderboards. We ask how far agents can go when thei…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
         <h3><a href="https://arxiv.org/abs/2610.12457" target="_blank" rel="noopener">SpatialHarness: Augmenting Spatial Observability for Precise Robotic Manipulation</a></h3>
         <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
         <div class="meta"><span class="id">2610.12457</span></div>
@@ -770,7 +774,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-13 00:44 · WM_surveybot</footer>
+<footer>built 2026-12-13 06:16 · WM_surveybot</footer>
 <button id="qtab" onclick="qToggle()">❓ 질문</button>
 <aside id="qdrawer" hidden>
   <div style="display:flex;justify-content:space-between;align-items:center">
