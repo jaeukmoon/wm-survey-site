@@ -146,9 +146,9 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-12 기준 · 카드 9장 · 이후 추가 37장</span></p>
+  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-12 기준 · 카드 9장 · 이후 추가 40장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">46</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">1</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">7</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">4</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">4</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">14</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">13</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">3</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">49</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">1</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">8</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">4</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">5</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">14</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">14</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">3</span></button></div>
   <section>
     <h2 class="date">2026-12-11 · 1편</h2>
     <article class="card" data-group="Self-improvement">
@@ -446,7 +446,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <section>
-    <h2 class="date">2026-12-03 · 4편</h2>
+    <h2 class="date">2026-12-03 · 5편</h2>
     <article class="card big" data-group="Self-improvement">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.06252" target="_blank" rel="noopener">Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates</a></h3>
@@ -491,9 +491,20 @@ article.dd{padding:22px 18px}
         <p class="sum">실시간 배포 시 에이전트를 매 스텝 호출하는 대신, 테스트 타임에 에이전트가 실패 rollout을 국소 수정·탐색해 얻은 경험을 foundation policy에 내재화하는 Agentic Test-Time Policy Optimization을 제안한다. 에이전트가 agentic harness로 시뮬레이터를 구축해 단일 action chunk 보정과 rubric 평가를 반복하고, 이를 Flow-GRPO 기반 정책 학습으로 연결해 배포 시 독립적인 실시간 제어를 유지한다.</p><div class="f"><span class="lbl">기여</span><span>에이전트 기반 시뮬레이터 구축, 단일 action chunk 수정 중심의 test-time search scaling, 그리고 공유 binary agentic rubric 기반 Flow-GRPO 최적화를 통합해 VLA 및 WAM foundation policy가 추가 데모 없이 외부 에이전트 지식을 내재화하도록 했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>배포 시 온라인 에이전트 개입 없이 학습된 정책 단독으로 실시간 제어를 유지한다.</li><li>전체 제어권 이양 대신 단일 action chunk만 보정해 정책 분포 이탈과 비용을 크게 줄인다.</li><li>정책 구조에 무관하게 rollout 단위로 개입해 VLA와 WAM, 시뮬레이션과 실물 로봇에 통합 적용된다.</li><li>시뮬레이션 피드백 기반 탐색 깊이 확장과 더 강한 에이전트 도입이 정책 성능 향상으로 직결된다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 라운드가 늘어도 탐색 성공률과 달리 단독 정책 성능이 포화되어 에이전트 발견을 완전히 흡수하지 못한다.</li><li>저자 보고: KL regularization이 없거나 보정이 정책 분포에서 크게 벗어나면 기존 능력 망각과 성능 저하가 발생한다.</li><li>해석: 실물 로봇에서는 시뮬레이션이 수정 구간만 다루어 전체 성공 판정과 초기 상태 복원에 사람 개입이 필요하다.</li><li>해석: 테스트 타임 최적화 특성상 평가와 동일한 초기 조건 집합에서 최적화하므로 미지 조건 일반화 검증이 제한적이다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">학습 정책 감독 및 보정</span></div><div class="f"><span class="lbl">데이터셋</span><span>LIBERO-Plus(Spatial, Object, Goal, Long), RoboCasa, RoboTwin 2.0 (R) 시뮬레이션 벤치마크와 NexArm 로봇의 실세계 조작 태스크</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Fast-WAM</span><span class="cmp">π0.5</span><span class="cmp">OpenVLA-OFT</span><span class="cmp">OpenVLA-OFT+</span><span class="cmp">OpenVLA-One</span><span class="cmp">SRPO</span><span class="cmp">GPT-6.1 Sol</span><span class="cmp">GPT-6.2 Sol</span><span class="cmp">GPT-6.2 Astra</span><span class="cmp">Claude Fable 5.2</span></span></div>
       </div>
     </article>
+    <article class="card" data-group="Skills/tools">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.05107" target="_blank" rel="noopener">HandoffSelect: External Skill Retrieval and World-Model-Guided Selection for Robotic Manipulation</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 52 · 프록시 추정">완성도 52</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.05107</span> · <a href="https://arxiv.org/abs/2612.05107" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">HandoffSelect는 실행 이력에서 부족한 능력을 발견하면 외부 저장소에서 스킬을 검색·적응하고, 경쟁 스킬이 여러 개일 때 action-conditioned world model 프리뷰로 다음 스킬로의 handoff를 비교해 선택하는 로봇 조작 에이전트 프레임워크입니다. 외부 에이전트가 인터페이스 검증을 거쳐 스킬 라이브러리를 확장하고, 내부 에이전트가 handoff condition 가중치와 선택적 world model 영상 프리뷰를 결합해 후속 충돌 위험이 적은 동작을 고릅니다.</p><div class="f"><span class="lbl">기여</span><span>WorldScape R2SI의 이중 에이전트 구조를 확장해 공개 저장소 기반 외부 스킬 검색·어댑터 변환·리플레이 검증 파이프라인과 시연 및 쌍대 시행 기반 handoff condition 가설 검증 절차를 제안했습니다. 또한 후보 간 가설이 충돌할 때만 action-conditioned world model 영상 프리뷰를 선택적으로 호출해 후속 스킬 실행 가능성을 사전 점검하는 온라인 스킬 선택 방식을 구현했습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>스킬 어댑터로 센서·좌표계·액션 형식을 명시하고 리플레이 테스트를 거쳐 외부 스킬을 안전하게 통합합니다.</li><li>후보 간 handoff 가설이 충돌할 때만 world model 프리뷰를 호출하고 보정된 검증기 기준으로 선택을 바꿉니다.</li><li>초기 스킬 성공만으로 가릴 수 없는 후속 실패를 쌍대 시행과 handoff condition 가중치 갱신으로 분리해 검증합니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 단일 시뮬레이션 태스크(fill_egg_holder)에서만 평가해 다른 조작 태스크로의 일반화가 미검증입니다.</li><li>저자 보고: GPT-6-Astra 및 WorldScape R2SI와 레이아웃·시드·스텝 예산·관측 조건이 일치하지 않습니다.</li><li>저자 보고: RoboJEPA 접촉 특화 헤드는 배경 오경보가 늘며 경고가 실제 스킬 선택 개선으로 이어지는지 미확인입니다.</li><li>해석: Section 6에 제안된 다수의 어블레이션과 전이 실험 결과가 예비 측정 단계에 머물러 아직 보고되지 않았습니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">스킬 오케스트레이션</span></div><div class="f"><span class="lbl">데이터셋</span><span>RoboDojo 시뮬레이터의 fill_egg_holder 태스크 및 lid-contact 위험 예측 윈도우 평가</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">GPT-6-Astra</span><span class="cmp">WorldScape R2SI</span><span class="cmp">RoboJEPA (Dual-task head)</span><span class="cmp">RoboJEPA (Contact-focused head)</span></span></div>
+      </div>
+    </article>
   </section>
   <section>
-    <h2 class="date">2026-12-01 · 4편</h2>
+    <h2 class="date">2026-12-01 · 5편</h2>
     <article class="card" data-group="Self-improvement">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.02290" target="_blank" rel="noopener">GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots</a></h3>
@@ -536,6 +547,17 @@ article.dd{padding:22px 18px}
       </div>
       <div class="R">
         <p class="sum">범용 에이전트가 World Action Model(WAM)의 상상된 미래 프레임(imagined future)을 선택적으로 수정해 로봇의 실패 복구를 유도하는 WASD 프레임워크를 제안합니다. 재학습 없이 런타임에 미래 잠재 표현을 교정하는 WASD-Zero와 성공적인 가이드 롤아웃 및 에이전트 생성 스킬 데이터로 사후 학습하고 과제별 게이트를 적용하는 WASD-Tune으로 구성됩니다.</p><div class="f"><span class="lbl">기여</span><span>언어 지시 대신 WAM이 행동 생성에 직접 활용하는 예측 미래 잠재 공간에 에이전트의 교정 경로를 기록하는 경량 인터페이스를 정립하고, 서로 다른 WAM과 실로봇에서 유효성을 검증했습니다. 또한 에이전트 가이드 성공 롤아웃과 시뮬레이터 기반 에이전트 작성 스킬 코드 데이터로 WAM을 사후 학습하고, 과제별 게이트로 런타임 개입 여부를 선택하는 WASD-Tune 파이프라인을 제시했습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>WAM 가중치를 동결한 채 예측 미래 잠재 표현만 수정해 언어 교정보다 로봇 행동을 안정적으로 조향합니다.</li><li>실행 전과 실패 시점에만 동기 개입해 기존 에이전트 하네스나 직접 제어 정책 대비 토큰 비용을 크게 절감합니다.</li><li>OpenWAM과 Cosmos에 공통 적용되며 Franka Research 3 실로봇에서도 추가 학습 없이 복구 성공을 끌어올립니다.</li><li>자가 생성 롤아웃과 스킬 데이터 사후 학습, 과제별 게이트로 고난도 복구 능력을 강화하면서 기본 과제 성능을 유지합니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 런타임 상상 수정만으로는 WAM에 부족한 접촉 중심 파지 등 실행 스킬의 한계를 근본적으로 해소하지 못합니다.</li><li>저자 보고: 사후 학습된 WAM이 스스로 풀 수 있는 과제에서는 런타임 수정이 오히려 방해되어 과제별 게이트 보정이 필요합니다.</li><li>해석: 시뮬레이션의 RGB-D·기구학 렌더러나 실로봇의 외부 이미지 편집 모델, 시연 참조 이미지와 고지연 GPT-6에 의존합니다.</li><li>해석: WASD-Tune은 시뮬레이터 기반 스킬 코드 생성에 의존하며 실로봇 검증은 WASD-Zero에만 국한되어 있습니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">학습 정책 감독 및 조향</span></div><div class="f"><span class="lbl">데이터셋</span><span>시뮬레이션 벤치마크 LIBERO-Recover(Spatial, Object, Goal 및 hard set)와 표준 LIBERO, 그리고 Franka Research 3 실로봇 조작 과제(Box placement, Block retrieval, Cup placement)에서 평가했습니다.</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">OpenWAM</span><span class="cmp">Cosmos</span><span class="cmp">OpenWAM + Harness</span><span class="cmp">GPT-as-Policy</span><span class="cmp">π0.5 + GT subtasks</span><span class="cmp">Agent + Executor</span><span class="cmp">π0</span><span class="cmp">π0-FAST</span><span class="cmp">GR00T-N1.5</span><span class="cmp">OpenVLA-OFT</span><span class="cmp">Wan2-Policy</span><span class="cmp">Cosmos-Predict2-Policy</span></span></div>
+      </div>
+    </article>
+    <article class="card" data-group="Code as policy">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.01632" target="_blank" rel="noopener">Re-enact, Don&#x27;t Reconstruct: Compiling Human Videos into Physically Grounded Humanoid Data</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.01632</span> · <a href="https://arxiv.org/abs/2612.01632" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">인간 비디오를 픽셀 수준에서 4D 복원·리타게팅하는 대신, coding agent가 장면과 행동을 선언적 3D task specification으로 작성하고 물리 정합 컴파일러로 휴머노이드 전신 모션을 합성·검증하는 데이터 엔진 ReEnact를 제안한다. 검증을 통과한 단일 모션에서 다중 시점 영상과 정밀 멀티모달 라벨을 렌더링하고 3D 명세 편집과 깊이 조건 외관 변환으로 데이터를 다양화해, teleoperation 없이도 시뮬레이션 내 closed-loop 휴머노이드 VLA 학습을 지원한다.</p><div class="f"><span class="lbl">기여</span><span>단안 1인칭·3인칭 RGB 비디오에서 3D 사전 정보 없이 coding agent와 결정론적 물리 컴파일러(load-aware floating-base inverse dynamics 기반 균형 계획 및 계층적 검증·자동 수리 루프)를 결합해 물리적으로 실행 가능한 휴머노이드 데이터를 생성하는 task-level re-enactment 패러다임을 정립했다. 3D 명세 편집과 depth-conditioned appearance transfer의 이중 다양화 구조를 통해 라벨 정합성을 유지하면서, 4D 복원 파이프라인이 실패하는 가정 작업에서 실행 가능한 궤적을 생성하고 SIMPLE 벤치마크의 휴머노이드 VLA 학습 성능을 높였다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>전신이나 손이 가려지는 1인칭·3인칭 RGB 비디오에서도 3D 사전 정보 없이 물리 검증된 전신 모션을 합성한다.</li><li>Load-aware inverse dynamics 균형 제어와 컴파일러·에이전트 이중 수리 루프로 높은 물리적 실행 가능성을 확보한다.</li><li>검증된 단일 모션에서 다중 시점 렌더링과 3D 명세 편집·외관 변환을 수행해 정확한 라벨 정합성과 다양성을 동시에 얻는다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 고정된 primitive와 에셋 라이브러리에 의존해 변형체나 정밀 인핸드 조작이 어렵고 원 동작보다 느리게 실행된다.</li><li>저자 보고: 물리 검증과 VLA 평가가 마찰 미보정 강체 시뮬레이션에 한정되어 실제 로봇 배포 시 sim-to-real 적응이 필요하다.</li><li>해석: 고충실도 명세 작성에 반복적 에이전트 추론과 긴 세션 시간이 소요되어 대규모 비디오 처리 시 초기 생성 비용이 크다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">코드 기반 정책</span></div><div class="f"><span class="lbl">데이터셋</span><span>ACE(이중 시점 가정 작업 비디오), V2D Challenge, GRAIL 공개 모션, SIMPLE 벤치마크(휴머노이드 loco-manipulation), 자체 촬영 익명화 인간 비디오(상자 운반 작업); 3D 에셋은 GSO, YCB, Objaverse, Poly Haven 활용</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">GRAIL</span><span class="cmp">V2D</span><span class="cmp">Ψ0</span><span class="cmp">DreamZero</span><span class="cmp">Cosmos3-Nano</span><span class="cmp">GR00T N1.6</span><span class="cmp">π0.5</span></span></div>
       </div>
     </article>
   </section>
@@ -694,40 +716,22 @@ article.dd{padding:22px 18px}
       </div>
     </article>
   </section>
-  <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-14 수집 · 5편)</summary>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.01632" target="_blank" rel="noopener">Re-enact, Don&#x27;t Reconstruct: Compiling Human Videos into Physically Grounded Humanoid Data</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.01632</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Useful demonstrations for humanoid learning span diverse scenes and tasks, satisfy physical constraints, and carry dense per-frame annotations. Human videos are a scalable source, typically used by reconstructing and ret…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.05107" target="_blank" rel="noopener">HandoffSelect: External Skill Retrieval and World-Model-Guided Selection for Robotic Manipulation</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.05107</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — When a robot agent reviews its execution history, it may find that its existing skills cannot meet a task requirement. It can import established skills from the web to fill the gap. As the library grows, however, several…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
+  <section>
+    <h2 class="date">2026-10-08 · 1편</h2>
+    <article class="card" data-group="Harness/benchmark">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2610.12457" target="_blank" rel="noopener">SpatialHarness: Augmenting Spatial Observability for Precise Robotic Manipulation</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2610.12457</span></div>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2610.12457</span> · <a href="https://arxiv.org/abs/2610.12457" target="_blank" rel="noopener">arXiv</a></div>
+        
       </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Frontier multimodal foundation models (e.g., GPT-6 Astra) have recently shown strong potential for direct robotic control, yet their performance on precise manipulation remains limited. We argue that an important source …</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2511.18112" target="_blank" rel="noopener">EchoVLA: Robotic Vision-Language-Action Model with Synergistic Declarative Memory for Mobile Manipulation</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2511.18112</span></div>
+      <div class="R">
+        <p class="sum">SpatialHarness는 추가 센서나 정책 파인튜닝 없이 온라인 동기화 시뮬레이터로 동결된 멀티모달 모델의 공간 관측성을 보강하는 테스트 타임 체화 하네스입니다. 정적·파지·전이 상호작용 모드 기반의 장면 동기화와 가상 시점 렌더링·기하 쿼리 인터페이스를 통해 정밀 실물 로봇 조작 성능을 높입니다.</p><div class="f"><span class="lbl">기여</span><span>동결된 VLM 정책에 MuJoCo 기반 온라인 동기화 시뮬레이터를 결합해 가상 시점과 명시적 기하 측정을 제공하는 테스트 타임 공간 관측성 보강 프레임워크를 제안했습니다. 상태 전파, 가설 기반 상호작용 리플레이, RGB-D 관측 보정을 결합한 장면 동기화로 direct control과 agentic control 모두에서 정밀 조작 성공률과 효율을 크게 높였습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>정책 파인튜닝이나 물리 카메라 추가 없이 테스트 타임에 공간 관측성을 확장합니다.</li><li>direct control과 agentic control(Harness VLA) 및 오픈소스 VLM에 모두 적용 가능합니다.</li><li>상태 전파와 RGB-D 기반 온라인 보정을 결합해 실제 접촉 중에도 시뮬레이터 정합성을 유지합니다.</li><li>가상 시점 렌더링과 기하 쿼리를 병행해 기존 세그멘테이션·깊이 도구보다 높은 효율과 성공률을 보입니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 폐쇄형 프론티어 모델 의존성과 추론 지연이 실제 배포 효율을 제약합니다.</li><li>저자 보고: 정확한 시뮬레이터 구축과 자세 추정에 의존해 다양하고 동적인 환경 확장이 과제입니다.</li><li>해석: CAD 에셋 제작 시 작업자의 수동 치수 측정과 기하 사전 제약이 필요해 미지 물체 대응이 제한됩니다.</li><li>해석: 공간 정보를 보강해도 모델 자체의 조작 전략 한계에 따라 direct control 성능 편차가 큽니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">로봇 정책 하네스</span></div><div class="f"><span class="lbl">데이터셋</span><span>Franka Research 3 로봇팔과 Intel RealSense RGB-D 카메라 기반 실물 조작 과제(Block Stacking, Plug Insertion, Hanoi Tower, Block in Drawer) 및 MuJoCo 동기화 환경</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">GPT-6.1 Sol high</span><span class="cmp">GPT-6 Astra low</span><span class="cmp">Gemini-4 Argon medium</span><span class="cmp">Harness VLA</span><span class="cmp">DeepSeek-V4.1-Flash-1017</span><span class="cmp">GaussTwin</span></span></div>
       </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Recent progress in Vision-Language-Action (VLA) models has enabled embodied agents to interpret multimodal instructions and perform complex tasks. However, existing VLAs are mostly confined to short-horizon, table-top ma…</p></div>
     </article>
+  </section>
+  <details>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-14 수집 · 1편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.04162" target="_blank" rel="noopener">DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale</a></h3>
@@ -753,7 +757,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-15 00:20 · WM_surveybot</footer>
+<footer>built 2026-12-15 06:14 · WM_surveybot</footer>
 <button id="qtab" onclick="qToggle()">❓ 질문</button>
 <aside id="qdrawer" hidden>
   <div style="display:flex;justify-content:space-between;align-items:center">
