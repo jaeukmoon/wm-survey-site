@@ -146,9 +146,9 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-12 기준 · 카드 9장 · 이후 추가 49장</span></p>
+  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-12 기준 · 카드 9장 · 이후 추가 52장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">58</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">2</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">9</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">5</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">5</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">16</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">18</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">3</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">61</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">2</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">10</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">5</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">5</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">17</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">19</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">3</span></button></div>
   <section>
     <h2 class="date">2026-12-14 · 8편</h2>
     <article class="card" data-group="Harness/benchmark">
@@ -237,6 +237,42 @@ article.dd{padding:22px 18px}
       </div>
       <div class="R">
         <p class="sum">범용 LLM 에이전트(GPT-6 Astra)가 학생 VLA 정책의 롤아웃 실패를 진단·수리하고, 초기 상태 재실행과 리플레이 검증 및 다중 해법 탐색으로 정제한 시연을 반복 미세조정하는 Policy-Conditioned Agentic Teaching(PCAT)과 Frontier Teacher Agent(FTA)를 제안한다. 테스트 시에는 LLM 없이 학생 정책이 단독으로 실행되며, RoboTwin 양팔 조작 과제에서 정책 비조건부 교사나 policy-as-a-tool 베이스라인 대비 향상된 일반화 성능을 보인다.</p><div class="f"><span class="lbl">기여</span><span>학생 정책의 변화하는 역량 경계에 맞춰 실패 체크포인트 기반 수리와 초기 상태 원시 동작(grasp, lift, place, gripper) 재실행 및 결정론적 리플레이 검증을 결합해 학습 가능한 시연을 구축했다. 또한 Diagnostic Fork Exploration(DFE)과 Scene-Changed Re-planning(SCR)에 경로 신규성 및 정규 시퀀스 필터링을 더해 제한된 예산 안에서 다중 해법을 수집하고, π0.5와 ACT 모두에서 라운드별 단독 성능 향상을 입증했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>테스트 시 LLM 에이전트 없이 경량 학생 정책이 단독 실행되어 추론 지연을 제거한다.</li><li>체크포인트 수리 후 초기 상태 재실행과 결정론적 리플레이 검증으로 깨끗한 학습 궤적을 보장한다.</li><li>DFE와 SCR 기반 다중 해법 수집과 정규 시퀀스 필터링으로 제한된 예산 내 데이터 효율을 높인다.</li><li>π0.5뿐 아니라 소형 정책 ACT에도 적용해 학생 아키텍처 간 일반화 가능성을 보였다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 사전학습 없는 소형 정책(ACT)은 신규 궤적만으로 미세조정하면 치명적 망각이 생겨 기존 시연 혼합이 필요하다.</li><li>저자 보고: 교사와 학생의 기본 파지 분포가 유사한 과제(beat_block_hammer)에서는 학생 조건화의 이점이 줄어든다.</li><li>해석: 시뮬레이터 상태 체크포인트, 성공 오라클, 결정론적 리플레이에 의존하며 실제 로봇 환경 검증이 없다.</li><li>해석: 단일 교사 모델(GPT-6 Astra)과 고정된 정규 시퀀스 기반의 소수 단기 과제에서만 검증되었다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">자기 개선 (실패 진단·탐색)</span></div><div class="f"><span class="lbl">데이터셋</span><span>RoboTwin (ALOHA AgileX 양팔 로봇, demo_randomized; move_can_pot, stamp_seal, rotate_qrcode, beat_block_hammer)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">π0.5</span><span class="cmp">ACT</span><span class="cmp">GPT-6 Astra</span><span class="cmp">Harness VLA (RPent)</span><span class="cmp">Teacher only</span><span class="cmp">Student only</span><span class="cmp">Scripted expert</span></span></div>
+      </div>
+    </article>
+  </section>
+  <section>
+    <h2 class="date">2026-12-13 · 3편</h2>
+    <article class="card" data-group="Code as policy">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.20951" target="_blank" rel="noopener">AGenCode: Agents Synthesize Generalizable Low-Level Code Policies for Dexterous Manipulation and Humanoid Control</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 52 · 프록시 추정">완성도 52</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.20951</span> · <a href="https://arxiv.org/abs/2612.20951" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">AGenCode는 VLM 기반 coding agent(Claude Code, Claude Opus 5.5)가 실행 피드백, 웹 검색, 다중 에이전트 협업을 활용해 비신경망 closed-loop 저수준 코드 정책을 자율적으로 합성·개선하는 프레임워크이다. 합성 후 코드와 파라미터를 동결한 정책을 미관측 테스트 인스턴스에 적용해 dexterous manipulation 및 humanoid control 과제와 실환경 로봇에서 일반화 성능과 신경망 정책 대비 경쟁력을 검증한다.</p><div class="f"><span class="lbl">기여</span><span>사전 정의된 개발 워크플로 없이 coding agent가 분석 도구 제작, 실패 원인 진단, 코드 수정 및 검증을 자율적으로 수행해 테스트 시 LLM 호출 없이 동작하는 동결 closed-loop 코드 정책을 합성하는 프로토콜을 제시한다. 또한 dexterous grasping, bimanual lifting, in-hand manipulation, humanoid control 과제와 실환경 실험을 통해 에이전트 합성 코드 정책의 일반화 성능과 한계를 신경망 베이스라인과 체계적으로 비교 분석한다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>테스트 시 LLM 호출이나 코드 수정 없이 동결된 비신경망 closed-loop 코드 정책만으로 미관측 인스턴스에 일반화한다.</li><li>에이전트가 실행 로그 분석 도구와 검증 절차를 스스로 구축해 실패 원인을 진단하고 기하·물리 기반 제어기를 반복 개선한다.</li><li>조작 과제에서 PPO·HORA 등 신경망 정책 대비 경쟁력 있는 성능을 보이며 실환경 로봇 플랫폼에서도 동작을 실증한다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 휴머노이드 제어 정책이 전체 시뮬레이터 상태와 MuJoCo 온라인 예측에 의존해 실로봇 배포와 공정 비교가 어렵다.</li><li>저자 보고: 접촉이 잦고 동적인 in-hand manipulation에서는 회전 속도가 느리고 관절 토크가 높으며 임의 축 회전은 미해결이다.</li><li>해석: 모든 실험을 단일 상용 에이전트(Claude Opus 5.5)로만 수행해 모델·예산·에이전트 수에 따른 민감도 분석이 부재하다.</li><li>해석: 실환경 정량 평가는 단팔 파지에 국한되며 양팔 들기와 in-hand manipulation은 정성적 시연만 제시된다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">코드 정책 합성 (Code as Policy)</span></div><div class="f"><span class="lbl">데이터셋</span><span>시뮬레이션에서는 TROGrasp++ 기반 dexterous grasping 및 bimanual lifting(XHand, xArm7–XHand), 구·박스·원기둥·역피라미드 물체군 기반 in-hand manipulation(Allegro hand), LAFAN1 및 OmniRetarget 기반 humanoid motion tracking·box carrying(Unitree G1)을 평가하며, 실환경에서는 xArm7–XHand, LinkHou 양팔 로봇, LEAP Hand로 검증한다.</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">PPO</span><span class="cmp">TROGrasp++</span><span class="cmp">HORA stage-1</span><span class="cmp">SuperMimic</span></span></div>
+      </div>
+    </article>
+    <article class="card" data-group="Self-improvement">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.20904" target="_blank" rel="noopener">RTGR: Request, Teach, Ground, and Reuse for Agentic Robot Skill Learning through Kinesthetic Teaching</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 56 · 프록시 추정">완성도 56</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.20904</span> · <a href="https://arxiv.org/abs/2612.20904" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">RTGR은 물리적 제약 환경에서 LLM 기반 coding agent가 반복적으로 계획에 실패한 동작 구간만 선별해 kinesthetic teaching을 요청하는 agentic 로봇 스킬 학습 프레임워크입니다. 시연으로 측정된 grasp 기준 상대 모션을 재사용 가능한 skill code로 접지(grounding)하고 자율 검증 후 저장하여 새로운 배치와 물체에서도 재사용할 수 있게 합니다.</p><div class="f"><span class="lbl">기여</span><span>사전 IK 및 충돌 검사의 반복 거부를 트리거로 실패한 하위 동작에 대해서만 부분 kinesthetic teaching을 요청하고, 측정된 상대 TCP 궤적을 장면 의존 입력과 분리된 callable skill code로 고정해 저장하는 Request-Teach-Ground-Reuse 파이프라인을 제안합니다. Franka Research 3 실세계 실험에서 자율 탐색이나 텍스트 지침만으로 찾기 어려운 제약 환경 동작을 습득해 새로운 배치와 물체로 일반화할 수 있음을 보였습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>전체 작업이 아닌 계획 거부가 누적된 실패 구간만 시연을 요청해 사람 개입 부담을 줄입니다.</li><li>grasp 기준 상대 TCP 모션을 코드에 고정하고 장면 입력만 재추정해 새 배치·물체로 재사용합니다.</li><li>자율 재실행 검증을 통과한 스킬만 라이브러리에 저장하고 실행 전 IK·충돌 검사로 안전성을 높입니다.</li><li>실세계 제약 환경에서 추가 자율 시도, 원시 시연, ENCORE, 상세 텍스트 지침보다 높은 성공률을 보입니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 단일 팔 로봇의 제한된 과제와 적은 반복 시행으로만 평가되었으며 요청마다 사람의 직접 물리 시연이 필요합니다.</li><li>저자 보고: 실행 중 물체 미끄러짐, RGB-D 노이즈, 접촉력 확인이 필요한 정밀 조립에는 포즈 기반 시연만으로 한계가 있습니다.</li><li>해석: 스킬 검증과 저장 과정에서 작업자 상태 초기화 및 성공 확인이 개입되어 완전 자율 학습 루프에는 제약이 있습니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">자기개선 · 스킬 습득</span></div><div class="f"><span class="lbl">데이터셋</span><span>Franka Research 3, Robotiq 2F-85, RealSense D435i 기반 실세계 환경에서 upper drawer opening, lower drawer opening, LEGO flipping과 신규 물체 전이(Jenga pulling, tin-can flipping)를 동일·신규 배치 조건으로 평가</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">ASPIRE</span><span class="cmp">Raw data</span><span class="cmp">ENCORE</span><span class="cmp">Text guidance (Claude Code / Fable 5.2)</span><span class="cmp">Grasp + endpoint</span></span></div>
+      </div>
+    </article>
+    <article class="card" data-group="Harness/benchmark">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.20497" target="_blank" rel="noopener">Nav-RUA: A Robot-Use Agent for Generalized Navigation Tasks</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.20497</span> · <a href="https://arxiv.org/abs/2612.20497" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">Nav-RUA는 단일 동결 VLM(DeepSeek-V4.1-Flash)이 공유 MCP 도구 서버(mcp_vlnce)와 영구 SQLite 공간 지도(Persistent Scene Atlas) 위에서 자율 매핑, 지시 따르기, 미탐색 객체 탐색, 기억 기반 회상을 통합 수행하는 학습 없는 로봇 에이전트 하네스입니다. 프롬프트 제약과 서버 강제 가드를 분리하고 기하-위상 점유 지도와 비동기 VLM 주석 RGB-D 키프레임을 병렬 구축해 에피소드 간 공간 기억을 재사용합니다.</p><div class="f"><span class="lbl">기여</span><span>선언적 스킬(SKILL.md), 결정론적 MCP 공간 도구, 4D 공간 해싱 및 비동기 FIFO VLM 주석 기반 이중 계층 Persistent Scene Atlas를 하나의 4계층 하네스로 통합했습니다. 또한 R2R-CE와 MP3D ObjectNav에서 제로샷 수행과 순차 에피소드 메모리 활용 양상, 액션 예산 민감도 및 시각적 실패 유형을 체계적으로 진단했습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>추가 학습 없이 단일 동결 경량 VLM과 고정 MCP 서버만으로 네 가지 내비게이션 스킬을 통합합니다.</li><li>점유 지도·GVD와 비동기 VLM 키프레임 주석을 병렬 분리해 이동 지연 없이 영구 공간 기억을 구축합니다.</li><li>바닥 픽셀 검증, 연속 실패 시 로컬 복구 잠금, 평가기 정답 격리 등 서버 강제 가드로 실행 안정성을 높입니다.</li><li>오프라인 액션 예산 민감도와 시각적 실패 감사로 에이전트 오류와 벤치마크 주석 불일치를 투명하게 구분합니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 전체 벤치마크가 아닌 소규모 서브셋과 커스텀 ObjectNav 평가 기준을 사용해 기존 모델과 직접 비교가 어렵습니다.</li><li>저자 보고: 자동 스킬 라우팅 정량 평가, 가드·메모리 통제 어블레이션, 타 VLM 백본 및 실로봇 검증이 아직 수행되지 않았습니다.</li><li>저자 보고: 1회 쓰기 키프레임 해싱 구조는 이동한 객체나 오래된 스냅샷, 다층 건물 환경의 동적 갱신을 지원하지 못합니다.</li><li>해석: 시뮬레이터의 깨끗한 깊이·오도메트리에 의존하고 대화 종료 시 Stop 호출 누락이 발생해 실환경 강건성 보강이 필요합니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">에이전트 하네스</span></div><div class="f"><span class="lbl">데이터셋</span><span>Habitat-Sim 기반 Matterport3D 환경의 R2R-CE OpenNav-100 서브셋 및 단일 층 MP3D ObjectNav 커스텀 서브셋(초기화 맵 및 순차 유지 맵)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">DeepSeek-V4.1-Flash</span><span class="cmp">HarnessVLN</span><span class="cmp">Navigent</span><span class="cmp">Qwen-RobotNav-4B</span><span class="cmp">Qwen-RobotNav-8B</span><span class="cmp">VLFM</span><span class="cmp">OpenFMNav</span><span class="cmp">SG-Nav</span><span class="cmp">WMNav</span><span class="cmp">CogNav</span></span></div>
       </div>
     </article>
   </section>
@@ -833,7 +869,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-15 수집 · 9편)</summary>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-15 수집 · 1편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.04162" target="_blank" rel="noopener">DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale</a></h3>
@@ -841,70 +877,6 @@ article.dd{padding:22px 18px}
         <div class="meta"><span class="id">2612.04162</span></div>
       </div>
       <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Training a single high-frequency motor control policy that captures many skills with reinforcement learning (RL) increasingly requires many GPUs working together. Yet today&#x27;s pipelines run simulation, data storage, and p…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.21012" target="_blank" rel="noopener">Agentic Real-to-Sim Mapping for Robot Localisation</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.21012</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Mobile robots rely on accurate and descriptive maps of their environment to localise. However, storing and processing such maps can be costly, especially on robots with limited onboard computational resources. This calls…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.20951" target="_blank" rel="noopener">AGenCode: Agents Synthesize Generalizable Low-Level Code Policies for Dexterous Manipulation and Humanoid Control</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.20951</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Learning policies for dexterous manipulation and humanoid control requires collecting representative data and tuning training procedures, both of which are challenging in high-dimensional state and action spaces. Recent …</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.20904" target="_blank" rel="noopener">RTGR: Request, Teach, Ground, and Reuse for Agentic Robot Skill Learning through Kinesthetic Teaching</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.20904</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — LLM-based coding agents operate robots by automatically generating, executing, and reusing skill code. It discovers the useful motion skill through trial and error. However, there are challenges in real-world scenarios, …</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.20875" target="_blank" rel="noopener">Fast World Models Without Losing Sight of Objects</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.20875</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Latent world models built on Joint-Embedding Predictive Architectures (JEPAs) let embodied agents plan directly in a learned feature space, but current designs trade planning speed against object-level detail. Object-cen…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.20864" target="_blank" rel="noopener">EgoHOIR: A Benchmark for Hand-Object Interaction Recovery from Egocentric Video</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.20864</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Egocentric human videos offer a scalable source of demonstrations for dexterous robot learning. Turning these videos into 3D interaction data, however, requires recovering hands, objects, and how they move relative to ea…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.20734" target="_blank" rel="noopener">Trust-Region Residual Alignment: Dynamic Meta-Alignment for Embodied Agents</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.20734</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Many ways of aligning an embodied agent with human input, including behavior cloning, inverse reinforcement learning, preference fine-tuning, and fixed-blend shared autonomy, reduce the question of how much to trust a pe…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.20497" target="_blank" rel="noopener">Nav-RUA: A Robot-Use Agent for Generalized Navigation Tasks</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.20497</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — A practical indoor service robot must handle diverse, sequential requests -- mapping an unfamiliar home, recalling a previously observed object, searching for a new target from scratch, or following natural-language rout…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2611.38120" target="_blank" rel="noopener">Seeing or Guessing? An Empirical Study of Biases in Spatial Reasoning for Vision-Language Models via Counterfactuals</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2611.38120</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Spatial intelligence is essential for embodied tasks such as navigation, manipulation, and agentic interaction. Vision-Language Models (VLMs) increasingly exhibit spatial reasoning capabilities, yet priors learned from l…</p></div>
     </article>
   </details>
   <script>
@@ -923,7 +895,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-16 00:19 · WM_surveybot</footer>
+<footer>built 2026-12-16 06:15 · WM_surveybot</footer>
 <button id="qtab" onclick="qToggle()">❓ 질문</button>
 <aside id="qdrawer" hidden>
   <div style="display:flex;justify-content:space-between;align-items:center">
