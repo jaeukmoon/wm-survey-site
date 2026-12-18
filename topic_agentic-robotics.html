@@ -146,9 +146,9 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-12 기준 · 카드 9장 · 이후 추가 73장</span></p>
+  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-12 기준 · 카드 9장 · 이후 추가 74장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">82</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">2</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">11</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">10</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">8</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">21</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">26</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">4</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">83</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">2</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">11</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">11</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">8</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">21</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">26</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">4</span></button></div>
   <section>
     <h2 class="date">2026-12-16 · 4편</h2>
     <article class="card" data-group="Supervisor">
@@ -484,7 +484,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <section>
-    <h2 class="date">2026-12-11 · 2편</h2>
+    <h2 class="date">2026-12-11 · 3편</h2>
     <article class="card" data-group="Self-improvement">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.18043" target="_blank" rel="noopener">Practice to Recover, Learn to Practice: Recursive Self-Improvement of Assembly Recovery through Real-to-Sim Practice</a></h3>
@@ -505,6 +505,17 @@ article.dd{padding:22px 18px}
       </div>
       <div class="R">
         <p class="sum">Thinker-RSI는 추론 에이전트(S2), 이종 스킬 라이브러리(S1), 실시간 제어기(S0)를 통합해 상체 조작과 전신 loco-manipulation을 수행하는 휴머노이드용 자가 개선 에이전트 하네스입니다. Thinker-WM 기반 Action-to-Video 예측 검토와 Historical Memory Reuse(HMR)·정책 재학습의 이중 루프 RSI로 실행 경험을 통해 성능과 효율을 지속 개선합니다.</p><div class="f"><span class="lbl">기여</span><span>VLA, WAM, Whole-Body VLA, 기하학 기반 motion generation(ARDY, GMR, IK) 및 SONIC 추적을 통합 인터페이스로 묶고 Thinker-WM의 RGB/RGB-D 미래 예측으로 후보 행동과 실행 길이를 선별합니다. 공유 실행 기록으로 S2 검증·복구 메모리를 갱신하는 Harness RSI와 VLA·WAM 가중치를 학습하는 Policy RSI의 이중 자가 개선 구조를 제안했습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>Thinker-WM의 RGB-D 미래 예측으로 후보 행동과 실행 길이를 사전 선별해 조작 성공률을 높였습니다.</li><li>Harness RSI와 Policy RSI가 실행 기록을 공유해 메모리와 VLA·WAM 가중치를 함께 개선합니다.</li><li>Whole-Body VLA, 기하학 기반 모션 생성, 양팔 IK 전환을 통합해 실제 휴머노이드에서 검증했습니다.</li><li>HMR로 핵심 프레임과 검증 규칙만 압축 검색해 반복 개발 과정에서 토큰과 추론 호출 부담을 줄였습니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 장거리 전신 태스크에서 이동 중 위치 오차가 누적되어 단계 간 정렬과 파지 안정성 유지가 어렵습니다.</li><li>저자 보고: RoboColiseum과 DexJoCo의 재시도 평가는 Harness RSI 효과 분리나 신규 에피소드 일반화를 입증하지 못합니다.</li><li>저자 보고: Walker C1 혼합 제어에서는 하체 불안정이 주된 실패 원인이며 메모리·모델 갱신의 타 태스크 전이는 미검증입니다.</li><li>해석: 이중 루프 RSI 전체의 정량 검증이 RoboDojo 일부 태스크에 국한되고 S2 추론 지연으로 실시간성이 제한됩니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">자기 개선 (Self-Improvement)</span></div><div class="f"><span class="lbl">데이터셋</span><span>시뮬레이션 벤치마크(RoboDojo, RoboColiseum, DexJoCo, SIMPLE, MuJoCo)와 실제 UBTECH Walker C1 및 Cruzr S2 휴머노이드 로봇 태스크에서 평가함.</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">π0.5</span><span class="cmp">GPT-6-Astra</span><span class="cmp">Thinker-VLA</span><span class="cmp">DP</span><span class="cmp">Ψ0</span><span class="cmp">DreamZero</span><span class="cmp">Whole-body IK</span></span></div>
+      </div>
+    </article>
+    <article class="card" data-group="Supervisor">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.19034" target="_blank" rel="noopener">PLAMI: Efficient Robot Agents for Long-Horizon Manipulation</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 65 · 프록시 추정">완성도 65</span><span class="badge arxiv">📄 arXiv</span><span class="badge up">▲ 5</span></div>
+        <div class="meta"><span class="id">2612.19034</span> · <a href="https://arxiv.org/abs/2612.19034" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">PLAMI는 고정된 VLA 정책을 도구로 활용하며 작업 계획(Plan), 실행 모니터링(Monitor), 선택적 개입(Intervene)을 수행하는 폐루프 에이전트 프레임워크입니다. 시뮬레이터의 특권 상태나 성공 신호 없이 로봇이 접근 가능한 센서 정보만으로 하위 작업을 위임하고 실패 시 재시도나 3D 깊이 기반 직접 제어로 복구해 장기 조작 성능과 추론 효율을 함께 높입니다.</p><div class="f"><span class="lbl">기여</span><span>특권 피드백 없이도 유연한 정책 호출, 구조화된 실행 리포트와 키프레임 그리드 기반 시각 요약(check_policy), 그리고 깊이 측정에 근거한 3D 직접 제어(move_to 등)를 통합한 에이전트 실행 인터페이스를 설계했습니다. 시뮬레이션 벤치마크(RoboCasa365, RoboVoLo)와 실제 UR5 로봇 실험을 통해 학습된 VLA의 효율적 운동 기술과 에이전트의 추론·복구 능력을 상보적으로 결합하는 효과를 입증했습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>시뮬레이터의 특권 상태나 성공 신호 없이 로봇 센서와 고유수용감각만으로 판단해 실세계 배포에 적합합니다.</li><li>구조화된 실행 리포트와 그리퍼 이벤트 중심 시각 요약으로 전체 영상 없이 실패 원인을 효율적으로 진단합니다.</li><li>실패 시 재시도나 3D 깊이 기반 직접 제어로 장면을 복구해 후속 VLA 실행을 이어가며 추론 비용을 절감합니다.</li><li>특정 모델에 종속되지 않아 다양한 VLA 정책과 상용·오픈웨이트 에이전트 모델 전반에서 성능을 향상시킵니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 에이전트 추론 지연과 API 비용이 여전히 주된 병목이어서 실용적 실시간 적용에는 효율이 부족합니다.</li><li>저자 보고: 부분 관측으로 완료 판정 오류가 발생하고 깊이 측정 노이즈가 직접 제어 정밀도를 제한합니다.</li><li>저자 보고: 실제 로봇의 직접 제어 동작은 안전을 위해 매번 인간 운영자의 사전 승인이 필요합니다.</li><li>해석: 복잡한 미학습 조합 작업의 성능이 프런티어 상용 에이전트 모델의 추론 역량에 크게 의존합니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">학습 정책 감독 (Supervisor)</span></div><div class="f"><span class="lbl">데이터셋</span><span>RoboCasa365 (MuJoCo, Franka Panda 모바일 매니퓰레이터), RoboVoLo (Isaac Sim, 고정형 Franka Panda), 실제 UR5 로봇 테이블톱 조작 태스크 (텔레오퍼레이션 시연 데이터로 파인튜닝된 π0.5 사용)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Xiaomi-Robotics-1</span><span class="cmp">RLDX-1</span><span class="cmp">GR00T N1.5</span><span class="cmp">π0.5</span><span class="cmp">OpenRUA</span><span class="cmp">Harness VLA</span><span class="cmp">PyRUA-Lean</span><span class="cmp">GPT-5.6-Sol</span><span class="cmp">OmniBrain-0 (RSI)</span><span class="cmp">AdaRSI</span><span class="cmp">VoLoAgent</span><span class="cmp">CaP-X</span><span class="cmp">TiPToP</span><span class="cmp">DreamZero</span><span class="cmp">MolmoBot</span><span class="cmp">MolmoAct2</span><span class="cmp">π0-FAST</span></span></div>
       </div>
     </article>
   </section>
@@ -1115,7 +1126,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-17 수집 · 1편)</summary>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-18 수집 · 1편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.24235" target="_blank" rel="noopener">ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree</a></h3>
@@ -1141,7 +1152,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-18 00:17 · WM_surveybot</footer>
+<footer>built 2026-12-18 06:08 · WM_surveybot</footer>
 <button id="qtab" onclick="qToggle()">❓ 질문</button>
 <aside id="qdrawer" hidden>
   <div style="display:flex;justify-content:space-between;align-items:center">
