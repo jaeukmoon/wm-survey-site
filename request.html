@@ -150,9 +150,11 @@ article.dd{padding:22px 18px}
   처리 결과는 아래 목록에 나옵니다. 이 페이지는 공개지만 본인 토큰이 없으면 아무것도 쓸 수 없습니다.</p>
   <section><h2 class="date">🔑 토큰</h2>
   <p class="muted">GitHub fine-grained token: 저장소는 <code>jaeukmoon/wm-survey-requests</code> 하나만, 권한은 Contents 읽기·쓰기만.
-  토큰은 이 기기 브라우저(localStorage)에만 저장됩니다.</p>
+  토큰은 이 기기의 지문·얼굴·화면 잠금으로만 풀리게 암호화해 저장하고, 열 때마다 기기 인증을 거칩니다.
+  기기 잠금을 지원하지 않는 브라우저에서는 저장하지 않으며 탭을 닫으면 다시 넣어야 합니다.</p>
   <input id="tok" type="password" placeholder="github_pat_…" style="width:100%;box-sizing:border-box;padding:8px;margin:4px 0 10px;font-size:15px">
   <button class="btn primary" onclick="saveToken()">저장</button> <button class="btn ghost" onclick="forgetToken()">지우기</button>
+  <button class="btn primary" id="unlock" onclick="unlockToken()" hidden>지문으로 열기</button>
   <span id="tokstate" class="muted"></span></section>
   <section><h2 class="date">＋ 새 주제</h2>
   <label>제목<input id="t-title" maxlength="80" placeholder="예: Robot code-as-policy after RAX" style="width:100%;box-sizing:border-box;padding:8px;margin:4px 0 10px;font-size:15px"></label>
@@ -173,10 +175,74 @@ const REPO = "jaeukmoon/wm-survey-requests", TOPICS = [{"id": "agentic-robotics"
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&]/g,'&amp;').replace(/[<]/g,'&lt;').replace(/[>]/g,'&gt;').replace(/["]/g,'&quot;');
 let busy = false;
-function token(){ return localStorage.getItem('wmReqToken') || ''; }
-function saveToken(){ const v = $('tok').value.trim(); if(v){ localStorage.setItem('wmReqToken', v); $('tok').value=''; } showToken(); }
-function forgetToken(){ localStorage.removeItem('wmReqToken'); showToken(); }
-function showToken(){ $('tokstate').textContent = token() ? '토큰 저장됨 (이 기기 브라우저에만)' : '토큰 없음'; if(token()) load(); }
+// The token is never stored readable. It is kept encrypted with a key that only this device's
+// fingerprint / face / screen lock can produce (WebAuthn PRF), and decrypted into memory per visit.
+// Every page of this site shares one browser storage, so a readable token could be read elsewhere.
+const KEY = 'wmReqToken.v2';
+let TOKEN = '', tokBusy = false;
+try{ localStorage.removeItem('wmReqToken'); }catch(e){}
+const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+const enc64 = b => btoa(String.fromCharCode(...new Uint8Array(b)));
+const dec64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+function token(){ return TOKEN; }
+function record(){ try{ return JSON.parse(localStorage.getItem(KEY)); }catch(e){ return null; } }
+async function deviceLock(){
+  try{ return window.isSecureContext && !!window.PublicKeyCredential && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); }
+  catch(e){ return false; }
+}
+async function prfSecret(id, salt){
+  const c = await navigator.credentials.get({publicKey:{challenge:rnd(32), userVerification:'required',
+    allowCredentials:[{type:'public-key', id:id, transports:['internal']}], extensions:{prf:{eval:{first:salt}}}}});
+  const s = c && c.getClientExtensionResults().prf && c.getClientExtensionResults().prf.results && c.getClientExtensionResults().prf.results.first;
+  if(!s || s.byteLength !== 32) throw new Error('이 기기는 기기 잠금 암호화를 지원하지 않습니다');
+  return s;
+}
+async function saveToken(){
+  const v = $('tok').value.trim(); if(!v || tokBusy) return;
+  tokBusy = true; $('tok').value = ''; TOKEN = v; $('msg').textContent = '';
+  // The previously saved token is replaced only after the new one is encrypted.
+  let stored = false;
+  if(await deviceLock()){
+    try{
+      const salt = rnd(32);
+      const c = await navigator.credentials.create({publicKey:{challenge:rnd(32), rp:{name:'Survey requests'},
+        user:{id:rnd(32), name:'survey-requests', displayName:'Survey 주제 요청'},
+        pubKeyCredParams:[{type:'public-key', alg:-7},{type:'public-key', alg:-257}],
+        authenticatorSelection:{authenticatorAttachment:'platform', residentKey:'required', userVerification:'required'},
+        extensions:{prf:{eval:{first:salt}}}}});
+      const prf = c && c.getClientExtensionResults().prf;
+      if(!prf || !prf.enabled) throw new Error('이 기기는 기기 잠금 암호화를 지원하지 않습니다');
+      const secret = (prf.results && prf.results.first) || await prfSecret(c.rawId, salt);
+      if(secret.byteLength !== 32) throw new Error('이 기기는 기기 잠금 암호화를 지원하지 않습니다');
+      const iv = rnd(12), key = await crypto.subtle.importKey('raw', secret, 'AES-GCM', false, ['encrypt']);
+      const cipher = await crypto.subtle.encrypt({name:'AES-GCM', iv:iv}, key, new TextEncoder().encode(v));
+      localStorage.setItem(KEY, JSON.stringify({id:enc64(c.rawId), salt:enc64(salt), iv:enc64(iv), cipher:enc64(cipher)}));
+      stored = true;
+    }catch(e){ $('msg').textContent = '기기 잠금으로 저장하지 못했습니다 (' + e.message + '). 이 탭을 닫으면 토큰을 다시 넣어야 합니다.'; }
+  }
+  // A token that could not be encrypted must not leave an older saved one behind as if it were current.
+  if(!stored){ try{ localStorage.removeItem(KEY); }catch(e){} }
+  tokBusy = false; showToken();
+}
+async function unlockToken(){
+  const r = record(); if(!r || tokBusy) return;
+  tokBusy = true;
+  try{
+    const secret = await prfSecret(dec64(r.id), dec64(r.salt));
+    const key = await crypto.subtle.importKey('raw', secret, 'AES-GCM', false, ['decrypt']);
+    TOKEN = new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM', iv:dec64(r.iv)}, key, dec64(r.cipher)));
+    $('msg').textContent = '';
+  }catch(e){ $('msg').textContent = '기기 인증을 완료하지 못했습니다. 다시 시도하거나 토큰을 새로 저장하세요.'; }
+  tokBusy = false; showToken();
+}
+function forgetToken(){ if(tokBusy) return; TOKEN = ''; localStorage.removeItem(KEY); showToken(); }
+function showToken(){
+  const saved = !!record();
+  $('unlock').hidden = !saved || !!TOKEN;
+  $('tokstate').textContent = TOKEN ? (saved ? '토큰 열림 (기기 잠금으로 암호화 저장됨)' : '토큰 열림 (저장 안 됨: 탭을 닫으면 다시 입력)')
+    : saved ? '토큰 잠김: 지문으로 열기를 누르세요' : '토큰 없음';
+  if(TOKEN) load();
+}
 function b64(s){ let bin=''; new TextEncoder().encode(s).forEach(b => bin += String.fromCharCode(b)); return btoa(bin); }
 function unb64(s){ return new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')), c => c.charCodeAt(0))); }
 async function gh(path, opts){
@@ -235,7 +301,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 </main>
-<footer>built 2026-12-19 00:11 · WM_surveybot</footer>
+<footer>built 2026-12-19 02:28 · WM_surveybot</footer>
 <button id="qtab" onclick="qToggle()">❓ 질문</button>
 <aside id="qdrawer" hidden>
   <div style="display:flex;justify-content:space-between;align-items:center">

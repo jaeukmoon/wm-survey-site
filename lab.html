@@ -188,17 +188,18 @@ article.dd{padding:22px 18px}
 const LAB_URL='data/lab.enc.json';
 let LAB=null,LABPAGE=0,MDLIBS=null;
 const labEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function labLoadScript(src){return new Promise((ok,err)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=err;document.head.appendChild(s);});}
+function labLoadScript(src,integrity){return new Promise((ok,err)=>{const s=document.createElement('script');s.src=src;s.integrity=integrity;s.crossOrigin='anonymous';s.onload=ok;s.onerror=err;document.head.appendChild(s);});}
 async function labLoadMdLibs(){
  if(MDLIBS)return MDLIBS;
  const l=document.createElement('link');l.rel='stylesheet';
  l.href='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';
+ l.integrity='sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+';l.crossOrigin='anonymous';
  document.head.appendChild(l);
  MDLIBS=(async()=>{
-  await labLoadScript('https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js');
+  await labLoadScript('https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js','sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi');
   try{
-   await labLoadScript('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js');
-   await labLoadScript('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js');
+   await labLoadScript('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js','sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg');
+   await labLoadScript('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js','sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk');
   }catch(e){}
  })();
  return MDLIBS;
@@ -263,7 +264,7 @@ window.addEventListener('DOMContentLoaded',()=>{
 });
 </script>
 </main>
-<footer>built 2026-12-19 00:11 · WM_surveybot</footer>
+<footer>built 2026-12-19 02:28 · WM_surveybot</footer>
 <button id="qtab" onclick="qToggle()">❓ 질문</button>
 <aside id="qdrawer" hidden>
   <div style="display:flex;justify-content:space-between;align-items:center">
