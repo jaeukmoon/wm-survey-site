@@ -146,9 +146,9 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-19 기준 · 카드 83장 · 이후 추가 15장</span></p>
+  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-19 기준 · 카드 83장 · 이후 추가 16장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">98</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">3</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">14</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">12</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">9</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">25</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">31</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">4</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">99</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">3</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">14</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">12</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">9</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">25</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">32</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">4</span></button></div>
   <section>
     <h2 class="date">2026-12-17 · 7편</h2>
     <article class="card" data-group="Harness/benchmark">
@@ -230,7 +230,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <section>
-    <h2 class="date">2026-12-16 · 7편</h2>
+    <h2 class="date">2026-12-16 · 8편</h2>
     <article class="card" data-group="Supervisor">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.26338" target="_blank" rel="noopener">Fast Monitor, Slow Agent: Learning Phase-Aware Monitors for Robot Code Policies via Dynamically Stratified GRPO</a></h3>
@@ -306,6 +306,17 @@ article.dd{padding:22px 18px}
       </div>
       <div class="R">
         <p class="sum">XR-Harness는 로봇의 센서·구동기 역량을 런타임에 탐색하는 Robot Agent Protocol(RAP)과 다중 시간 스케일 비동기 실행 런타임을 결합한 물리 에이전트 프레임워크입니다. 서로 다른 시뮬레이터와 실제 양팔 로봇에서 상위 코드 수정 없이 VLM과 VLA 정책을 통합 제어하고 구조화된 물리 상호작용 경험을 기록합니다.</p><div class="f"><span class="lbl">기여</span><span>하드웨어 명세를 Describe·Read·Write 계약으로 추상화한 RAP와, Brain·Cerebellum·Watcher·Monitor 역할을 ECP 및 원자적 컨텍스트 펜스로 조율하는 비동기 런타임을 제안했습니다. 또한 가역적 인간 개입과 전 과정의 시간 정렬된 옴니모달 경험 파이프라인을 단일 실행 타임라인으로 통합했습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>RAP로 기기·역량 계약을 동적 탐색해 이기종 시뮬레이터와 실제 로봇에서 상위 코드 수정 없이 동작합니다.</li><li>Monitor 요약과 최신 프레임 확인, Fast-Slow 라우팅을 결합해 토큰 비용과 초기 응답 지연을 줄입니다.</li><li>원자적 컨텍스트 펜스와 권한 에포크로 지연된 계획 수정과 가역적 인간 개입을 중단 없이 안전하게 처리합니다.</li><li>관측·추론·검증·제어·인간 개입을 단일 타임라인으로 기록해 차세대 물리 파운데이션 모델 학습 기반을 제공합니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 수집된 옴니모달 경험 데이터의 후속 모델 학습 및 강화학습 성능 향상 효과는 아직 실증하지 못했습니다.</li><li>저자 보고: 원격 VLA 추론 청크 실행 중 물리 버튼으로 인간이 개입할 때 제어권 이양 꼬리 지연이 발생합니다.</li><li>저자 보고: 세션 간 지속 메모리와 단일 명령을 넘어선 장기 자율 운용은 향후 연구 과제로 남아 있습니다.</li><li>해석: 검증이 양팔 탁상 조작과 소수 백본 모델에 집중되어 이동·전신 로봇 등 다양한 형태로의 일반화는 미확인입니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">하네스 및 평가 프레임워크</span></div><div class="f"><span class="lbl">데이터셋</span><span>RoboDojo, X2Real, 데스크톱 leader-follower 양팔 로봇 및 라이브 Brain 프로덕션 로그</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">GPT-6-Astra</span><span class="cmp">DeepSeek-V4.1-Flash-1017</span><span class="cmp">DeepSeek-V4.1-Flash-1214</span><span class="cmp">RoboDojo official agent</span><span class="cmp">WorldScape-R2SI</span><span class="cmp">uni-robot-agent</span><span class="cmp">HexaShell-Preview</span><span class="cmp">PyRUA-Lean</span><span class="cmp">SenseNova-RoboRSI</span><span class="cmp">DeepSeek Harness</span></span></div>
+      </div>
+    </article>
+    <article class="card" data-group="Harness/benchmark">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.27404" target="_blank" rel="noopener">COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · claude-sonnet-5-5-high</span><span class="badge rig" title="완성도(rigor) 70 · 프록시 추정">완성도 70</span><span class="badge arxiv">📄 arXiv</span><span class="badge up">▲ 50</span></div>
+        <div class="meta"><span class="id">2612.27404</span> · <a href="https://arxiv.org/abs/2612.27404" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">COOK-E는 사람과 로봇이 주방에서 장기 과제를 함께 수행하는 협업(HRC) 벤치마크로, 지연 시간과 소통 유무까지 함께 평가한다. frontier 에이전트와 VLA 모델을 시뮬레이션과 실세계에서 평가해 현재 로봇이 아직 믿을 만한 협력자가 아님을 보인다.</p><div class="f"><span class="lbl">기여</span><span>VLM과 state engine으로 구성된 적응형 시뮬레이션 인간 파트너와 네 가지 평가 모드(latency, communication)를 갖춘 HRC 벤치마크를 제안한다. 이를 통해 조작·계획·지연이 겹쳐 팀 성능을 떨어뜨리는 양상을 분석한다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>조작·계획·소통·지연을 함께 평가하는 최초급의 HRC 벤치마크 설계다.</li><li>스크립트가 아닌 VLM 기반 적응형 인간 파트너로 동적 협업을 평가한다.</li><li>시뮬레이션과 실세계 평가에서 일관된 실패 양상을 확인했다.</li><li>실패 원인을 조작·계획·지연·소통 요인별로 세분해 분석했다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 상용 API 경유라 provider 지연이 추론 시간에 섞여 들어간다.</li><li>저자 보고: 실세계 참가자와 시행 수가 적어 시뮬레이션 일치성은 예비 근거에 그친다.</li><li>해석: 인간 파트너가 VLM 시뮬레이션이라 실제 사람의 행동 다양성을 완전히 반영하지 못한다.</li><li>해석: 새로운 협업 방법 제안 없이 평가 중심이라 개선 방향 제시는 제한적이다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">Harness, benchmark 또는 로봇 정책 평가</span></div><div class="f"><span class="lbl">데이터셋</span><span>COOK-E (Sandwich, Canapé, Fruit Skewer, S&#x27;mores, Cleanup 주방 협업 과제; MuJoCo/RoboCasa 시뮬레이션 및 I2RT YAM 실세계)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">GPT-6 Astra</span><span class="cmp">Gemini 4 Argon</span><span class="cmp">Claude Opus 5.5</span><span class="cmp">Claude Fable 5.2</span><span class="cmp">π0.5</span><span class="cmp">MolmoAct 2</span><span class="cmp">π0.5 + Planner</span><span class="cmp">π0.5 + GPT-6 Astra</span><span class="cmp">MolmoAct 2 + Planner</span><span class="cmp">MolmoAct 2 + GPT-6 Astra</span></span></div>
       </div>
     </article>
   </section>
@@ -1300,7 +1311,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-19 수집 · 7편)</summary>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-20 수집 · 5편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.24235" target="_blank" rel="noopener">ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree</a></h3>
@@ -1324,22 +1335,6 @@ article.dd{padding:22px 18px}
         <div class="meta"><span class="id">2609.23841</span></div>
       </div>
       <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Long-horizon robotic search must resolve natural language against heterogeneous, incomplete, and often ambiguous evidence: textual information, prior maps, and observations arriving over time. The core challenge is to co…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2607.28225" target="_blank" rel="noopener">FaithEyes: Towards Faithful Tool Use via Multi-Agent Process-Image Verification</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2607.28225</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Agentic vision-language models (VLMs), which interleave textual reasoning with explicit tool calls such as cropping and code-based image manipulation, have emerged as a compelling paradigm for reliable and interpretable …</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.27404" target="_blank" rel="noopener">COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.27404</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Are current embodied policies ready to collaborate with real humans? While reliable human-robot collaboration (HRC) requires the joint evaluation of robot manipulation, planning, communication, and latency, existing benc…</p></div>
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
@@ -1374,7 +1369,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-20 00:15 · WM_surveybot</footer>
+<footer>built 2026-12-20 06:09 · WM_surveybot</footer>
 <button id="qtab" onclick="qToggle()">❓ 질문</button>
 <aside id="qdrawer" hidden>
   <div style="display:flex;justify-content:space-between;align-items:center">
