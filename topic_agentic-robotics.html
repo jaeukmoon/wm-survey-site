@@ -146,9 +146,9 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-19 기준 · 카드 83장 · 이후 추가 16장</span></p>
+  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-19 기준 · 카드 83장 · 이후 추가 18장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">99</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">3</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">14</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">12</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">9</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">25</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">32</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">4</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">101</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">3</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">14</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">12</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">10</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">25</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">33</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">4</span></button></div>
   <section>
     <h2 class="date">2026-12-17 · 7편</h2>
     <article class="card" data-group="Harness/benchmark">
@@ -230,7 +230,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <section>
-    <h2 class="date">2026-12-16 · 8편</h2>
+    <h2 class="date">2026-12-16 · 9편</h2>
     <article class="card" data-group="Supervisor">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.26338" target="_blank" rel="noopener">Fast Monitor, Slow Agent: Learning Phase-Aware Monitors for Robot Code Policies via Dynamically Stratified GRPO</a></h3>
@@ -317,6 +317,17 @@ article.dd{padding:22px 18px}
       </div>
       <div class="R">
         <p class="sum">COOK-E는 사람과 로봇이 주방에서 장기 과제를 함께 수행하는 협업(HRC) 벤치마크로, 지연 시간과 소통 유무까지 함께 평가한다. frontier 에이전트와 VLA 모델을 시뮬레이션과 실세계에서 평가해 현재 로봇이 아직 믿을 만한 협력자가 아님을 보인다.</p><div class="f"><span class="lbl">기여</span><span>VLM과 state engine으로 구성된 적응형 시뮬레이션 인간 파트너와 네 가지 평가 모드(latency, communication)를 갖춘 HRC 벤치마크를 제안한다. 이를 통해 조작·계획·지연이 겹쳐 팀 성능을 떨어뜨리는 양상을 분석한다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>조작·계획·소통·지연을 함께 평가하는 최초급의 HRC 벤치마크 설계다.</li><li>스크립트가 아닌 VLM 기반 적응형 인간 파트너로 동적 협업을 평가한다.</li><li>시뮬레이션과 실세계 평가에서 일관된 실패 양상을 확인했다.</li><li>실패 원인을 조작·계획·지연·소통 요인별로 세분해 분석했다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 상용 API 경유라 provider 지연이 추론 시간에 섞여 들어간다.</li><li>저자 보고: 실세계 참가자와 시행 수가 적어 시뮬레이션 일치성은 예비 근거에 그친다.</li><li>해석: 인간 파트너가 VLM 시뮬레이션이라 실제 사람의 행동 다양성을 완전히 반영하지 못한다.</li><li>해석: 새로운 협업 방법 제안 없이 평가 중심이라 개선 방향 제시는 제한적이다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">Harness, benchmark 또는 로봇 정책 평가</span></div><div class="f"><span class="lbl">데이터셋</span><span>COOK-E (Sandwich, Canapé, Fruit Skewer, S&#x27;mores, Cleanup 주방 협업 과제; MuJoCo/RoboCasa 시뮬레이션 및 I2RT YAM 실세계)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">GPT-6 Astra</span><span class="cmp">Gemini 4 Argon</span><span class="cmp">Claude Opus 5.5</span><span class="cmp">Claude Fable 5.2</span><span class="cmp">π0.5</span><span class="cmp">MolmoAct 2</span><span class="cmp">π0.5 + Planner</span><span class="cmp">π0.5 + GPT-6 Astra</span><span class="cmp">MolmoAct 2 + Planner</span><span class="cmp">MolmoAct 2 + GPT-6 Astra</span></span></div>
+      </div>
+    </article>
+    <article class="card" data-group="Harness/benchmark">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.27334" target="_blank" rel="noopener">ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.27334</span> · <a href="https://arxiv.org/abs/2612.27334" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">ToyBlocks는 하나의 심볼릭 PDDL 태스크 명세로 시연 데이터 생성, 정책 학습, 술어 기반 평가를 일관되게 구동하는 로봇 조작 시뮬레이션 및 평가 프레임워크이다. 이를 통해 VLA 일반화, 계층형 정책 실패 귀인, MCP 도구 기반 프론티어 모델 에이전트, 월드 모델, 실제 로봇 zero-shot 전이를 통제된 환경에서 분석한다.</p><div class="f"><span class="lbl">기여</span><span>원격조작 없이 GPU 병렬 Isaac Lab에서 TASP 플래너와 모션 계획·RL 스킬을 결합해 검증된 장기 조작 시연 데이터를 자동 생성하고, 조건별 학습 분포 분할과 오라클 교체가 가능한 평가 하네스를 구축했다. 동일한 스킬을 MCP 도구로 노출해 프론티어 모델 에이전트의 계획·탐색·실험 기반 스킬 모델 학습을 평가하고, 시뮬레이션 데이터만으로 학습한 정책의 Franka FR3 zero-shot 전이를 검증했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>단일 PDDL 명세로 데이터 생성·정책 학습·술어 기반 부분 진척도 평가를 일관되게 통합한다.</li><li>계층형 정책의 상위·하위 오라클 교체와 조건별 hold-out 분할로 실패 원인을 정밀하게 분리한다.</li><li>MCP 스킬 도구와 학습된 정책 백엔드로 프론티어 모델의 계획·탐색·스킬 학습을 평가할 수 있다.</li><li>시뮬레이션 데이터만으로 Franka FR3 zero-shot 전이를 보였고 코드·데이터·모델을 전면 공개한다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 단일 블록 도메인과 단일 로봇 팔·그리퍼에 국한되어 개방형 환경으로의 일반화는 추가 검증이 필요하다.</li><li>저자 보고: 실제 로봇 sim-to-real 평가 시행 횟수가 적어 시뮬레이션 성공률의 실세계 예측력 검증이 부족하다.</li><li>해석: 에이전트 도구 실험이 Claude Opus 5.5 단일 프론티어 모델에만 수행되어 모델 간 비교가 부족하다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">로봇 정책·에이전트 평가 하네스 및 벤치마크</span></div><div class="f"><span class="lbl">데이터셋</span><span>ToyBlocks 자체 생성 시뮬레이션 데이터셋(Isaac Lab 기반 Franka FR3·Robotiq 2F-85 환경에서 glyph·color 블록의 pick-and-place, flip, rotate, push-align, 장기 스태킹, 탐색 및 play 데이터를 LeRobot 포맷으로 기록)과 실제 Franka FR3 평가 환경</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">ManiFlow</span><span class="cmp">π0.5</span><span class="cmp">MolmoAct 2</span><span class="cmp">Diffusion Policy</span><span class="cmp">Molmo2-4B + ManiFlow</span><span class="cmp">Molmo2-4B + Oracle</span><span class="cmp">Claude Opus 5.5</span><span class="cmp">Wan 2.2</span><span class="cmp">Ctrl-World</span><span class="cmp">WEAVER</span><span class="cmp">LeWM</span><span class="cmp">V-JEPA 2.1</span><span class="cmp">GPT-6 Astra</span></span></div>
       </div>
     </article>
   </section>
@@ -1310,8 +1321,22 @@ article.dd{padding:22px 18px}
       </div>
     </article>
   </section>
+  <section>
+    <h2 class="date">2026-09-20 · 1편</h2>
+    <article class="card" data-group="Skills/tools">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2609.23841" target="_blank" rel="noopener">Structured World-State Reasoning for Agentic Robotic Search</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 70 · 프록시 추정">완성도 70</span><span class="badge conf">🎓 ICRA</span></div>
+        <div class="meta"><span class="id">2609.23841</span> · <a href="https://arxiv.org/abs/2609.23841" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">WORLDS는 geospatial prior와 실시간 perception으로 갱신되는 영속적 Structured World State(SWS) 그래프 위에서 장기 언어 기반 로봇 탐색을 수행하는 에이전틱 프레임워크다. 병렬 Reasoner가 경쟁 가설과 관측 질의를 제안해 단일 공유 센싱 경로로 증거를 수집하고, 멀티모달 Examiner의 검증을 거쳐 Judge가 최종 목표를 확정하거나 추가 탐색을 요청한다.</p><div class="f"><span class="lbl">기여</span><span>지도 기반 사실과 에이전트 판단을 분리한 SWS 그래프와 병렬 Reasoner–Examiner–Judge 협업 루프를 결합해, 사전 지도에 없는 목표물도 비행 관측으로 그래프에 추가·접지할 수 있게 했다. CityNav 벤치마크의 동일 입력·예산 통제 비교와 실제 PX4 쿼드로터 비행 실험을 통해 다중 VLM 백본에서 일관된 탐색 성능 우위와 현장 적용 가능성을 보였다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>병렬 Reasoner의 관측 요청을 단일 공유 경로로 통합해 가설 커버리지를 넓히면서도 비행 비용 증가를 억제한다.</li><li>사전 지도와 실시간 SAM 3.1 인식 노드를 분리 저장해 지도에 없는 목표물도 관측 후 목표 후보로 편입할 수 있다.</li><li>동일 모델·지도·예산 조건의 통제 비교와 다중 VLM 백본 실험에서 적응형 베이스라인 대비 일관된 우위를 보인다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 모든 Reasoner가 단일 그래프를 공유해 인식·정합 오류가 전체 가설로 전파되며 초기 개념 외 객체는 미탐지된다.</li><li>저자 보고: 신뢰도가 보정되지 않아 일부 조건 미검증 상태로 확정할 수 있고, 실비행은 데이터링크 장애로 착륙 후 영상 처리했다.</li><li>저자 보고: 절제 실험이 Examiner와 Reasoner 수에 한정되어 그래프 구조나 객체 지속성 등의 개별 기여는 분리되지 않았다.</li><li>해석: 다중 에이전트 반복 호출로 추론 토큰과 요청 부담이 크며, 정사영상 기반 평가 설정은 기존 공개 프로토콜과 차이가 있다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">스킬·도구 오케스트레이션</span></div><div class="f"><span class="lbl">데이터셋</span><span>CityNav (SensatUrban, CityRefer 및 OpenStreetMap 기반), 실제 PX4 쿼드로터 야외 비행 실험</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Qwen 3.8 Flash Next</span><span class="cmp">Inkling-Small</span><span class="cmp">Gemma 4 26B-A4B</span><span class="cmp">ViSA-inspired (adapted)</span><span class="cmp">GeoNav (adapted)</span><span class="cmp">GeoReasoner</span><span class="cmp">SBFNav</span><span class="cmp">CLOSER-VLN</span></span></div>
+      </div>
+    </article>
+  </section>
   <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-20 수집 · 5편)</summary>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-20 수집 · 3편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.24235" target="_blank" rel="noopener">ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree</a></h3>
@@ -1327,22 +1352,6 @@ article.dd{padding:22px 18px}
         <div class="meta"><span class="id">2612.19032</span></div>
       </div>
       <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Powerful general-purpose video foundation models offer a promising source of transferable manipulation knowledge beyond costly robot demonstrations. Yet visual instruction following does not directly translate into effec…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2609.23841" target="_blank" rel="noopener">Structured World-State Reasoning for Agentic Robotic Search</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2609.23841</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Long-horizon robotic search must resolve natural language against heterogeneous, incomplete, and often ambiguous evidence: textual information, prior maps, and observations arriving over time. The core challenge is to co…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.27334" target="_blank" rel="noopener">ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.27334</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Evidence on how well robot foundation models generalize, or why they fail, is often inconclusive. Real-world evaluations rarely vary camera viewpoints, object layouts, or task structure independently, and the training da…</p></div>
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
@@ -1369,7 +1378,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-20 06:09 · WM_surveybot</footer>
+<footer>built 2026-12-21 00:18 · WM_surveybot</footer>
 <button id="qtab" onclick="qToggle()">❓ 질문</button>
 <aside id="qdrawer" hidden>
   <div style="display:flex;justify-content:space-between;align-items:center">
