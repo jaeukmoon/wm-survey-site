@@ -146,9 +146,34 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-19 기준 · 카드 83장 · 이후 추가 18장</span></p>
+  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-19 기준 · 카드 83장 · 이후 추가 20장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">101</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">3</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">14</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">12</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">10</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">25</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">33</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">4</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">103</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">3</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">14</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">12</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">10</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">27</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">33</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">4</span></button></div>
+  <section>
+    <h2 class="date">2026-12-18 · 2편</h2>
+    <article class="card" data-group="Self-improvement">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.31059" target="_blank" rel="noopener">ExecWorld: Sim-Ready World Modeling from Embodied Videos via Task-Execution Feedback</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 58 · 프록시 추정">완성도 58</span><span class="badge arxiv">📄 arXiv</span><span class="badge up">▲ 1</span></div>
+        <div class="meta"><span class="id">2612.31059</span> · <a href="https://arxiv.org/abs/2612.31059" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">ExecWorld는 조작 영상에서 물리 속성을 갖춘 3D 시뮬레이션 월드와 실행 가능한 로봇 정책 코드를 생성하는 에이전트 프레임워크이다. 시뮬레이터 실행 궤적에서 시각 일관성·물리 타당성·태스크 제약의 정량 피드백을 추출해 월드와 정책을 반복 개선한다.</p><div class="f"><span class="lbl">기여</span><span>시연 및 가설 검증용 probing task를 Isaac Sim에서 실행하고 ExecWorld-harness로 다층 정량 피드백을 컴파일해, 미관측 형상·충돌 프록시·물리 속성 및 조작 정책을 근거 기반으로 공동 수정하는 execute-feedback-refine 루프를 제안한다. 이를 통해 정적 시각 정렬이나 이진 성공 신호에 의존하던 기존 Real-to-Sim 에이전트의 한계를 넘어, Video2World의 복잡한 장시간 조작 과제에서 물리적·기능적 실행 가능성을 높인다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>시각·물리·태스크 제약의 정량 피드백으로 단순 성공 여부를 넘어 실패 원인을 자산·정책 단위로 특정한다.</li><li>시연 태스크 외에 가설 검증용 probing task를 설계해 시야에서 가려진 물리·접촉 속성을 능동 검증한다.</li><li>월드 수정 후 전 시점 재렌더링으로 시각 일관성을 재검사하고, 샌드박스로 정답 유출을 차단해 평가를 엄격히 통제한다.</li><li>Video2World 및 V2W-Hard에서 자동화 에이전트 베이스라인 대비 복잡한 조작 성공률과 물리 타당성을 크게 개선한다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 태스크 제약 기반 형상 수정이 기하학적 정확도를 일부 저하시킬 수 있으며 일부 운동학·동역학 문제는 미해결로 남는다.</li><li>저자 보고: 피드백 수집·진단 단계로 인해 Real2Gym 및 피드백 제거 변형 대비 API 추론 비용이 증가한다.</li><li>해석: 실세계 로봇 전이 검증이 없고, Real2Gym·Codex 비교 및 제거 실험은 V2W-18 부분집합에 한정된다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">자가 개선</span></div><div class="f"><span class="lbl">데이터셋</span><span>Video2World 벤치마크 및 V2W-18 (V2W-Easy, V2W-Hard) 부분집합 (DROID, FurnitureBench, RoboDojo, HOI4D, HOT3D, DexYCB, OakInk, Push-T, In-house 영상 포함)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">V2WAgent (Claude Fable 5.1)</span><span class="cmp">V2WAgent (GPT-6 Astra)</span><span class="cmp">Real2Gym (GPT-6 Astra)</span><span class="cmp">Codex (GPT-6.3 Astra)</span><span class="cmp">V2W-HAR</span></span></div>
+      </div>
+    </article>
+    <article class="card big" data-group="Self-improvement">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.30218" target="_blank" rel="noopener">Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge org">🔴 Microsoft Research</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.30218</span> · <a href="https://arxiv.org/abs/2612.30218" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">Etak은 추가 학습 없이 범용 VLM과 기성 VLN 모델을 결합해 다양한 지시와 환경에 대응하는 범용 embodied navigation 시스템이다. 로봇의 원시 경험에서 영역 기반 연관 그래프를 진화시키는 Evolving Associative Memory(EAM)와 다단계 검증 기반 agentic navigation harness를 통해 장거리 탐색과 오류 복구를 통합한다.</p><div class="f"><span class="lbl">기여</span><span>고정된 맵이나 학습 가중치에 의존하는 기존 방식의 한계를 넘어, 원시 궤적과 프레임을 보존·연관하고 과업 결과로 지속 진화하는 EAM 및 계층적 검증(motion·progress·task verifier) 기반의 VLM-VLN 협업 하네스를 제안한다. 또한 이미지·텍스트·암묵적 일상 요구로 동일 대상 인스턴스를 지시하는 다중모달 내비게이션 벤치마크 MMI-Nav를 구축해 공개한다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>별도 학습 없이 기성 VLM과 VLN을 결합해 최신 파운데이션 모델 발전을 즉시 흡수한다.</li><li>EAM이 원시 프레임과 궤적을 의미 영역별로 연관·진화시켜 미주행 경로 추론과 오류 수정이 가능하다.</li><li>계층적 검증과 캐시 친화적 컨텍스트 압축으로 실행 오류를 조기 차단하고 장기 과업 비용을 줄인다.</li><li>HM3D-OVON, A-EQA, MMI-Nav 전 지표에서 기존 맵 기반 및 VLN 모델들을 일관되게 능가한다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: reasoner VLM의 추론 역량에 성능이 좌우되며 특히 암묵적 인간 지시에서 격차가 크다.</li><li>저자 보고: navigation mesh 최단 경로 계획 없이 순차 subgoal을 선택해 경로 우회가 발생한다.</li><li>해석: 모든 실험이 Habitat 시뮬레이터에 국한되어 실세계 센서 잡음과 동적 장애물 검증이 빠져 있다.</li><li>해석: 반복적인 VLM 호출과 유휴 시간 그래프 통합 구조로 실시간 온보드 로봇 배치 시 지연 부담이 있다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">자기 개선 (메모리·실패 진단)</span></div><div class="f"><span class="lbl">데이터셋</span><span>HM3D-OVON, A-EQA, MMI-Nav (Habitat 시뮬레이터)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">3D-Mem</span><span class="cmp">MSGNav</span><span class="cmp">BSC-Nav</span><span class="cmp">EvoMemNav</span><span class="cmp">MTU3D</span><span class="cmp">Topo-Field</span><span class="cmp">NaVid</span><span class="cmp">Uni-NaVid</span><span class="cmp">AdaNav</span><span class="cmp">AstraNav-World</span><span class="cmp">OmniNav</span><span class="cmp">InternVLA-N1</span><span class="cmp">RynnBrain</span><span class="cmp">NavGPT-3</span><span class="cmp">LightNav-0</span></span></div>
+      </div>
+    </article>
+  </section>
   <section>
     <h2 class="date">2026-12-17 · 7편</h2>
     <article class="card" data-group="Harness/benchmark">
@@ -1336,7 +1361,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-22 수집 · 5편)</summary>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-22 수집 · 3편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.24235" target="_blank" rel="noopener">ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree</a></h3>
@@ -1361,22 +1386,6 @@ article.dd{padding:22px 18px}
       </div>
       <div class="R"><p class="sum muted">⏳ 요약 전 후보 — As agentic embodied systems grow in capability, ensuring safety becomes increasingly difficult as decisions span heterogeneous layers of autonomy. Conventional safety mechanisms provide physically grounded guarantees but…</p></div>
     </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.31059" target="_blank" rel="noopener">ExecWorld: Sim-Ready World Modeling from Embodied Videos via Task-Execution Feedback</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.31059</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Multimodal LLM agents offer a promising paradigm for building simulation-ready worlds from embodied manipulation videos via code synthesis. However, existing agents rely primarily on visual checks, ungrounded self-assess…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.30218" target="_blank" rel="noopener">Etak: General Embodied Navigation with Evolving Associative Memory and Agentic Harness</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.30218</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — General embodied navigation requires a robot to understand requests in any form and reach the right place in any environment. We present Etak, which combines an off-the-shelf vision-language model (VLM) and an off-the-sh…</p></div>
-    </article>
   </details>
   <script>
 function filterGroup(g, btn){
@@ -1394,7 +1403,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-22 03:47 · WM_surveybot</footer>
+<footer>built 2026-12-22 06:12 · WM_surveybot</footer>
 <button id="qtab" onclick="qToggle()">❓ 질문</button>
 <aside id="qdrawer" hidden>
   <div style="display:flex;justify-content:space-between;align-items:center">
