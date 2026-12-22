@@ -49,6 +49,8 @@ h2.date{font-size:15px;color:var(--mut);font-weight:600;margin:30px 0 12px;paddi
 .badge.rig{background:#eef2ff;color:#3b4a8a;font-weight:700;cursor:help;border:1px solid #dbe1f5}
 .badge.rig.dd{background:#e6fcf5;color:#0b7285;border-color:#63e6be}
 .R{min-width:0}
+.more>summary{display:none}
+.card:target{outline:3px solid var(--accent)}
 .sum{margin:0 0 10px;font-size:14px;color:#374151;line-height:1.6}
 .muted{color:#9aa3b2;font-style:italic}
 .f{font-size:13px;color:#4b5563;display:flex;gap:8px;align-items:baseline;margin:6px 0}
@@ -93,6 +95,10 @@ header .wrap{flex-direction:column;align-items:stretch;min-width:0}
 .nav{width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;padding-bottom:4px;scrollbar-width:thin}
 .nav .btn{flex:0 0 auto;white-space:nowrap}
 main{padding:18px 14px 56px}
+.more>summary{display:block;cursor:pointer;padding:8px 0;color:var(--accent);font-size:14px;font-weight:700}
+.more>summary::after{content:" ▾"}
+.more[open]>summary::after{content:" ▴"}
+.fig{display:none}
 article.dd{padding:22px 18px}
 }
 </style><style>
@@ -184,7 +190,7 @@ article.dd{padding:22px 18px}
     <li><a href="skim_Native_Video-Action_Pretraining_for_Generalizable_Robot_Control.html">📖 LingBot-VA 2.0 — 쉬운 버전 같이 읽기 노트</a><div class="src">Native_Video-Action_Pretraining_for_Generalizable_Robot_Control_skim.md</div></li>
   </ul>
 </main>
-<footer>built 2026-12-22 08:12 · WM_surveybot</footer>
+<footer>built 2026-12-22 08:15 · WM_surveybot</footer>
 <button id="qtab" onclick="qToggle()">❓ 질문</button>
 <aside id="qdrawer" hidden>
   <div style="display:flex;justify-content:space-between;align-items:center">
