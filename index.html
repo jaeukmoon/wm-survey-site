@@ -152,7 +152,20 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum muted health">상태 · 마지막 카드 작성 <b>2026-12-22</b> · 마지막 실행 2026-12-22 06:05 UTC · 대기 3편 · 마지막 실패 종류 schema</p>
+  <p class="sum muted health">상태 · 마지막 카드 작성 <b>2026-12-23</b> · 마지막 실행 2026-12-23 00:05 UTC · 대기 192편 · 마지막 실패 종류 schema</p>
+  <h2 class="date">🆕 2026-12-23 추가 · 10편</h2>
+  <ul class="dd-list">
+    <li><a href="topic_agentic-robotics.html#p-2612.26742">Can Astra Guide a VLA to Solve RoboMME? A Self-Evolving Harness for Memory-Dependent Manipulation</a><div class="sum">GPT-6 Astra가 고정된 RoboMME GroundSG VLA의 실행을 감독하고 에피소드 간 경험을 축적·수정하는 자기 진화형(self-evolving) 하네스 연구입니다. Astra가 실행 예산(execution budget)과 로봇 상태 모니터로 일상 동작을 위임하고 필요 시 직접 개입함으로써 높은 성공률과 낮은 감독 빈도를 동시에 달성합니다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.17848">ReCaP: Resumable Code as Policy with On-Demand LLM Recovery</a><div class="sum">ReCaP은 컴파일된 Code-as-Policy(CaP)와 토큰 비용이 없는 Code-as-Monitor(CaM)를 실행하다가 예기치 않은 외란이 발생할 때만 LLM 복구 에이전트를 호출하는 하이브리드 로봇 제어 아키텍처입니다. 이를 통해 반복 실행에 선형적으로 증가하던 추론 비용을 환경의 외란 빈도에 비례하도록 전환하면서도 높은 장애 복구 성능을 확보합니다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.12448">Kinex: One Self-Improving Agent for Every Robot</a><div class="sum">Kinex는 파운데이션 모델 기반 coding agent가 ROS 2의 Device–Execution–Skill 세 계층 구조와 통합 world clock을 통해 시뮬레이션과 실제 로봇을 일관되게 제어하도록 돕는 범용 로보틱스 harness다. 또한 병렬 연습과 실패 진단을 거쳐 LLM 호출 없이 실행되는 Code-as-Policy와 타 태스크·모델로 전이 가능한 Code-as-Skill 라이브러리를 스스로 증류한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.07080">BennuFork: Scaling Agent Forks at Development Time for LLM-Free Robot Policies</a><div class="sum">추론 시 대형 모델을 호출하는 대신, 개발 단계에서 코딩 에이전트 세션을 병렬로 분기(Sprout-and-Graft)하여 실행 가능한 로봇 제어 코드를 생성하는 프레임워크입니다. 사전 등록된 짝비교 게이트와 공유 깊이 모델을 결합해 추론 시 LLM·VLM 호출이 없는 정책 BennuFork를 구축하고, 이를 시뮬레이션과 실물 양팔 로봇에 적용했습니다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.03077">On-Policy Distillation for Compact VLM Planners in Physical Harnesses</a><div class="sum">고정된 물리 하네스 위에서 대형 VLM 교사의 계획 능력을 소형 VLM 플래너로 증류하기 위해, 학생 모델이 직접 수집한 상호작용 이력에 교사의 다음 토큰 분포를 지도하는 on-policy distillation(OPD)을 적용한 연구다. 기존 오프라인 SFT의 학습-배포 불일치와 오류 누적을 줄이면서, LIBERO-Pro와 LIBERO-Plus 평가에서 과제 성공률을 높이고 응답 토큰 비용과 추론 지연을 함께 낮췄다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.35284">Autonomous Agentic Learning of Manipulation Skills from a Single Teleoperation Demonstration</a><div class="sum">단일 teleoperation 시연과 시뮬레이션 micro-practice를 결합해 에이전트가 자율적으로 정밀 조작 스킬을 학습·개선하는 AALS-1T 프레임워크를 제안한다. 학습된 코드·파라미터·tool schema·skill card를 배포용 Agentic Manipulation Policy(AMP)에 제공하여 Unitree G1 휴머노이드의 테이블 상판 회전 작업에서 높은 정확도와 일반화 성능을 달성한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.35234">Keep Moving, Robot</a><div class="sum">추론마다 단일 end-effector (EEF) 명령을 직접 출력하는 native robot-use agent (RUA)의 동기식 대기 병목과 정지-재출발 문제를 해결하는 비동기 제어 프레임워크 AsyncRUA를 제안한다. Speculative Forecasting, Command Correction, Motion Blending을 결합해 frozen VLM이 로봇 동작과 추론을 겹쳐 수행하면서도 유사한 성공률로 더 빠르고 부드러운 움직임을 달성한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.35217">Embodied Agents of Chaos: Characterizing Interaction Vulnerabilities in Foundation-Model-Driven Robots through Situated Red Teaming</a><div class="sum">파운데이션 모델 기반 로봇(Reachy Mini, Temi, Stretch)의 상호작용 취약점을 실제 작업 중 인간 적대자가 반복 탐색하는 situated red teaming 감사 프로토콜을 제안한다. 대화·지각·환경·다중모달 개입이 정책 위반으로 이어지는 경로와 물리적 구현(embodiment)이 취약점을 증폭·발현·제약하는 양상을 실증적으로 규명한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.35204">HoloAgent-1 Technical Report</a><div class="sum">HoloAgent-1은 단일 Robot-Use Agent (RUA) Harness로 내비게이션과 조작을 통합하며, 실행 중 관측·도구 피드백·task memory를 활용해 진행·복구·재계획을 폐루프로 결정한다. 공유 도구 계층과 환경 어댑터를 통해 시뮬레이션과 실세계, 단일 로봇부터 이기종 다중 로봇 팀까지 동일한 Harness로 확장하고 실행 기록 기반 offline RSI로 성능을 개선한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.35146">Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents</a><div class="sum">Datum은 인간 시연이나 교사 모델 증류 없이 시뮬레이터 상태 기반 스크립트로 추론과 텍스트 제어 명령을 함께 생성해 open-weight VLM을 native robot-use agent로 학습하는 SFT 기법이다. 행동 표현 다양화·오류 복구 증강과 일반 QA replay를 결합해 Datum-4B는 훨씬 적은 연산량으로 PEAR-27B 수준의 LIBERO 성능과 이종 실물 로봇 zero-shot 전이를 달성했으며, 후속 online RL은 기존 기술의 다단계 조합 신뢰도를 더욱 높였다.</div></li>
+  </ul>
   <h2 class="date">🆕 2026-12-22 추가 · 2편</h2>
   <ul class="dd-list">
     <li><a href="topic_agentic-robotics.html#p-2612.31059">ExecWorld: Sim-Ready World Modeling from Embodied Videos via Task-Execution Feedback</a><div class="sum">ExecWorld는 조작 영상에서 물리 속성을 갖춘 3D 시뮬레이션 월드와 실행 가능한 로봇 정책 코드를 생성하는 에이전트 프레임워크이다. 시뮬레이터 실행 궤적에서 시각 일관성·물리 타당성·태스크 제약의 정량 피드백을 추출해 월드와 정책을 반복 개선한다.</div></li>
@@ -163,20 +176,9 @@ article.dd{padding:22px 18px}
     <li><a href="topic_agentic-robotics.html#p-2609.23841">Structured World-State Reasoning for Agentic Robotic Search</a><div class="sum">WORLDS는 geospatial prior와 실시간 perception으로 갱신되는 영속적 Structured World State(SWS) 그래프 위에서 장기 언어 기반 로봇 탐색을 수행하는 에이전틱 프레임워크다. 병렬 Reasoner가 경쟁 가설과 관측 질의를 제안해 단일 공유 센싱 경로로 증거를 수집하고, 멀티모달 Examiner의 검증을 거쳐 Judge가 최종 목표를 확정하거나 추가 탐색을 요청한다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.27334">ToyBlocks: A Simulation Framework for Scalable, Controlled Experiments in Robot Manipulation</a><div class="sum">ToyBlocks는 하나의 심볼릭 PDDL 태스크 명세로 시연 데이터 생성, 정책 학습, 술어 기반 평가를 일관되게 구동하는 로봇 조작 시뮬레이션 및 평가 프레임워크이다. 이를 통해 VLA 일반화, 계층형 정책 실패 귀인, MCP 도구 기반 프론티어 모델 에이전트, 월드 모델, 실제 로봇 zero-shot 전이를 통제된 환경에서 분석한다.</div></li>
   </ul>
-  <h2 class="date">🆕 2026-12-20 추가 · 8편</h2>
-  <ul class="dd-list">
-    <li><a href="topic_agentic-robotics.html#p-2612.27860">Lessons, Not Gradients: Experience-Driven Learning for Robotic Agents</a><div class="sum">고정된 VLM이 시뮬레이션 로봇을 제어하면서 자기 탐색과 반성을 통해 얻은 교훈을 메모리와 전략 라이브러리에 축적하는 프레임워크이다. 비디오 시연에서도 하위 목표와 제약을 추출해, 모델 파라미터 업데이트 없이 새로운 과제에 적응한다.</div></li>
-    <li><a href="topic_agentic-robotics.html#p-2612.26920">TrustIntervene: Certified Interventions via World Modeling for Real-Robot Agentic Reinforcement Learning</a><div class="sum">TrustIntervene은 실제 로봇 RL에서 개입 에이전트가 제안한 교정 행동을 world model(RoleWorld)로 미리 상상해 검증한 뒤에만 실행하는 closed-loop 프레임워크이다. 학습 없이 동작하는 계층형 개입 정책이 교정을 제안하고, 검증에 실패하면 demonstration 기반 fallback과 사람 takeover로 단계적으로 넘어간다.</div></li>
-    <li><a href="topic_agentic-robotics.html#p-2612.26639">Explicit Intelligence: Scaling Real-Time and Closed-Loop Code-as-Policies for Robot Deployments</a><div class="sum">모든 로봇 태스크를 공유 atomic skill library 기반의 pre-compiled parametric code-as-policy로 이루어진 하나의 nested statechart로 표현하는 explicit intelligence를 제안한다. Coding agent가 real2sim2real proving ground에서 오프라인으로 반복 개선한 뒤, 배포 시에는 LLM 추론 없이 실제 로봇에 그대로 올린다.</div></li>
-    <li><a href="topic_agentic-robotics.html#p-2612.26417">XR-Harness: Unified Embodiment Primitives for Physical Foundation Models</a><div class="sum">XR-Harness는 로봇의 센서·구동기 역량을 런타임에 탐색하는 Robot Agent Protocol(RAP)과 다중 시간 스케일 비동기 실행 런타임을 결합한 물리 에이전트 프레임워크입니다. 서로 다른 시뮬레이터와 실제 양팔 로봇에서 상위 코드 수정 없이 VLM과 VLA 정책을 통합 제어하고 구조화된 물리 상호작용 경험을 기록합니다.</div></li>
-    <li><a href="topic_agentic-robotics.html#p-2612.16356">Unified-RUA: Unifying Multimodal Reasoning and Continuous Trajectory Generation in a Robot-Use Agent</a><div class="sum">Unified-RUA는 별도의 action head나 외부 3D 인식·IK 파이프라인 없이 하나의 pretrained VLM에서 멀티모달 추론, 도구 호출, 연속 궤적 생성을 통합한 robot-use agent이다. 동결된 LM head의 전용 action sub-vocabulary와 첫 토큰 기반 적응형 라우팅을 결합해 빠른 폐루프 제어와 필요시 숙고·자가 교정을 단일 생성 스트림으로 수행한다.</div></li>
-    <li><a href="topic_agentic-robotics.html#p-2611.33915">SEEK: Self-Evolution through Execution Knowledge for Robot-Use Agents</a><div class="sum">SEEK는 기반 multimodal foundation model의 가중치를 고정한 채 반복 시도에서 얻은 실행 지식을 누적해 스스로 성능을 높이는 robot-use agent 프레임워크다. 실행 가능한 프로그램 절차(SEPP)와 실패를 포함한 행동-결과 증거 저장소(PAEB)를 결합하여, 이미 익힌 상황에서는 모델 호출 없이 행동하고 새로운 조건에서는 과거 증거를 바탕으로 절차를 수정한다.</div></li>
-    <li><a href="topic_agentic-robotics.html#p-2610.08432">EMHO: EMbodied Agent Harness Optimization via Experience Traces</a><div class="sum">EMHO는 기저 VLM을 고정한 채 경험 트레이스와 수정 이력을 분석해 planning, memory, vision tool 사용, 검증, 실패 복구를 포함한 에이전트 harness 전체를 스스로 최적화하는 프레임워크입니다. 여러 하위 태스크를 하나의 공유 harness로 통합 최적화할 때는 성공·실패 쌍 트레이스를 대조해 수정 규칙의 적용 조건을 정교화하는 EMHO-Merge를 제안합니다.</div></li>
-    <li><a href="topic_agentic-robotics.html#p-2612.27404">COOK-E: Beyond Solo Tasks, Towards Human-Robot Collaboration in Long-Horizon Kitchen Tasks</a><div class="sum">COOK-E는 사람과 로봇이 주방에서 장기 과제를 함께 수행하는 협업(HRC) 벤치마크로, 지연 시간과 소통 유무까지 함께 평가한다. frontier 에이전트와 VLA 모델을 시뮬레이션과 실세계에서 평가해 현재 로봇이 아직 믿을 만한 협력자가 아님을 보인다.</div></li>
-  </ul>
   <h2 class="date">🔎 수집 중인 주제</h2>
   <ul class="dd-list">
-    <li><a href="topic_agentic-robotics.html"><b>Agentic Robotics</b></a> <span class="muted">· 카드 103장 · 최신 2026-12-18 · 대기 203편 · 주제 요약 2026-12-19</span><div class="src">LLM·VLM·코딩 에이전트가 하네스로 로봇을 제어하는 연구 — 직접 명령, 코드, 스킬/도구, 정책 감독, 기억·자기개선, 벤치마크</div></li>
+    <li><a href="topic_agentic-robotics.html"><b>Agentic Robotics</b></a> <span class="muted">· 카드 113장 · 최신 2026-12-21 · 대기 192편 · 주제 요약 2026-12-19</span><div class="src">LLM·VLM·코딩 에이전트가 하네스로 로봇을 제어하는 연구 — 직접 명령, 코드, 스킬/도구, 정책 감독, 기억·자기개선, 벤치마크</div></li>
   </ul>
   <h2 class="date">🗄 레거시 (수집 중단)</h2>
   <ul class="dd-list">
@@ -184,7 +186,7 @@ article.dd{padding:22px 18px}
   </ul>
   <p class="sum"><a class="btn primary" href="request.html">＋ 주제 추가·상태 변경 요청</a> <span class="muted">요청은 수집 PC가 몇 분 안에 처리합니다 (본인 토큰 필요).</span></p>
 </main>
-<footer>built 2026-12-22 08:15 · WM_surveybot</footer>
+<footer>built 2026-12-23 00:19 · WM_surveybot</footer>
 <button id="qtab" onclick="qToggle()">❓ 질문</button>
 <aside id="qdrawer" hidden>
   <div style="display:flex;justify-content:space-between;align-items:center">
