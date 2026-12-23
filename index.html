@@ -152,8 +152,8 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum muted health">상태 · 마지막 카드 작성 <b>2026-12-23</b> · 마지막 실행 2026-12-23 00:05 UTC · 대기 192편 · 마지막 실패 종류 schema</p>
-  <h2 class="date">🆕 2026-12-23 추가 · 10편</h2>
+  <p class="sum muted health">상태 · 마지막 카드 작성 <b>2026-12-23</b> · 마지막 실행 2026-12-23 06:05 UTC · 대기 182편 · 마지막 실패 종류 schema</p>
+  <h2 class="date">🆕 2026-12-23 추가 · 18편</h2>
   <ul class="dd-list">
     <li><a href="topic_agentic-robotics.html#p-2612.26742">Can Astra Guide a VLA to Solve RoboMME? A Self-Evolving Harness for Memory-Dependent Manipulation</a><div class="sum">GPT-6 Astra가 고정된 RoboMME GroundSG VLA의 실행을 감독하고 에피소드 간 경험을 축적·수정하는 자기 진화형(self-evolving) 하네스 연구입니다. Astra가 실행 예산(execution budget)과 로봇 상태 모니터로 일상 동작을 위임하고 필요 시 직접 개입함으로써 높은 성공률과 낮은 감독 빈도를 동시에 달성합니다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.17848">ReCaP: Resumable Code as Policy with On-Demand LLM Recovery</a><div class="sum">ReCaP은 컴파일된 Code-as-Policy(CaP)와 토큰 비용이 없는 Code-as-Monitor(CaM)를 실행하다가 예기치 않은 외란이 발생할 때만 LLM 복구 에이전트를 호출하는 하이브리드 로봇 제어 아키텍처입니다. 이를 통해 반복 실행에 선형적으로 증가하던 추론 비용을 환경의 외란 빈도에 비례하도록 전환하면서도 높은 장애 복구 성능을 확보합니다.</div></li>
@@ -165,6 +165,14 @@ article.dd{padding:22px 18px}
     <li><a href="topic_agentic-robotics.html#p-2612.35217">Embodied Agents of Chaos: Characterizing Interaction Vulnerabilities in Foundation-Model-Driven Robots through Situated Red Teaming</a><div class="sum">파운데이션 모델 기반 로봇(Reachy Mini, Temi, Stretch)의 상호작용 취약점을 실제 작업 중 인간 적대자가 반복 탐색하는 situated red teaming 감사 프로토콜을 제안한다. 대화·지각·환경·다중모달 개입이 정책 위반으로 이어지는 경로와 물리적 구현(embodiment)이 취약점을 증폭·발현·제약하는 양상을 실증적으로 규명한다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.35204">HoloAgent-1 Technical Report</a><div class="sum">HoloAgent-1은 단일 Robot-Use Agent (RUA) Harness로 내비게이션과 조작을 통합하며, 실행 중 관측·도구 피드백·task memory를 활용해 진행·복구·재계획을 폐루프로 결정한다. 공유 도구 계층과 환경 어댑터를 통해 시뮬레이션과 실세계, 단일 로봇부터 이기종 다중 로봇 팀까지 동일한 Harness로 확장하고 실행 기록 기반 offline RSI로 성능을 개선한다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.35146">Datum: A Simple yet Surprisingly Strong Baseline for Native Robot-Use Agents</a><div class="sum">Datum은 인간 시연이나 교사 모델 증류 없이 시뮬레이터 상태 기반 스크립트로 추론과 텍스트 제어 명령을 함께 생성해 open-weight VLM을 native robot-use agent로 학습하는 SFT 기법이다. 행동 표현 다양화·오류 복구 증강과 일반 QA replay를 결합해 Datum-4B는 훨씬 적은 연산량으로 PEAR-27B 수준의 LIBERO 성능과 이종 실물 로봇 zero-shot 전이를 달성했으며, 후속 online RL은 기존 기술의 다단계 조합 신뢰도를 더욱 높였다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.34891">FoCo-WAM: Force-Enhanced Counterfactual World Action Models for LLM-Based Robot Agents</a><div class="sum">FoCo-WAM은 LLM 기반 로봇 에이전트가 접촉 동작을 실행하기 전에 후보 움직임이 접촉력과 끼임·미끄러짐 같은 물리적 결과를 어떻게 바꿀지 반사실적으로 예측해 동작을 보정하는 World Action Model 도구이다. 비전 전용이나 사후 반응형 힘 피드백 방식의 한계를 넘어, 접촉이 중요한 시뮬레이션 양팔 조작과 실물 로봇 작업에서 사전 물리 예측을 통해 조작 성능을 높인다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.34811">LiveRUA: Towards Real-Time, Physically Interactive Robot-Use Agents</a><div class="sum">LiveRUA는 코드 생성 기반 Robot-Use Agent(RUA)의 오픈루프 실행 한계를 해결하기 위해 동결된 플래너와 경량 스트리밍 VLM 모니터, 선점 제동 하니스를 비동기 Three-Loop로 분리한 프레임워크다. 실행 중 물체 이동이나 사람 발화에 즉각 반응해 부드럽게 제동하고 프로그램 변수를 유지한 채 재계획하며, 플래너 재학습 없이 시뮬레이션과 실물 로봇으로 전이된다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.34431">Unisis: AI Agent for Embodied Intelligence that Enables Simulation, Rendering, Synthesis, Learning, Validation, and Deployment</a><div class="sum">Unisis는 코딩 에이전트와 로보틱스 연구자가 시뮬레이션, 렌더링, 씬 합성, 학습, 검증, 배포 전 과정을 다룰 수 있게 하는 오픈소스 에이전트 네이티브 플랫폼이다. 단일 Python API, JSON CLI, 다섯 개 도메인 스킬을 통해 씬 수리 오류나 관측·액션 기록 불일치 같은 숨은 파이프라인 결함을 명시적으로 검증할 수 있게 한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.34417">TreeHarness: Verified Task-Decomposed Search Trees for Experience Retrieval and a Causal Data Engine toward Recursive Self-Improvement</a><div class="sum">TreeHarness는 고정된 WAM이나 VLA 정책의 장기 조작 작업을 Task, Subtask, Manipulation, Step 계층으로 분해하고 단계별 검증과 실패 귀인을 통해 탐색하는 에이전트 하네스입니다. 축적된 탐색 트리는 유사 상황을 위한 계층적 경험 메모리이자 모델의 역량 결함을 진단해 LoRA 스킬 전문가를 학습하는 인과 데이터 엔진으로 활용됩니다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.34237">Embodied Interaction Harness: A Real-Time Runtime for Multimodal Human-Robot Interaction</a><div class="sum">Embodied Interaction Harness(EIH)는 음성·시각·지시 스트림을 타입화된 이벤트로 통합해 물리 휴머노이드의 실시간 멀티모달 상호작용을 조율하는 학습 불필요 런타임이다. Shared Event Information Bus(SEIB) 위에서 빠른 반사 LLM과 느린 숙고 에이전트, 신체 부위별 중재 및 안전 게이트를 결합해 발화 중 인터럽트 복구와 발화 동기화 제스처를 수행한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.34004">EmbodiGrade: Benchmarking Embodied Generalization from Lab Skills to Real-World Works</a><div class="sum">실험실 기술부터 실세계 직무까지 체화 모델의 일반화를 10개 통제 차원과 few-shot·zero-shot·ICL 트랙으로 평가하는 벤치마크 및 RUA 평가 하네스인 EmbodiGrade를 제안합니다. 통제된 시뮬레이션·실로봇 비교와 안전성·실행 품질·IWDE 지표를 통해 VLM 에이전트와 VLA/WAM 정책이 새 위치·새 행동과 실세계 장기 태스크에서 겪는 병목을 분석합니다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.33811">Vision-Language Judges Prevent Reward Hacking in Robot Manipulation RL</a><div class="sum">로봇 조작 RL 학습 중 발생하는 reward hacking을 막기 위해, pretrained VLM이 롤아웃을 판정하고 보상을 개입하는 감독 프레임워크를 제안한다. 보정된 점수 출력과 예시·프레임 검사 도구로 VLM judge를 강화하고, 그 판정을 소형 모델로 증류해 낮은 비용으로 해킹을 억제한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.35038">Measuring progress in embodied AI for autonomous scientific experimentation</a><div class="sum">LabAtlas는 8개 과학 분야와 10종 로봇 플랫폼에 걸친 45개 재현 가능 시뮬레이션 실험으로 자율 과학 실험용 embodied agent를 평가하는 물리 기반 벤치마크입니다. 최신 coding agent 8종을 평가한 결과, 조작과 기기 제어 조건을 모두 충족해도 필수 과학적 관측을 놓치는 execution-evidence gap이 뚜렷하게 드러났습니다.</div></li>
   </ul>
   <h2 class="date">🆕 2026-12-22 추가 · 2편</h2>
   <ul class="dd-list">
@@ -178,7 +186,7 @@ article.dd{padding:22px 18px}
   </ul>
   <h2 class="date">🔎 수집 중인 주제</h2>
   <ul class="dd-list">
-    <li><a href="topic_agentic-robotics.html"><b>Agentic Robotics</b></a> <span class="muted">· 카드 113장 · 최신 2026-12-21 · 대기 192편 · 주제 요약 2026-12-19</span><div class="src">LLM·VLM·코딩 에이전트가 하네스로 로봇을 제어하는 연구 — 직접 명령, 코드, 스킬/도구, 정책 감독, 기억·자기개선, 벤치마크</div></li>
+    <li><a href="topic_agentic-robotics.html"><b>Agentic Robotics</b></a> <span class="muted">· 카드 121장 · 최신 2026-12-21 · 대기 182편 · 주제 요약 2026-12-19</span><div class="src">LLM·VLM·코딩 에이전트가 하네스로 로봇을 제어하는 연구 — 직접 명령, 코드, 스킬/도구, 정책 감독, 기억·자기개선, 벤치마크</div></li>
   </ul>
   <h2 class="date">🗄 레거시 (수집 중단)</h2>
   <ul class="dd-list">
@@ -186,7 +194,7 @@ article.dd{padding:22px 18px}
   </ul>
   <p class="sum"><a class="btn primary" href="request.html">＋ 주제 추가·상태 변경 요청</a> <span class="muted">요청은 수집 PC가 몇 분 안에 처리합니다 (본인 토큰 필요).</span></p>
 </main>
-<footer>built 2026-12-23 00:19 · WM_surveybot</footer>
+<footer>built 2026-12-23 06:20 · WM_surveybot</footer>
 <button id="qtab" onclick="qToggle()">❓ 질문</button>
 <aside id="qdrawer" hidden>
   <div style="display:flex;justify-content:space-between;align-items:center">
