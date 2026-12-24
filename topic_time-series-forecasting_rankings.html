@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시계열 예측 · Research Survey</title>
+<style>
+:root{--panel:#fff;--ink:#1a1f2e;--mut:#6b7280;--line:#e6e8ee;--accent:#3b5bdb}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;color:var(--ink);background:#f4f6fb}
+header{background:linear-gradient(135deg,#0b1020,#1e293b);color:#fff;padding:26px 20px}
+header .wrap{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header h1{margin:0 0 6px;font-size:24px;letter-spacing:-.3px}
+header h1 a{color:#fff;text-decoration:none}
+header p{margin:0;color:#aab3c5;font-size:13px}
+header p a{color:#9db4ff}
+.topics{display:flex;gap:4px;padding:0 max(12px,calc((100% - 1100px)/2));background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+.topics a{flex:0 0 auto;padding:11px 14px 9px;font-size:14px;font-weight:700;color:var(--mut);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+.topics a:hover{color:var(--accent)}
+.topics a.on{color:var(--accent);border-bottom-color:var(--accent)}
+.nav{display:flex;gap:10px}
+.btn{display:inline-block;padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:700;text-decoration:none;cursor:pointer;border:0}
+.btn.primary{background:#3b5bdb;color:#fff}
+.btn.primary:hover{background:#4c6ef5}
+.btn.ghost{background:rgba(255,255,255,.12);color:#e7ecf5;border:1px solid rgba(255,255,255,.25)}
+.btn.ghost:hover{background:rgba(255,255,255,.2)}
+.btn.ghost.on{background:#3b5bdb;color:#fff;border-color:#3b5bdb}
+#upd-status{font-size:12px;color:#ffdeb0;margin-top:6px;min-height:14px}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 64px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mut);font-size:13px;font-weight:700;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip .n{opacity:.65;font-weight:600;margin-left:4px;font-size:11.5px}
+h2.date{font-size:15px;color:var(--mut);font-weight:600;margin:30px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.card{display:grid;grid-template-columns:340px 1fr;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card.big{border-left:4px solid #e03131}
+.card.pending{border-left:4px solid #f59f00;background:#fffdf5}
+.card .L{min-width:0}
+.card h3{margin:0 0 8px;font-size:16px;line-height:1.35}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--accent);text-decoration:underline}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.badge{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:#eef1f7;color:#374151}
+.badge.org{background:#ffe3e3;color:#c92a2a}
+.badge.conf{background:#e7f5ff;color:#1971c2}
+.badge.arxiv{background:#f1f3f5;color:#495057}
+.badge.up{background:#fff4e6;color:#e8590c}
+.badge.bw{background:#fff3bf;color:#9a6700}
+.badge.pri{font-weight:800;letter-spacing:.2px;cursor:help;border:1px solid transparent}
+.badge.pri.gA{background:#12b886;color:#fff}
+.badge.pri.gB{background:#40c057;color:#fff}
+.badge.pri.gC{background:#fab005;color:#3d2c00}
+.badge.pri.gD{background:#fd7e14;color:#fff}
+.badge.pri.gE{background:#e9ecef;color:#868e96}
+.badge.rig{background:#eef2ff;color:#3b4a8a;font-weight:700;cursor:help;border:1px solid #dbe1f5}
+.badge.rig.dd{background:#e6fcf5;color:#0b7285;border-color:#63e6be}
+.R{min-width:0}
+.more>summary{display:none}
+.card:target{outline:3px solid var(--accent)}
+.sum{margin:0 0 10px;font-size:14px;color:#374151;line-height:1.6}
+.muted{color:#9aa3b2;font-style:italic}
+.f{font-size:13px;color:#4b5563;display:flex;gap:8px;align-items:baseline;margin:6px 0}
+.lbl{flex:0 0 56px;color:#94a3b8;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.pm{margin:0;padding-left:18px;line-height:1.55}
+.pm.plus li::marker{content:"+ ";color:#2b8a3e;font-weight:700}
+.pm.minus li::marker{content:"− ";color:#c92a2a;font-weight:700}
+.catv{font-weight:600;padding:1px 8px;border-radius:6px}
+.catv.catknown{background:#ebfbee;color:#2b8a3e}
+.catv.catnew{background:#fff4e6;color:#e8590c}
+.f.col{flex-direction:column;align-items:stretch;gap:5px}
+.cmps{display:flex;flex-wrap:wrap;gap:5px}
+.cmp{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#3b4ba8;border:1px solid #dfe3fb}
+.scoretab{border-collapse:collapse;width:100%;font-size:12px;margin-top:2px}
+.scoretab th,.scoretab td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.scoretab th{background:#f1f3f9;color:#475569;font-weight:700;font-size:11px}
+.scoretab td.mt{color:#64748b;white-space:nowrap}
+.scoretab td.me{font-weight:800;color:#2b8a3e;white-space:nowrap}
+.scoretab .note{color:#9aa3b2;font-size:10.5px}
+.fig{max-width:100%;max-height:200px;object-fit:contain;border-radius:10px;border:1px solid var(--line);margin:10px 0 0;background:#fff}
+.meta{font-size:12px;color:var(--mut)}
+.meta a{color:var(--accent);text-decoration:none}.meta a:hover{text-decoration:underline}
+.empty{color:var(--mut);font-size:14px;padding:30px 0}
+footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:12px}
+.dd-list{list-style:none;padding:0}
+.dd-list li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:10px 0}
+.dd-list a{font-size:16px;font-weight:700;color:var(--ink);text-decoration:none}
+.dd-list a:hover{color:var(--accent)}
+.dd-list .src{font-size:12px;color:var(--mut);margin-top:4px}
+article.dd{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px 34px;line-height:1.7;font-size:15px}
+article.dd img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+article.dd pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overflow-x:auto;font-size:13px}
+article.dd code{background:#eef1f7;padding:1px 5px;border-radius:4px;font-size:13px}
+article.dd pre code{background:none;padding:0}
+article.dd table{border-collapse:collapse;width:100%;font-size:13.5px}
+article.dd th,article.dd td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+article.dd th{background:#f1f3f9}
+article.dd blockquote{border-left:4px solid #c5cae9;margin:10px 0;padding:4px 14px;color:#4b5563;background:#f8f9ff}
+@media(max-width:760px){
+.card{grid-template-columns:1fr;gap:10px}
+header .wrap{flex-direction:column;align-items:stretch;min-width:0}
+.nav{width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;padding-bottom:4px;scrollbar-width:thin}
+.nav .btn{flex:0 0 auto;white-space:nowrap}
+main{padding:18px 14px 56px}
+.more>summary{display:block;cursor:pointer;padding:8px 0;color:var(--accent);font-size:14px;font-weight:700}
+.more>summary::after{content:" ▾"}
+.more[open]>summary::after{content:" ▴"}
+.fig{display:none}
+article.dd{padding:22px 18px}
+}
+</style><style>
+#qtab{position:fixed;right:0;top:45%;z-index:60;writing-mode:vertical-rl;padding:14px 9px;border:1px solid var(--line);border-right:none;border-radius:10px 0 0 10px;background:#3b5bdb;color:#fff;font-weight:700;cursor:pointer;font-size:13px;letter-spacing:2px}
+#qtab:hover{background:#4c6ef5}
+#qdrawer{position:fixed;right:0;top:0;height:100%;width:360px;max-width:92vw;z-index:70;background:var(--panel,#fff);border-left:1px solid var(--line);box-shadow:-4px 0 18px rgba(16,24,40,.14);padding:18px;overflow-y:auto;font-size:13.5px;box-sizing:border-box}
+#qdrawer h3{margin:0;font-size:15px}
+#qdrawer .qx{border:none;background:none;font-size:16px;cursor:pointer;color:#64748b}
+#qdrawer .qhint{color:#64748b;font-size:12px;margin:8px 0 10px}
+#qselbox{background:#f8f9ff;border:1px solid #dbe1f5;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:12px}
+#qselbox .qsellbl{font-weight:700;color:#3b4a8a;margin-right:6px}
+#qselbox button{float:right;border:none;background:none;color:#94a3b8;cursor:pointer;font-size:11px}
+#qtext{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:9px;font-size:13.5px;font-family:inherit;resize:vertical}
+#qsave{width:100%;margin-top:8px;padding:9px;border:none;border-radius:8px;background:#3b5bdb;color:#fff;font-weight:700;cursor:pointer}
+#qsave:hover{background:#4c6ef5}
+#qmsg{font-size:12px;color:#2b8a3e;margin:7px 0;min-height:16px}
+.qlisthead{font-weight:700;font-size:12.5px;color:#475569;margin:14px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+#qlist{list-style:none;margin:0;padding:0}
+#qlist li{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:7px 0;position:relative}
+#qlist li a{font-weight:700;font-size:12.5px}
+#qlist .qbody{margin:4px 0 2px;white-space:pre-wrap}
+#qlist .qmeta{color:#94a3b8;font-size:11px}
+#qlist .qdel{position:absolute;right:8px;top:8px;border:none;background:none;color:#c92a2a;cursor:pointer;font-size:11px}
+#qlist .qempty{border:none;color:#94a3b8;padding:4px 0}
+</style>
+<style>
+/* Every rule is scoped to #tsf so it cannot change the shared survey layout. */
+#tsf .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px;align-items:center}
+#tsf .chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mut);font-size:13px;font-weight:700;cursor:pointer}
+#tsf .chip:hover{border-color:var(--accent);color:var(--accent)}
+#tsf .chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+#tsf .labgrp{margin:0 0 12px}
+#tsf .labgrp-h{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--mut);text-transform:uppercase;margin:0 0 6px}
+#tsf .labgrp-r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#tsf .search{margin-left:auto;width:240px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;background:#fff}
+#tsf .note{font-size:12px;color:var(--mut);margin:10px 0 0;line-height:1.6}
+#tsf .tblwrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+#tsf table{border-collapse:collapse;width:100%;font-size:13px;min-width:860px}
+#tsf thead th{position:sticky;top:0;background:#f1f3f9;color:#475569;font-weight:700;font-size:12px;padding:10px 10px;text-align:left;border-bottom:2px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
+#tsf thead th:hover{color:var(--accent)}
+#tsf thead th .arr{opacity:.5;font-size:10px}
+#tsf tbody td{padding:8px 10px;border-bottom:1px solid #eef0f5;white-space:nowrap}
+#tsf tbody tr:hover{background:#f8f9ff}
+#tsf td.num{text-align:right;font-variant-numeric:tabular-nums}
+#tsf td.best{color:#2b8a3e;font-weight:700}
+#tsf a.mdl{color:var(--ink);font-weight:600;text-decoration:none}
+#tsf a.mdl:hover{color:var(--accent);text-decoration:underline}
+#tsf .badge{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#eef1f7;color:#374151;display:inline-block}
+#tsf .badge.new{background:#e03131;color:#fff}
+#tsf .badge.leak{background:#fff3bf;color:#9a6700}
+#tsf .badge.t-pretrained{background:#e7f5ff;color:#1971c2}
+#tsf .badge.t-finetuned{background:#f3f0ff;color:#6741d9}
+#tsf .badge.t-agentic{background:#fff4e6;color:#e8590c}
+#tsf .badge.t-stat{background:#ebfbee;color:#2b8a3e}
+#tsf .badge.arch{background:#eef2ff;color:#3b4ba8;border:1px solid #dfe3fb}
+#tsf .badge.org{background:#ffe3e3;color:#c92a2a}
+#tsf .badge.src{background:#e7f5ff;color:#1971c2}
+#tsf .badge.conf{background:#ebfbee;color:#2b8a3e}
+#tsf .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+#tsf .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(16,24,40,.04);display:flex;flex-direction:column;gap:8px}
+#tsf .card.pending{border-left:4px solid #f59f00;background:#fffdf5}
+#tsf .card h3 a{color:inherit;text-decoration:none}
+#tsf .card h3 a:hover{color:var(--accent);text-decoration:underline}
+#tsf .card h3{margin:0;font-size:16px;line-height:1.3;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#tsf .card .one{font-size:13.5px;font-weight:600;color:#374151;margin:0}
+#tsf .card .sum{font-size:13px;color:#4b5563;line-height:1.6;margin:0}
+#tsf .pm{margin:0;padding-left:18px;line-height:1.55;font-size:12.5px;color:#4b5563}
+#tsf .pm.plus li::marker{content:"+ ";color:#2b8a3e;font-weight:700}
+#tsf .pm.minus li::marker{content:"− ";color:#c92a2a;font-weight:700}
+#tsf .stats{display:flex;flex-wrap:wrap;gap:5px}
+#tsf .stat{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#f1f3f9;color:#475569}
+#tsf .links{font-size:12px;display:flex;gap:12px;flex-wrap:wrap}
+#tsf .links a{color:var(--accent);text-decoration:none}
+#tsf .links a:hover{text-decoration:underline}
+#tsf .empty{color:var(--mut);font-size:14px;padding:40px 0;text-align:center}
+#tsf .lab-lock{display:flex;justify-content:center;padding:60px 0}
+#tsf .lockbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px 32px;max-width:400px;width:100%;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+#tsf .lockbox h3{margin:0;font-size:17px}
+#tsf .lockbox input[type=password]{padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+#tsf .lockbox .go{padding:9px 14px;border-radius:8px;border:0;background:var(--accent);color:#fff;font-weight:700;font-size:13.5px;cursor:pointer}
+#tsf .dd{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px 34px;line-height:1.75;font-size:14.5px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+#tsf .dd h1{font-size:22px;margin-top:0}
+#tsf .dd h2{font-size:18px;margin-top:30px;border-bottom:1px solid var(--line);padding-bottom:6px}
+#tsf .dd h3{font-size:15.5px}
+#tsf .dd code{background:#f1f3f9;padding:1px 5px;border-radius:5px;font-size:12.5px}
+#tsf .dd pre{background:#0b1020;color:#dbe4f3;padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:12.5px;line-height:1.6}
+#tsf .dd pre code{background:none;color:inherit;padding:0}
+#tsf .dd .tbl{overflow-x:auto}
+#tsf .dd table{border-collapse:collapse;font-size:13px;display:block;overflow-x:auto;max-width:100%}
+#tsf .dd th,#tsf .dd td{border:1px solid var(--line);padding:6px 10px;white-space:nowrap;text-align:right}
+#tsf .dd th:first-child,#tsf .dd td:first-child{text-align:left}
+#tsf .dd th{background:#f1f3f9}
+#tsf .dd blockquote{border-left:3px solid var(--accent);margin:8px 0;padding:2px 14px;color:var(--mut)}
+#tsf .dd img{max-width:100%}
+#tsf details.pmwrap{font-size:12.5px}
+#tsf details.pmwrap summary{cursor:pointer;color:var(--mut);font-weight:700;user-select:none}
+#tsf .shape{display:flex;flex-direction:column;gap:6px}
+#tsf .shape .fields{margin:0;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#475569;line-height:1.55}
+#tsf .shape .samp{margin:0;background:#f6f8fc;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-size:11px;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-height:190px;overflow:auto;color:#334155}
+#tsf table.mini{min-width:0;width:100%;font-size:11.5px}
+#tsf table.mini thead th{position:static;padding:5px 8px}
+#tsf table.mini tbody td{padding:3px 8px;white-space:nowrap}
+#tsf .resgrid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+#tsf .rescard{cursor:pointer}
+#tsf .rescard:hover{border-color:var(--accent);box-shadow:0 2px 10px rgba(59,91,219,.14)}
+#tsf .reader{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start}
+#tsf .reader.no-toc{grid-template-columns:1fr}
+#tsf .toc{position:sticky;top:12px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:12.5px;display:flex;flex-direction:column;gap:7px;max-height:calc(100vh - 24px);overflow:auto}
+#tsf .toc-h{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--mut);text-transform:uppercase}
+#tsf .toc a{color:var(--mut);text-decoration:none;line-height:1.45;cursor:pointer}
+#tsf .toc a:hover{color:var(--accent)}
+#tsf .dd details.sec{border-top:1px solid var(--line);margin:10px 0 0;padding:2px 0 0}
+#tsf .dd details.sec>summary{cursor:pointer;user-select:none;padding:8px 0}
+#tsf .dd details.sec>summary:hover h2{color:var(--accent)}
+#tsf .dd summary h2{display:inline;border:0;margin:0;padding:0;font-size:17.5px}
+@media(max-width:900px){
+  #tsf .reader{grid-template-columns:1fr}
+  #tsf .toc{position:static;max-height:220px}
+}
+@media(max-width:760px){
+  #tsf .search{width:100%;margin-left:0}
+  #tsf .card{padding:14px;min-width:0}
+  #tsf .grid{grid-template-columns:minmax(0,1fr)}
+  #tsf .card .one,#tsf .card .sum,#tsf .shape .fields{overflow-wrap:anywhere}
+  #tsf .card .tbl{overflow-x:auto}
+}
+#tsf .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+#tsf .tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-width:0}
+#tsf .tile:hover{border-color:var(--accent)}
+#tsf .tile .t{display:block;font-size:12px;color:var(--mut)}
+#tsf .tile .n{display:block;font-size:16px;font-weight:700;margin:2px 0;overflow-wrap:anywhere}
+#tsf .tile .v{display:block;font-size:13px;color:#475569;font-variant-numeric:tabular-nums}
+#tsf .ctl{font-size:13px;color:var(--mut);display:inline-flex;align-items:center;gap:6px}
+#tsf .ctl select{font:inherit;color:var(--ink);padding:7px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+#tsf .fresh{font-size:12.5px;color:var(--mut);margin:0 0 12px;line-height:1.6}
+#tsf .fresh b.old{color:#9a6700;background:#fff3bf;border-radius:6px;padding:1px 7px;font-weight:700}
+#tsf #tbl{min-width:0;font-size:14px}
+#tsf #tbl thead th{cursor:default}
+#tsf #tbl td{white-space:normal;vertical-align:top;padding:10px}
+#tsf #tbl .c-rank{width:46px;text-align:right;color:var(--mut);font-variant-numeric:tabular-nums}
+#tsf #tbl .c-type{width:96px;white-space:nowrap}
+#tsf #tbl .c-val{width:112px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+#tsf #tbl tr.row{cursor:pointer}
+#tsf #tbl tr.row.open{background:#f8f9ff}
+#tsf #tbl tr.row.open td{border-bottom:0}
+#tsf .rowbtn{padding-left:14px!important;text-indent:-14px;font:inherit;font-weight:600;color:var(--ink);background:none;border:0;padding:0;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+#tsf .rowbtn::before{content:"▸";display:inline-block;width:14px;text-indent:0;color:var(--mut)}
+#tsf .rowbtn[aria-expanded=true]::before{content:"▾"}
+#tsf .sub{display:block;font-size:12px;color:var(--mut);padding-left:14px;overflow-wrap:anywhere}
+#tsf #tbl tr.detail:hover{background:none}
+#tsf #tbl tr.detail td{background:#f8f9ff;padding:4px 16px 16px 24px}
+#tsf .dbody{display:flex;flex-direction:column;gap:8px;max-width:820px}
+#tsf .dbody p{margin:0}
+#tsf .kv{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12.5px;color:var(--mut)}
+#tsf .kv b{color:var(--ink);font-variant-numeric:tabular-nums;font-weight:600}
+#tsf .paper-tbl{min-width:0}
+#tsf .paper-tbl th:first-child,#tsf .paper-tbl td:first-child{position:sticky;left:0;background:#fff;min-width:150px;max-width:220px;white-space:normal;z-index:1}
+#tsf .paper-tbl thead th:first-child{background:#f1f3f9;z-index:2}
+#tsf .paper-tbl .sub{padding-left:0}
+#tsf .paper-tbl thead th:not(:first-child){text-align:right}
+#tsf .paper-tbl .sub a{color:var(--accent);text-decoration:none}
+#tsf .paper-tbl thead th button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#tsf .warn{background:#fffdf5;border:1px solid #ffe8a3;border-radius:10px;padding:9px 13px;font-size:13px;color:#6b4e00;margin:0 0 12px;line-height:1.55}
+#tsf .foot-links{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 10px}
+#tsf .foot-links a,#tsf .foot-links button{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+@media(max-width:760px){
+  #tsf .tiles{grid-template-columns:1fr;gap:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:14px}
+  #tsf .tile{border:0;border-radius:0;padding:8px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:baseline}
+  #tsf .tile+.tile{border-top:1px solid var(--line)}
+  #tsf .tile .t{grid-column:1/-1;font-size:11.5px}
+  #tsf .tile .n{font-size:14.5px;margin:0}
+  #tsf .chips{margin-bottom:10px;gap:6px}
+  #tsf .chip{padding:6px 11px}
+  #tsf .ctl select{padding:5px 6px}
+  #tsf #tbl td,#tsf #tbl th{padding:9px 6px}
+  #tsf #tbl .c-rank{width:32px}
+  #tsf #tbl .c-type{width:66px}
+  #tsf #tbl .c-val{width:66px}
+  #tsf #tbl .badge{font-size:10.5px;padding:2px 6px}
+  #tsf #tbl tr.detail td{padding:2px 12px 14px 12px}
+  #tsf .paper-tbl th:first-child,#tsf .paper-tbl td:first-child{min-width:122px;max-width:140px}
+}
+#tsf :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+<script defer src="/visitor-counter.js" data-site="wm-survey-site"></script></head>
+<body>
+<nav class="topics" aria-label="연구 주제"><a href="index.html">전체</a><a href="topic_agentic-robotics.html">Agentic Robotics</a><a href="topic_time-series-forecasting.html" class=on aria-current=true>시계열 예측</a><a href="topic_world-action-models.html">WM / WAM / VLA</a></nav>
+<header><div class="wrap">
+  <div>
+    <h1><a href="index.html">시계열 예측</a></h1>
+    <p>공개 벤치마크 순위와 논문에 실린 성적</p>
+    <div id="upd-status"></div>
+  </div>
+  <div class="nav"><a class="btn ghost" data-tab="cards" href="topic_time-series-forecasting.html">논문 카드</a><a class="btn ghost on" aria-current=page data-tab="rank" href="topic_time-series-forecasting_rankings.html#rank">모델 순위</a><a class="btn ghost" data-tab="papers" href="topic_time-series-forecasting_rankings.html#papers">논문 성적</a><a class="btn ghost" data-tab="data" href="topic_time-series-forecasting_rankings.html#data">학습 데이터</a></div>
+</div></header>
+<main>
+<div id="tsf">
+<section id="view-lb">
+  <div class="tiles" id="tiles"></div>
+  <div class="chips">
+    <button class="chip on" id="src-gift" onclick="setSrc('gift')">GIFT-Eval <span id="n-gift"></span></button>
+    <button class="chip" id="src-fev" onclick="setSrc('fev')">fev-bench <span id="n-fev"></span></button>
+    <label class="ctl">기준 <select id="metric" onchange="setRankMetric(this.value)"></select></label>
+    <input class="search" id="q-lb" aria-label="모델 검색" placeholder="모델 / 기관 검색" oninput="renderTable()">
+  </div>
+  <div class="chips" id="type-chips"></div>
+  <p class="fresh" id="fresh-lb"></p>
+  <div class="tblwrap"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  <p class="empty" id="lb-empty" style="display:none">해당하는 모델이 없습니다.</p>
+  <p class="note" id="note-lb"></p>
+</section>
+
+<div class="chips" id="sub-papers" style="display:none">
+  <button class="chip" id="sub-ltsf" onclick="location.hash='papers'">장기 예측 LTSF <span id="n-ltsf"></span></button>
+  <button class="chip" id="sub-prob" onclick="location.hash='prob'">확률 예측 <span id="n-prob"></span></button>
+</div>
+<section id="view-ltsf" style="display:none">
+  <p class="warn">논문에 실린 수치를 모은 참고표이며 순위가 아닙니다. 논문마다 입력 길이와 실험 조건이 달라 행끼리 바로 비교하기 어렵습니다.</p>
+  <div class="chips">
+    <label class="ctl">예측 길이 <select id="ltsf-h" onchange="setH(+this.value)"></select></label>
+    <button class="chip on" id="m-mse" onclick="setMetric('mse')">MSE</button>
+    <button class="chip" id="m-mae" onclick="setMetric('mae')">MAE</button>
+    <input class="search" id="q-ltsf" aria-label="논문 성적 검색" placeholder="모델 / 논문 검색" oninput="renderLtsf()">
+  </div>
+  <p class="fresh" id="fresh-ltsf"></p>
+  <div class="tblwrap"><table class="paper-tbl" id="ltsf-tbl"><thead></thead><tbody></tbody></table></div>
+  <p class="empty" id="ltsf-empty" style="display:none">해당하는 모델이 없습니다.</p>
+  <p class="note">값이 낮을수록 좋습니다. 출처 논문이 최근일수록 위에 오며, 데이터셋 이름을 누르면 그 값으로 정렬됩니다. 같은 모델도 출처가 다르면 따로 적었습니다. 빈칸(—)은 이 사이트가 수집하지 않은 값입니다.</p>
+</section>
+
+<section id="view-prob" style="display:none">
+  <p class="warn">논문에 실린 수치를 모은 참고표이며 순위가 아닙니다. 논문마다 입력 길이와 실험 조건이 달라 행끼리 바로 비교하기 어렵습니다.</p>
+  <div class="chips">
+    <button class="chip on" id="p-lb" onclick="setProbView('lb')">수치 표</button>
+    <button class="chip" id="p-cards" onclick="setProbView('cards')">모델 설명</button>
+    <span id="prob-metrics" style="display:contents"></span>
+    <input class="search" id="q-prob" aria-label="확률 예측 모델 검색" placeholder="모델 / 계열 검색" oninput="renderProb()">
+  </div>
+  <p class="fresh" id="fresh-prob"></p>
+  <div class="tblwrap" id="prob-tblwrap"><table class="paper-tbl" id="prob-tbl"><thead></thead><tbody></tbody></table></div>
+  <div class="grid" id="prob-grid" style="display:none"></div>
+  <p class="empty" id="prob-empty" style="display:none">해당하는 모델이 없습니다.</p>
+  <p class="note" id="note-prob"></p>
+</section>
+
+<section id="view-llmdata" style="display:none">
+  <div class="chips">
+    <button class="chip on" id="ld-all" onclick="setLdFilter('all')">전체</button>
+    <button class="chip" id="ld-instruction" onclick="setLdFilter('instruction')">Instruction/QA</button>
+    <button class="chip" id="ld-reasoning" onclick="setLdFilter('reasoning')">Reasoning·RL</button>
+    <button class="chip" id="ld-corpus" onclick="setLdFilter('corpus')">사전학습 코퍼스</button>
+    <button class="chip" id="ld-rlok" onclick="setLdFilter('rlok')">RL 적합만</button>
+    <input class="search" id="q-ld" aria-label="데이터셋 검색" placeholder="데이터셋 / 모델 검색…" oninput="renderLd()">
+  </div>
+  <p class="fresh" id="fresh-ld"></p>
+  <div class="grid" id="ld-cards"></div>
+  <p class="empty" id="ld-empty" style="display:none">해당하는 데이터셋이 없습니다.</p>
+  <p class="note" id="note-ld"></p>
+</section>
+
+<section id="view-res" style="display:none">
+  <div id="res-locked" class="lab-lock">
+    <div class="lockbox">
+      <h3>🔒 관련연구 — 딥다이브 · 구현노트</h3>
+      <p class="note" style="margin:0">암호화된 비공개 노트입니다. 패스프레이즈를 입력하세요.</p>
+      <input type="password" id="res-pass" placeholder="passphrase" autocomplete="current-password"
+             onkeydown="if(event.key==='Enter')labUnlock('res')">
+      <label class="note" style="margin:0"><input type="checkbox" id="res-remember"> 이 기기에서 기억</label>
+      <button class="go" onclick="labUnlock('res')">열기</button>
+      <p class="note" id="res-msg" style="margin:0"></p>
+    </div>
+  </div>
+  <div id="res-open" style="display:none">
+    <div id="res-index"></div>
+    <div id="res-reader" style="display:none">
+      <div class="chips">
+        <button class="chip" onclick="renderResIndex()">← 목록</button>
+        <button class="chip" onclick="setAllSecs(true)">모두 펼치기</button>
+        <button class="chip" onclick="setAllSecs(false)">모두 접기</button>
+      </div>
+      <div class="reader" id="res-reader-grid">
+        <nav class="toc" id="res-toc"></nav>
+        <article class="dd" id="res-body"></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="view-lab" style="display:none">
+  <div id="lab-locked" class="lab-lock">
+    <div class="lockbox">
+      <h3>🔒 Lab — 실험 결과</h3>
+      <p class="note" style="margin:0">암호화된 비공개 실험 결과입니다. 패스프레이즈를 입력하세요.</p>
+      <input type="password" id="lab-pass" placeholder="passphrase" autocomplete="current-password"
+             onkeydown="if(event.key==='Enter')labUnlock('lab')">
+      <label class="note" style="margin:0"><input type="checkbox" id="lab-remember"> 이 기기에서 기억</label>
+      <button class="go" onclick="labUnlock('lab')">열기</button>
+      <p class="note" id="lab-msg" style="margin:0"></p>
+    </div>
+  </div>
+  <div id="lab-open" style="display:none">
+    <div class="chips" id="lab-pages"></div>
+    <article class="dd" id="lab-body"></article>
+  </div>
+</section>
+
+
+<div class="note">
+  <div class="foot-links">
+    <a href="#notes">관련연구 (잠김)</a>
+    <a href="#lab">Lab (잠김)</a>
+    <a href="https://huggingface.co/spaces/Salesforce/GIFT-Eval" target="_blank" rel="noopener">GIFT-Eval 원본</a>
+    <a href="https://github.com/autogluon/fev" target="_blank" rel="noopener">fev-bench 원본</a>
+  </div>
+  순위는 두 벤치마크의 공식 방법을 재현해 계산하므로 공식 수치와 조금 다를 수 있습니다.
+  모델 설명은 공개된 모델 카드와 논문을 근거로 Claude가 썼으며, 아직 설명이 없는 모델도 있습니다.
+</div>
+</div>
+<script>
+let DB=null, CARDS=null, LTSF=null, SRC='gift', SORT={key:null,asc:true}, TYPE='all';
+let HSLOT=0, METRIC='mse', RANKBY={gift:'crps',fev:'win_rate'}, OPEN=new Set();
+let LAB=null, LABPAGE=0, MDLIBS=null;
+let PROB=null, PROBVIEW='lb', PROBMETRIC=null, PSORT={key:null,asc:true};
+let LLMD=null, LDFILTER='all';
+let SEED=null;  // 창립 배치일(가장 이른 first_seen) — 이 날짜는 NEW 에서 제외
+const NEW_DAYS=14;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// 링크가 비어 있거나 "None"·"TBD" 같은 값이면 링크로 만들지 않는다
+const safeUrl=u=>/^https?:\/\//i.test(String(u??'').trim())?String(u).trim():'';
+const ext=(u,t,title)=>safeUrl(u)?`<a href="${esc(safeUrl(u))}" target="_blank" rel="noopener"${title?` title="${esc(title)}"`:''}>${esc(t)}</a>`:'';
+// 선택 표시는 색과 aria-pressed를 함께 바꾼다
+const setOn=(id,on)=>{const e=document.getElementById(id);if(e){e.classList.toggle('on',on);e.setAttribute('aria-pressed',on);}};
+// 다시 그린 뒤에도 누른 버튼에 키보드 포커스를 유지한다
+function keepFocus(box,draw){
+ const el=document.querySelector(box), k=el.contains(document.activeElement)?document.activeElement.dataset.key:null;
+ draw();
+ if(k!=null)[...el.querySelectorAll('[data-key]')].find(b=>b.dataset.key===k)?.focus({preventScroll:true});}
+const FAIL='데이터를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';
+const num=(v,d)=>v==null?'—':Number(v).toFixed(d);
+const pct=(v,d)=>v==null?'—':(v*100).toFixed(d)+'%';
+
+// 순위표에서 고를 수 있는 기준. 고른 기준 하나로 순위와 마지막 열이 정해진다.
+const METRICS={
+ gift:[
+  {k:'crps',label:'CRPS',hint:'낮을수록 좋음',fmt:v=>num(v,3)},
+  {k:'mase',label:'MASE',hint:'낮을수록 좋음',fmt:v=>num(v,3)},
+  {k:'rank_crps',label:'평균 순위(CRPS)',hint:'낮을수록 좋음',fmt:v=>num(v,1)},
+  {k:'rank_mase',label:'평균 순위(MASE)',hint:'낮을수록 좋음',fmt:v=>num(v,1)}],
+ fev:[
+  {k:'win_rate',label:'승률',hint:'높을수록 좋음',high:1,fmt:v=>pct(v,1)},
+  {k:'skill_score',label:'Skill score',hint:'높을수록 좋음',high:1,fmt:v=>num(v,3)},
+  {k:'median_inference_time_s',label:'추론 시간(초)',hint:'낮을수록 빠름',fmt:v=>num(v,2)}]
+};
+const TYPE_GROUPS={
+ pretrained:{label:'사전학습',types:['pretrained','zero-shot']},
+ agentic:{label:'에이전트',types:['agentic']},
+ other:{label:'기타'}};
+const groupOf=t=>Object.keys(TYPE_GROUPS).find(k=>TYPE_GROUPS[k].types?.includes(t))||'other';
+const isLeaky=(src,e)=>src==='gift'?e.leak==='Yes':e.overlap>0;
+
+function isNew(d){if(!d||d===SEED)return false;return (Date.now()-new Date(d))/864e5<=NEW_DAYS;}
+function seenOf(src,name){return DB.first_seen?.[src]?.[name];}
+
+// 주소의 # 뒤 이름 → 화면. 위쪽 탭은 이 주소로 가는 링크다.
+const TOP={lb:'rank',ltsf:'papers',prob:'papers',llmdata:'data'};
+const VIEWS={rank:'lb',papers:'ltsf',prob:'prob',data:'llmdata',notes:'res',lab:'lab'};
+function showTab(t){
+ for(const x of['lb','ltsf','prob','llmdata','res','lab'])
+  document.getElementById('view-'+x).style.display=x===t?'':'none';
+ document.querySelectorAll('.nav [data-tab]').forEach(a=>{
+  const on=a.dataset.tab===TOP[t];a.classList.toggle('on',on);
+  if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ document.getElementById('sub-papers').style.display=TOP[t]==='papers'?'':'none';
+ for(const x of['ltsf','prob'])setOn('sub-'+x,x===t);
+ if(t==='lab'||t==='res')labInit();
+}
+const route=()=>showTab(VIEWS[location.hash.slice(1)]||'lb');
+addEventListener('hashchange',()=>{route();window.scrollTo(0,0);});
+function setSrc(s){SRC=s;TYPE='all';
+ for(const x of['gift','fev'])setOn('src-'+x,x===s);
+ renderTable();}
+function setRankMetric(k){RANKBY[SRC]=k;renderTable();}
+function setType(t){TYPE=t;keepFocus('#type-chips',renderTable);}
+// 갱신일 표시. limit일보다 오래됐으면 멈춘 자료라고 알린다.
+function fresh(id,date,limit,extra){
+ const el=document.getElementById(id), d=String(date||'').slice(0,10);
+ const age=(Date.now()-new Date(d))/864e5;
+ const t=!d||isNaN(age)?'갱신일 정보 없음':age>limit?`<b class="old">${esc(d)} 이후 갱신 없음</b>`:`${esc(d)} 갱신`;
+ el.innerHTML=t+(extra?' · '+esc(extra):'');
+}
+function setH(i){HSLOT=i;
+ renderLtsf();}
+function setMetric(m){METRIC=m;
+ setOn('m-mse',m==='mse');
+ setOn('m-mae',m==='mae');
+ renderLtsf();}
+function sortLtsf(k){SORT.asc=SORT.key===k?!SORT.asc:true;SORT.key=k;keepFocus('#ltsf-tbl thead',renderLtsf);}
+
+function ltsfVal(m,ds){
+ const h=ds==='ILI'?LTSF.horizons[HSLOT][1]:LTSF.horizons[HSLOT][0];
+ return m.results?.[ds]?.[h]?.[METRIC]??null;
+}
+const arxivUrl=a=>a?`https://arxiv.org/abs/${a}`:'';
+// 수치를 가져온 논문. 모델 자신의 논문이 아닐 수 있어 항상 보이게 적는다.
+function source(x){x=x||{};const t=x.short||x.paper||x.arxiv||'',u=safeUrl(x.url)||arxivUrl(x.arxiv);
+ return t||u?`<span class="sub">출처: ${ext(u,t||'논문',x.paper)||esc(t)}</span>`:'';}
+function sortTh(d,sort){
+ const on=sort.key===d;
+ return `<th aria-sort="${on?(sort.asc?'ascending':'descending'):'none'}"><button data-key="${esc(d)}">${esc(d)}${on?` <span class="arr">${sort.asc?'▲':'▼'}</span>`:''}</button></th>`;}
+// 입력 길이가 데이터셋마다 다르면 {default:96, ILI:36} 꼴로 들어온다
+const lookback=v=>v==null?'—':typeof v==='object'?[v.default??'—',...Object.entries(v).filter(([k])=>k!=='default').map(([k,x])=>`${k} ${x}`)].join(' · '):v;
+function renderLtsf(){
+ if(!LTSF)return;
+ const q=document.getElementById('q-ltsf').value.trim().toLowerCase();
+ const DS=LTSF.datasets.filter(d=>LTSF.models.some(m=>ltsfVal(m,d)!=null));
+ const rows=LTSF.models.filter(m=>!q||(m.name+' '+(m.source?.paper||'')+' '+(m.venue||'')).toLowerCase().includes(q));
+ rows.sort((a,b)=>{
+  if(!SORT.key)return String(b.source?.arxiv||'').localeCompare(String(a.source?.arxiv||''))||a.name.localeCompare(b.name);
+  const x=ltsfVal(a,SORT.key),y=ltsfVal(b,SORT.key);
+  if(x==null||y==null)return (x==null)-(y==null);
+  return (x-y)*(SORT.asc?1:-1);});
+ document.querySelector('#ltsf-tbl thead').innerHTML='<tr><th>모델</th><th>입력 길이</th>'+DS.map(d=>sortTh(d,SORT)).join('')+'</tr>';
+ document.querySelector('#ltsf-tbl tbody').innerHTML=rows.map(m=>{
+  return `<tr><td><b>${esc(m.name)}</b><span class="sub">${esc(m.venue||'arXiv')}</span>${source(m.source)}</td>`+
+   `<td class="num">${esc(lookback(m.lookback))}</td>`+
+   DS.map(d=>`<td class="num">${num(ltsfVal(m,d),3)}</td>`).join('')+'</tr>';}).join('');
+ document.getElementById('ltsf-empty').style.display=rows.length?'none':'';
+}
+
+// 논문 카드와 같은 항목 이름(요약·강점·약점)으로 보여준다
+function rowsOf(c){
+ const row=(label,body)=>`<div class="f"><span class="lbl">${label}</span>${body}</div>`;
+ const list=(label,cls,xs)=>xs?.length?row(label,`<ul class="pm ${cls}">${xs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`):'';
+ return (c.summary?row('요약',`<span>${esc(c.summary)}</span>`):'')+list('강점','plus',c.strengths)+list('약점','minus',c.weaknesses);
+}
+const entryOf=(src,name)=>Object.values(CARDS||{}).find(v=>v.sources?.[src]===name);
+const cardOf=(src,name)=>{const v=entryOf(src,name);return v?.status==='ok'?v.card:null;};
+// 기준 하나로 전체 순위를 매긴다. 같은 값은 같은 순위.
+function ranked(src,m){
+ const rows=DB[src].slice().sort((a,b)=>{const x=a[m.k],y=b[m.k];
+  if(x==null||y==null)return (x==null)-(y==null);return m.high?y-x:x-y;});
+ let r=0;
+ return rows.map((e,i)=>{if(!i||rows[i-1][m.k]!==e[m.k])r=i+1;return {...e,_rank:e[m.k]==null?null:r};});
+}
+function renderTiles(){
+ const g=ranked('gift',METRICS.gift[0]).filter(e=>!isLeaky('gift',e)), f=ranked('fev',METRICS.fev[0]).filter(e=>!isLeaky('fev',e));
+ const pre=g.find(e=>groupOf(e.model_type)==='pretrained');
+ const tile=(src,title,e,val)=>e?`<button class="tile" data-src="${src}" data-name="${esc(e.name)}"><span class="t">${title}</span><span class="n">${esc(e.name)}</span><span class="v">${val}</span></button>`:'';
+ document.getElementById('tiles').innerHTML=
+  tile('gift','GIFT-Eval 전체 1위',g[0],'CRPS '+num(g[0]?.crps,3))+
+  tile('gift','GIFT-Eval 사전학습 1위',pre,`CRPS ${num(pre?.crps,3)} · 전체 ${pre?._rank}위`)+
+  tile('fev','fev-bench 1위',f[0],'승률 '+pct(f[0]?.win_rate,1));
+}
+function openModel(src,name){
+ document.getElementById('q-lb').value='';
+ RANKBY[src]=METRICS[src][0].k;OPEN.add(src+'|'+name);setSrc(src);
+ [...document.querySelectorAll('#tbl tr.row')].find(r=>r.dataset.name===name)?.scrollIntoView({block:'center'});
+}
+function detail(src,e){
+ const entry=entryOf(src,e.name), c=cardOf(src,e.name)||{}, noDocs=c.is_documented===false;
+ const other=src==='gift'?'fev':'gift';
+ const twinName=entry?.sources?.[other];
+ const twin=twinName&&DB[other].find(x=>x.name===twinName);
+ const g=src==='gift'?e:twin;
+ const kv=(k,v)=>`<span>${k} <b>${esc(v)}</b></span>`;
+ const seen=seenOf(src,e.name);
+ const stats=src==='gift'
+  ?[kv('CRPS',num(e.crps,3)),kv('MASE',num(e.mase,3)),kv('평균 순위(CRPS)',num(e.rank_crps,1)),kv('평균 순위(MASE)',num(e.rank_mase,1)),kv('평가 설정',(e.n_configs??'—')+'개'),kv('유형',e.model_type||'—')]
+  :[kv('승률',pct(e.win_rate,1)),kv('Skill score',num(e.skill_score,3)),kv('추론 시간',e.median_inference_time_s==null?'—':num(e.median_inference_time_s,2)+'초'),kv('학습 데이터 겹침',pct(e.overlap,0)),kv('실패한 과제',(e.num_failures??'—')+'개')];
+ if(twin)stats.push(other==='fev'?kv('fev-bench 승률',pct(twin.win_rate,1)):kv('GIFT-Eval CRPS',num(twin.crps,3)));
+ if(c.arch_type&&!noDocs&&c.arch_type!=='Unknown')stats.push(kv('구조',c.arch_type));
+ if(seen)stats.push(kv('처음 확인',seen));
+ const links=ext(c.paper_url,c.paper_title||'논문')+ext(g?.model_link,'모델')+ext(g?.code_link,'코드');
+  return `<div class="dbody">
+  ${noDocs?'<p class="note">공개된 논문, 모델 카드, 코드가 없는 제출물입니다.</p>':c.one_liner?`<p class="one"><b>${esc(c.one_liner)}</b></p>`:'<p class="note">설명은 아직 준비되지 않았습니다.</p>'}
+  <div class="kv">${stats.join('')}</div>
+  ${links?`<div class="links">${links}</div>`:''}
+  ${c.summary&&!noDocs?`<details class="pmwrap"><summary>자세한 설명</summary>${entry?.generated_at?`<p class="note">${esc(String(entry.generated_at).slice(0,10))} 작성. 글 속의 순위와 점수는 작성 당시 값입니다.</p>`:''}${rowsOf(c)}</details>`:''}
+ </div>`;
+}
+function renderTable(){
+ if(!DB)return;
+ const ms=METRICS[SRC], m=ms.find(x=>x.k===RANKBY[SRC])||ms[0];
+ const sel=document.getElementById('metric');
+ sel.innerHTML=ms.map(x=>`<option value="${x.k}">${esc(x.label)}</option>`).join('');sel.value=m.k;
+ const all=ranked(SRC,m), hasType=SRC==='gift';
+ const chips=document.getElementById('type-chips');
+ chips.style.display=hasType?'':'none';
+ if(hasType){
+  const count=k=>all.filter(e=>groupOf(e.model_type)===k).length;
+  chips.innerHTML=[['all','전체',all.length],...Object.entries(TYPE_GROUPS).map(([k,v])=>[k,v.label,count(k)])]
+   .map(([k,l,n])=>`<button class="chip${TYPE===k?' on':''}" aria-pressed="${TYPE===k}" data-key="${k}" onclick="setType('${k}')">${l} ${n}</button>`).join('');
+ }
+ const q=document.getElementById('q-lb').value.trim().toLowerCase();
+ const rows=all.filter(e=>{
+  if(hasType&&TYPE!=='all'&&groupOf(e.model_type)!==TYPE)return false;
+  if(!q)return true;
+  const c=cardOf(SRC,e.name)||{};
+  return [e.name,e.org,e.model_type,c.org,c.arch_type,c.one_liner].join(' ').toLowerCase().includes(q);});
+ document.querySelector('#tbl thead').innerHTML=`<tr><th class="c-rank">#</th><th>모델</th>${hasType?'<th class="c-type">유형</th>':''}<th class="c-val" title="${esc(m.hint)}">${esc(m.label)}</th></tr>`;
+ document.querySelector('#tbl tbody').innerHTML=rows.map((e,i)=>{
+  const open=OPEN.has(SRC+'|'+e.name), org=e.org||cardOf(SRC,e.name)?.org||'';
+  const leak=isLeaky(SRC,e)?` <span class="badge leak">${SRC==='gift'?'테스트 데이터 유출':'학습 데이터 겹침'}</span>`:'';
+  const g=groupOf(e.model_type);
+  return `<tr class="row${open?' open':''}" data-name="${esc(e.name)}"><td class="c-rank">${e._rank??'—'}</td>`+
+   `<td><button class="rowbtn" aria-expanded="${open}">${esc(e.name)}</button>${isNew(seenOf(SRC,e.name))?' <span class="badge new">NEW</span>':''}${leak}${org?`<span class="sub">${esc(org)}</span>`:''}</td>`+
+   (hasType?`<td class="c-type"><span class="badge t-${g}">${TYPE_GROUPS[g].label}</span></td>`:'')+
+   `<td class="c-val">${esc(m.fmt(e[m.k]))}</td></tr>`+
+   (open?`<tr class="detail"><td colspan="${hasType?4:3}">${detail(SRC,e)}</td></tr>`:'');}).join('');
+ document.getElementById('lb-empty').style.display=rows.length?'none':'';
+ fresh('fresh-lb',DB.updated,21,`${m.label}: ${m.hint} · 모델을 누르면 자세히 보기`);
+ document.getElementById('note-lb').textContent=SRC==='gift'
+  ?'CRPS는 예측 분포의 오차, MASE는 예측값의 오차입니다. 둘 다 단순 기준 모델(Seasonal-Naive)을 1로 놓고 '+Math.max(...DB.gift.map(e=>e.n_configs||0))+'개 평가 설정에서 평균(기하평균)한 값이라, 1보다 작으면 기준보다 정확합니다. 평균 순위는 설정별 순위의 평균입니다. "테스트 데이터 유출"은 제출자가 학습에 시험 데이터가 섞였다고 밝힌 모델이며, 맨 위 1위 표시에서는 뺍니다.'
+  :'승률은 '+Math.max(...DB.fev.map(e=>e.n_tasks||0))+'개 과제에서 다른 모델들과 일대일로 비교해 이긴 비율입니다. Skill score는 단순 기준 모델(Seasonal-Naive)보다 오차를 얼마나 줄였는지이며 0보다 크면 기준보다 정확합니다. "학습 데이터 겹침"은 평가에 쓰는 데이터셋 일부가 학습 자료에 들어 있던 모델입니다. 시험 구간을 학습했다는 뜻은 아니며, 맨 위 1위 표시에서는 뺍니다.';
+}
+// 누른 행만 펼치고 접는다(전체를 다시 그리면 다른 행에서 읽던 설명이 닫힌다)
+document.querySelector('#tbl tbody').addEventListener('click',ev=>{
+ const row=ev.target.closest('tr.row');
+ if(!row||ev.target.closest('a'))return;
+ const name=row.dataset.name, k=SRC+'|'+name, open=!OPEN.has(k);
+ if(open){OPEN.add(k);
+  const tr=document.createElement('tr');tr.className='detail';
+  tr.innerHTML=`<td colspan="${row.cells.length}">${detail(SRC,DB[SRC].find(e=>e.name===name))}</td>`;row.after(tr);
+ }else{OPEN.delete(k);if(row.nextElementSibling?.classList.contains('detail'))row.nextElementSibling.remove();}
+ row.classList.toggle('open',open);row.querySelector('.rowbtn').setAttribute('aria-expanded',open);
+});
+for(const [t,fn] of [['#ltsf-tbl',sortLtsf],['#prob-tbl',probSort]])
+ document.querySelector(t+' thead').addEventListener('click',ev=>{const b=ev.target.closest('button[data-key]');if(b)fn(b.dataset.key);});
+document.getElementById('tiles').addEventListener('click',ev=>{
+ const t=ev.target.closest('.tile');if(t)openModel(t.dataset.src,t.dataset.name);
+});
+
+// ---------- 확률예측 (probabilistic forecasting 리더보드+카드) ----------
+function setProbView(v){PROBVIEW=v;
+ setOn('p-lb',v==='lb');
+ setOn('p-cards',v==='cards');
+ renderProb();}
+function setProbMetric(m){PROBMETRIC=m;
+ for(const x of PROB.metrics)setOn('pm-'+x.key,x.key===m);
+ renderProb();}
+function probSort(k){PSORT.asc=PSORT.key===k?!PSORT.asc:true;PSORT.key=k;keepFocus('#prob-tbl thead',renderProb);}
+function probVal(m,ds){return m.results?.[ds]?.[PROBMETRIC]??null;}
+function renderProb(){
+ if(!PROB)return;
+ const q=(document.getElementById('q-prob').value||'').trim().toLowerCase();
+ const isLb=PROBVIEW==='lb';let hidden=0;
+ document.getElementById('prob-tblwrap').style.display=isLb?'':'none';
+ document.getElementById('prob-grid').style.display=isLb?'none':'';
+ let ms=PROB.models.filter(m=>!q||(m.name+' '+(m.arch||'')+' '+(m.org||'')+' '+(m.venue||'')).toLowerCase().includes(q));
+ if(isLb){
+  const DS=PROB.datasets.filter(d=>PROB.models.some(m=>probVal(m,d)!=null));
+  const total=ms.length;
+  ms=ms.filter(m=>DS.some(d=>probVal(m,d)!=null));
+  hidden=total-ms.length;
+  if(PSORT.key){
+   const k=PSORT.key,d=PSORT.asc?1:-1;
+   ms.sort((a,b)=>{const x=probVal(a,k),y=probVal(b,k);
+    if(x==null||y==null)return (x==null)-(y==null);return (x-y)*d;});
+  }
+  document.querySelector('#prob-tbl thead').innerHTML='<tr><th>모델</th>'+DS.map(d=>sortTh(d,PSORT)).join('')+'</tr>';
+  document.querySelector('#prob-tbl tbody').innerHTML=ms.map(m=>{
+   return `<tr><td><b>${esc(m.name)}</b><span class="sub">${esc([m.arch,m.venue||'arXiv'].filter(Boolean).join(' · '))}</span>${source(m.source)}</td>`+
+    DS.map(d=>`<td class="num">${num(probVal(m,d),3)}</td>`).join('')+'</tr>';}).join('');
+  const mlabel=(PROB.metrics.find(x=>x.key===PROBMETRIC)||{}).label||PROBMETRIC;
+  document.getElementById('note-prob').textContent=
+   `${mlabel} 기준이며 낮을수록 좋습니다. 빈칸(—)은 이 사이트가 수집하지 않은 값입니다.`+(hidden?` 이 지표 값을 수집하지 않은 ${hidden}개 모델은 '모델 설명'에 있습니다.`:'')+' TimeGrad와 CSDI 값은 원논문이 아니라 다른 논문의 비교표에서 가져왔습니다.';
+ }else{
+  document.getElementById('prob-grid').innerHTML=ms.map(m=>{
+   const c=m.card||{}, s=m.source||{};
+   const plink=safeUrl(s.url)||arxivUrl(s.arxiv);
+   const bench=Object.entries(m.results||{}).flatMap(([d,r])=>
+    Object.entries(r).map(([mk,v])=>`<span class="stat">${esc(d)} ${esc(mk)} ${num(v,3)}</span>`)).join('');
+   return `<div class="card">
+    <h3>${esc(m.name)}
+     ${isNew(m.first_seen)?'<span class="badge new">NEW</span>':''}
+     ${m.arch?`<span class="badge arch">${esc(m.arch)}</span>`:''}
+     ${m.org?`<span class="badge org">${esc(m.org)}</span>`:''}
+     ${m.venue?`<span class="badge conf">${esc(m.venue)}</span>`:''}
+    </h3>
+    ${c.one_liner?`<p class="one">${esc(c.one_liner)}</p>`:''}
+    ${rowsOf(c)}
+    ${bench?`<div class="stats">${bench}</div>`:''}
+    <div class="links">
+     ${ext(plink,'paper')}
+     ${ext(m.code,'code')}
+     ${ext(m.hf,'HF')}
+    </div>
+   </div>`;}).join('');
+ }
+ document.getElementById('note-prob').style.display=isLb?'':'none';
+ document.getElementById('prob-metrics').style.display=isLb?'contents':'none';
+ document.getElementById('prob-tblwrap').style.display=isLb&&ms.length?'':'none';
+ document.getElementById('prob-empty').style.display=ms.length?'none':'';
+}
+
+// ---------- LLM 데이터 (TSF SFT/RL 학습 데이터셋) ----------
+function setLdFilter(f){LDFILTER=f;
+ for(const x of['all','instruction','reasoning','corpus','rlok'])setOn('ld-'+x,x===f);
+ renderLd();}
+const LD_CAT={instruction:'Instruction/QA',reasoning:'Reasoning·RL',corpus:'코퍼스'};
+function renderLd(){
+ if(!LLMD)return;
+ const q=(document.getElementById('q-ld').value||'').trim().toLowerCase();
+ let items=LLMD.datasets.slice();
+ if(LDFILTER==='rlok')items=items.filter(d=>d.rl);
+ else if(LDFILTER!=='all')items=items.filter(d=>d.category===LDFILTER);
+ if(q)items=items.filter(d=>(d.name+' '+(d.id||'')+' '+(d.summary||'')+' '+(d.used_by||[]).join(' ')).toLowerCase().includes(q));
+ document.getElementById('ld-cards').innerHTML=items.map(d=>{
+  const L=d.links||{};
+  const links=[
+   ext(L.hf,'HF'),
+   ext(L.kaggle,'Kaggle'),
+   ext(L.github,'GitHub'),
+   ext(L.paper,'paper'),
+  ].filter(Boolean).join('');
+  return `<div class="card">
+   <h3>${esc(d.name)}
+    ${d.category&&LD_CAT[d.category]?`<span class="badge arch">${LD_CAT[d.category]}</span>`:''}
+    ${d.sft?'<span class="badge t-finetuned">SFT</span>':''}
+    ${d.rl?'<span class="badge t-agentic">RL</span>':''}
+    ${d.license?`<span class="badge">${esc(d.license)}</span>`:''}
+   </h3>
+   ${d.id?`<p class="one" style="font-family:monospace;font-size:12px">${esc(d.id)}</p>`:''}
+   ${d.summary?`<p class="sum">${esc(d.summary)}</p>`:''}
+   <div class="stats">
+    ${d.size?`<span class="stat">규모 ${esc(d.size)}</span>`:''}
+    ${d.format?`<span class="stat">${esc(d.format)}</span>`:''}
+    ${(d.used_by||[]).map(u=>`<span class="stat">used by ${esc(u)}</span>`).join('')}
+   </div>
+   ${d.shape?ldShape(d.shape):''}
+   ${d.profile?ldProfile(d.profile):''}
+   ${d.notes?`<p class="note" style="margin:0">${esc(d.notes)}</p>`:''}
+   <div class="links">${links}</div>
+  </div>`;}).join('');
+ document.getElementById('ld-empty').style.display=items.length?'none':'';
+ document.getElementById('note-ld').textContent=LLMD.note||'';
+}
+// 데이터셋 "생김새" — 필드 구조 + 실측 샘플 레코드 + 출처
+function ldShape(s){
+ return `<div class="shape">
+  ${s.fields?`<p class="fields">${esc(s.fields)}</p>`:''}
+  ${s.sample?`<pre class="samp">${esc(s.sample)}</pre>`:''}
+  ${s.src?`<p class="note" style="margin:0">${esc(s.src)}</p>`:''}
+ </div>`;
+}
+// Time-MMD 도메인별 usable 커버리지 실측표
+function ldProfile(p){
+ return `<details class="pmwrap" open><summary>도메인별 usable 커버리지 · 실측 ${esc(p.measured)}</summary>
+  <p class="note" style="margin:4px 0 6px">${esc(p.usable_def)}</p>
+  <div class="tbl"><table class="mini"><thead><tr>
+   <th>도메인</th><th>freq</th><th>구간 수</th><th>report usable</th><th>search usable</th>
+  </tr></thead><tbody>`+
+  p.domains.map(d=>`<tr><td>${esc(d.name)}</td><td>${esc(d.freq)}</td><td class="num">${d.periods==null?'—':d.periods.toLocaleString()}</td><td class="num">${esc(d.report_usable)}</td><td class="num">${esc(d.search_usable)}</td></tr>`).join('')+
+  `</tbody></table></div>`+
+  (p.notes||[]).map(n=>`<p class="note" style="margin:4px 0 0">⚠ ${esc(n)}</p>`).join('')+
+  `</details>`;
+}
+
+// ---------- 🔒 Lab (AES-256-GCM, WebCrypto 복호화) ----------
+// 외부 스크립트는 내용 확인값(integrity)이 맞을 때만 실행한다
+function loadScript(src,integrity){return new Promise((ok,err)=>{const s=document.createElement('script');s.src=src;s.integrity=integrity;s.crossOrigin='anonymous';s.onload=ok;s.onerror=err;document.head.appendChild(s);});}
+async function loadMdLibs(){
+ if(MDLIBS)return MDLIBS;
+ const l=document.createElement('link');l.rel='stylesheet';
+ l.href='https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css';l.integrity='sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+';l.crossOrigin='anonymous';
+ document.head.appendChild(l);
+ MDLIBS=(async()=>{
+  await loadScript('https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js','sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi');
+  try{
+   await loadScript('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js','sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg');
+   await loadScript('https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js','sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk');
+  }catch(e){/* 수식 없이 진행 */}
+ })();
+ return MDLIBS;
+}
+function labInit(){
+ if(LAB)return;
+ const saved=sessionStorage.getItem('labpass')||localStorage.getItem('labpass');
+ if(saved){document.getElementById('lab-pass').value=saved;labUnlock('lab',true);}
+}
+async function labUnlock(src,auto){
+ src=src||'lab';
+ const pass=document.getElementById(src+'-pass').value;
+ const msg=document.getElementById(src+'-msg');
+ if(!pass)return;
+ msg.textContent='복호화 중…';
+ try{
+  const enc=await fetch('data/tsf/lab.enc.json?t='+Date.now(),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('payload 없음');return r.json();});
+  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey(
+   {name:'PBKDF2',salt:b64(enc.salt),iterations:enc.iter,hash:'SHA-256'},
+   km,{name:'AES-GCM',length:256},false,['decrypt']);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(enc.nonce)},key,b64(enc.ct));
+  LAB=JSON.parse(new TextDecoder().decode(pt));
+  (document.getElementById(src+'-remember').checked?localStorage:sessionStorage).setItem('labpass',pass);
+  msg.textContent='';
+  document.getElementById('lab-locked').style.display='none';
+  document.getElementById('lab-open').style.display='';
+  document.getElementById('res-locked').style.display='none';
+  document.getElementById('res-open').style.display='';
+  try{await loadMdLibs();}catch(e){MDLIBS=null;/* 서식 없이 원문으로 표시 */}
+  renderLabResults();renderResIndex();
+ }catch(e){
+  LAB=null;
+  sessionStorage.removeItem('labpass');localStorage.removeItem('labpass');
+  msg.textContent=auto===true?'':'복호화 실패 — 패스프레이즈를 확인하세요.';
+ }
+}
+function renderMd(el,md){
+ if(window.marked){
+  el.innerHTML=marked.parse(md);
+  el.querySelectorAll('table').forEach(t=>{const w=document.createElement('div');w.className='tbl';t.parentNode.insertBefore(w,t);w.appendChild(t);});
+  return true;
+ }
+ el.innerHTML='<pre style="white-space:pre-wrap">'+esc(md)+'</pre>';
+ return false;
+}
+function renderKatex(el){
+ if(window.renderMathInElement)renderMathInElement(el,{
+  delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],
+  throwOnError:false});
+}
+// 🔒 Lab 탭 = 실험 결과(cat 'results') 페이지만 통짜 렌더
+function renderLabResults(){
+ const items=LAB.pages.map((p,i)=>({p,i})).filter(({p})=>p.cat==='results');
+ const nav=document.getElementById('lab-pages');
+ const el=document.getElementById('lab-body');
+ if(!items.length){nav.innerHTML='';el.innerHTML='<p class="empty">실험 결과 페이지가 없습니다.</p>';return;}
+ if(LABPAGE>=items.length)LABPAGE=0;
+ nav.innerHTML=items.map(({p},j)=>
+  `<button class="chip${j===LABPAGE?' on':''}" onclick="LABPAGE=${j};renderLabResults()">${esc(p.title)}</button>`).join('')
+  +`<button class="chip" onclick="labLock()">🔒 잠그기</button>`;
+ if(renderMd(el,items[LABPAGE].p.md))renderKatex(el);
+}
+// 🔒 관련연구 탭 = 카드 색인 → 리더 뷰
+function renderResIndex(){
+ const idx=LAB.pages.map((p,i)=>({p,i})).filter(({p})=>p.cat!=='results');
+ const seen=new Set();
+ const cards=items=>`<div class="grid resgrid">`+items.map(({p,i})=>
+  `<div class="card rescard" onclick="showResPage(${i})">
+    <h3>${esc(p.title)}</h3>
+    ${p.summary?`<p class="sum">${esc(p.summary)}</p>`:''}
+    <div class="stats"><span class="stat">${p.kb||'?'} KB</span><span class="stat">~${p.min||'?'}분</span></div>
+   </div>`).join('')+`</div>`;
+ let html='';
+ for(const c of (LAB.cats||[]).filter(c=>c.id!=='results')){
+  const items=idx.filter(({p})=>p.cat===c.id);
+  if(!items.length)continue;
+  items.forEach(({i})=>seen.add(i));
+  html+=`<div class="labgrp"><div class="labgrp-h">${esc(c.label)}</div>${cards(items)}</div>`;
+ }
+ const rest=idx.filter(({i})=>!seen.has(i));
+ if(rest.length)html+=`<div class="labgrp"><div class="labgrp-h">기타</div>${cards(rest)}</div>`;
+ html+=`<div class="labgrp-r" style="margin-top:10px"><button class="chip" onclick="labLock()">🔒 잠그기</button></div>`;
+ document.getElementById('res-index').innerHTML=html;
+ document.getElementById('res-index').style.display='';
+ document.getElementById('res-reader').style.display='none';
+}
+// h2 단위로 <details> 접기 — 첫 h2 이전(제목·서두)은 항상 노출
+function sectionize(el){
+ const kids=[...el.childNodes];
+ const out=document.createDocumentFragment();
+ let body=null,n=0;
+ for(const node of kids){
+  if(node.nodeName==='H2'){
+   n++;
+   const det=document.createElement('details');det.className='sec';det.id='sec-'+n;
+   const sum=document.createElement('summary');sum.appendChild(node);det.appendChild(sum);
+   body=document.createElement('div');det.appendChild(body);
+   out.appendChild(det);
+  }else if(body){body.appendChild(node);}
+  else out.appendChild(node);
+ }
+ el.innerHTML='';el.appendChild(out);
+ return n;
+}
+function showResPage(i){
+ const p=LAB.pages[i];
+ document.getElementById('res-index').style.display='none';
+ document.getElementById('res-reader').style.display='';
+ const el=document.getElementById('res-body');
+ const toc=document.getElementById('res-toc');
+ let n=0;
+ if(renderMd(el,p.md)){n=sectionize(el);renderKatex(el);}
+ toc.innerHTML=n?'<div class="toc-h">목차</div>'+[...el.querySelectorAll('details.sec')].map((d,j)=>
+  `<a onclick="gotoSec(${j+1})">${esc(d.querySelector('h2')?.textContent||'섹션 '+(j+1))}</a>`).join(''):'';
+ toc.style.display=n?'':'none';
+ document.getElementById('res-reader-grid').classList.toggle('no-toc',!n);
+ window.scrollTo(0,0);
+}
+function gotoSec(n){
+ const d=document.getElementById('sec-'+n);
+ if(!d)return;
+ d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function setAllSecs(open){document.querySelectorAll('#res-body details.sec').forEach(d=>d.open=open);}
+function labLock(){
+ LAB=null;
+ sessionStorage.removeItem('labpass');localStorage.removeItem('labpass');
+ for(const s of['lab','res']){
+  document.getElementById(s+'-pass').value='';
+  document.getElementById(s+'-open').style.display='none';
+  document.getElementById(s+'-locked').style.display='';
+  document.getElementById(s+'-msg').textContent='';
+ }
+}
+
+Promise.all([
+ fetch('data/tsf/leaderboard.json').then(r=>r.json()).catch(()=>null),
+ fetch('data/tsf/cards.json').then(r=>r.json()).catch(()=>({})),
+ fetch('data/tsf/ltsf.json').then(r=>r.json()).catch(()=>null),
+ fetch('data/tsf/prob.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).catch(()=>null),
+ fetch('data/tsf/llm_datasets.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).catch(()=>null),
+]).then(([db,cards,ltsf,prob,llmd])=>{
+ DB=db;CARDS=cards;LTSF=ltsf;PROB=prob;LLMD=llmd;
+ const n=(id,v)=>document.getElementById(id).textContent=v==null?'':`(${v})`;
+ if(PROB){
+  PROBMETRIC=PROB.metrics?.[0]?.key||'crps_sum';
+  document.getElementById('prob-metrics').innerHTML=(PROB.metrics||[]).map((x,i)=>
+   `<button class="chip${i===0?' on':''}" id="pm-${x.key}" onclick="setProbMetric('${x.key}')">${esc(x.label)}</button>`).join('');
+ }
+ n('n-gift',db?.gift.length);n('n-fev',db?.fev.length);n('n-ltsf',ltsf?.models.length);
+ n('n-prob',prob?.models.length);
+ if(ltsf)document.getElementById('ltsf-h').innerHTML=ltsf.horizons.map(([h,ili],i)=>`<option value="${i}">${h} (ILI는 ${ili})</option>`).join('');
+ // 자료마다 따로 그린다. 하나가 없거나 깨져도 나머지는 보인다.
+ const section=(id,data,draw)=>{
+  try{if(!data)throw 0;draw();}
+  catch(e){const f=document.getElementById(id);f.textContent=FAIL;
+   for(const x of f.parentElement.children)if(x!==f)x.style.display='none';}};
+ section('fresh-lb',db,()=>{
+  const seenAll=[...Object.values(CARDS||{}).map(v=>v.first_seen),...['gift','fev'].flatMap(k=>Object.values(DB.first_seen?.[k]||{}))].filter(Boolean);
+  SEED=seenAll.sort()[0]||null;
+  renderTiles();renderTable();});
+ section('fresh-ltsf',ltsf,()=>{fresh('fresh-ltsf',ltsf.updated,60);renderLtsf();});
+ section('fresh-prob',prob,()=>{fresh('fresh-prob',prob.updated,60);renderProb();});
+ section('fresh-ld',llmd,()=>{fresh('fresh-ld',llmd.updated,60);renderLd();});
+});
+route();
+</script>
+</main>
+<footer>built 2026-12-24 01:32 · WM_surveybot</footer>
+<script>
+async function runUpdate(){
+  const st = document.getElementById('upd-status');
+  st.textContent = '업데이트 중… (arXiv/HF 수집 → 사이트 재생성, 1~2분)';
+  try{
+    const r = await fetch('/api/update', {method:'POST'});
+    const j = await r.json();
+    st.textContent = j.summary || JSON.stringify(j);
+    if(j.ok) setTimeout(()=>location.reload(), 1500);
+  }catch(e){
+    st.textContent = '서버가 없습니다 — 터미널에서 `python surveybot/serve.py` 실행 후 http://localhost:8777 로 접속하세요. (요약·딥다이브 생성은 Claude 세션에서 /wm-survey)';
+  }
+}
+</script>
+
+</body></html>

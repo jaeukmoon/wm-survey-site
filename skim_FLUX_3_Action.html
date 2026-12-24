@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WM / VLA Survey</title>
+<title>FLUX 3 Action reading entry · Research Survey</title>
 <style>
 :root{--panel:#fff;--ink:#1a1f2e;--mut:#6b7280;--line:#e6e8ee;--accent:#3b5bdb}
 *{box-sizing:border-box}
@@ -12,12 +12,17 @@ header h1{margin:0 0 6px;font-size:24px;letter-spacing:-.3px}
 header h1 a{color:#fff;text-decoration:none}
 header p{margin:0;color:#aab3c5;font-size:13px}
 header p a{color:#9db4ff}
+.topics{display:flex;gap:4px;padding:0 max(12px,calc((100% - 1100px)/2));background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+.topics a{flex:0 0 auto;padding:11px 14px 9px;font-size:14px;font-weight:700;color:var(--mut);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+.topics a:hover{color:var(--accent)}
+.topics a.on{color:var(--accent);border-bottom-color:var(--accent)}
 .nav{display:flex;gap:10px}
 .btn{display:inline-block;padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:700;text-decoration:none;cursor:pointer;border:0}
 .btn.primary{background:#3b5bdb;color:#fff}
 .btn.primary:hover{background:#4c6ef5}
 .btn.ghost{background:rgba(255,255,255,.12);color:#e7ecf5;border:1px solid rgba(255,255,255,.25)}
 .btn.ghost:hover{background:rgba(255,255,255,.2)}
+.btn.ghost.on{background:#3b5bdb;color:#fff;border-color:#3b5bdb}
 #upd-status{font-size:12px;color:#ffdeb0;margin-top:6px;min-height:14px}
 main{max-width:1100px;margin:0 auto;padding:24px 20px 64px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
@@ -132,13 +137,7 @@ article.dd{padding:22px 18px}
 
 <script defer src="/visitor-counter.js" data-site="wm-survey-site"></script></head>
 <body>
-<!-- hub-nav: cross-site hub links (1단계 시험 — 이 블록 삭제로 원복) -->
-<nav style="display:flex;align-items:center;gap:14px;padding:6px 18px;font-size:12px;border-bottom:1px solid rgba(127,127,127,.25)">
-  <span style="opacity:.55;letter-spacing:.12em;font-size:10px">HUB</span>
-  <a href="https://jaeukmoon.github.io/TSF/" style="color:inherit;opacity:.7;text-decoration:none">📈 TSF</a>
-  <strong style="opacity:.9">🤖 WAM</strong>
-</nav>
-<!-- /hub-nav -->
+<nav class="topics" aria-label="연구 주제"><a href="index.html">전체</a><a href="topic_agentic-robotics.html">Agentic Robotics</a><a href="topic_time-series-forecasting.html">시계열 예측</a><a href="topic_world-action-models.html">WM / WAM / VLA</a></nav>
 <header><div class="wrap">
   <div>
     <h1><a href="index.html">FLUX 3 Action reading entry</a></h1>
@@ -194,20 +193,7 @@ article.dd{padding:22px 18px}
   });
   </script>
 </main>
-<footer>built 2026-12-24 00:07 · WM_surveybot</footer>
-<button id="qtab" onclick="qToggle()">❓ 질문</button>
-<aside id="qdrawer" hidden>
-  <div style="display:flex;justify-content:space-between;align-items:center">
-    <h3>❓ 질문함</h3><button class="qx" onclick="qToggle()">✕</button>
-  </div>
-  <p class="qhint">여기 남긴 질문은 다음 Claude 세션이 읽고 해당 페이지 내용을 보강한다. 본문을 드래그한 채 열면 그 문장이 함께 저장된다. (state/questions.json)</p>
-  <div id="qselbox" hidden><button onclick="qClearSel()">지우기</button><span class="qsellbl">선택한 문장</span><div id="qseltxt"></div></div>
-  <textarea id="qtext" rows="4" placeholder="이 페이지에서 헷갈리는 점 / 보강하고 싶은 내용..."></textarea>
-  <button id="qsave" onclick="qSave()">저장</button>
-  <div id="qmsg"></div>
-  <div class="qlisthead">대기 중 질문 (open)</div>
-  <ul id="qlist"></ul>
-</aside>
+<footer>built 2026-12-24 01:32 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');
@@ -222,6 +208,19 @@ async function runUpdate(){
   }
 }
 </script>
+<button id="qtab" onclick="qToggle()">❓ 질문</button>
+<aside id="qdrawer" hidden>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <h3>❓ 질문함</h3><button class="qx" onclick="qToggle()">✕</button>
+  </div>
+  <p class="qhint">여기 남긴 질문은 다음 Claude 세션이 읽고 해당 페이지 내용을 보강한다. 본문을 드래그한 채 열면 그 문장이 함께 저장된다. (state/questions.json)</p>
+  <div id="qselbox" hidden><button onclick="qClearSel()">지우기</button><span class="qsellbl">선택한 문장</span><div id="qseltxt"></div></div>
+  <textarea id="qtext" rows="4" placeholder="이 페이지에서 헷갈리는 점 / 보강하고 싶은 내용..."></textarea>
+  <button id="qsave" onclick="qSave()">저장</button>
+  <div id="qmsg"></div>
+  <div class="qlisthead">대기 중 질문 (open)</div>
+  <ul id="qlist"></ul>
+</aside>
 <script>
 let _qsel = '';
 document.addEventListener('selectionchange', () => {
