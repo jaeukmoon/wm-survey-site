@@ -141,28 +141,36 @@ article.dd{padding:22px 18px}
   <div class="nav"><a class="btn ghost on" aria-current=page data-tab="cards" href="topic_time-series-forecasting.html">논문 카드</a><a class="btn ghost" data-tab="rank" href="topic_time-series-forecasting_rankings.html#rank">모델 순위</a><a class="btn ghost" data-tab="papers" href="topic_time-series-forecasting_rankings.html#papers">논문 성적</a><a class="btn ghost" data-tab="data" href="topic_time-series-forecasting_rankings.html#data">학습 데이터</a></div>
 </div></header>
 <main>
-  <p class="sum muted">🧭 주제 요약은 카드가 3장 이상 모이면 만들어집니다 (현재 0장).</p>
+  <p class="sum muted">🧭 주제 요약은 카드가 3장 이상 모이면 만들어집니다 (현재 2장).</p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">0</span></button></div>
-  <p class="empty">아직 카드가 없습니다. 다음 일일 수집·요약 뒤 채워집니다.</p>
-  <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-24 수집 · 46편)</summary>
-    <article class="card pending" data-group="pending">
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">2</span></button><button class="chip" data-g="LLM·에이전트" onclick="filterGroup(this.dataset.g,this)">LLM·에이전트<span class="n">1</span></button><button class="chip" data-g="RL·후학습" onclick="filterGroup(this.dataset.g,this)">RL·후학습<span class="n">1</span></button></div>
+  <section>
+    <h2 class="date">2026-12-25 추가 · 2편</h2>
+    <article class="card" id="p-2607.08443" data-group="RL·후학습">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2607.08443" target="_blank" rel="noopener">ADORN: Adaptive Drift handling for Open RAN using Reinforcement Learning</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2607.08443</span></div>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 43 · 프록시 추정">완성도 43</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2607.08443</span> · 2026-07-09 · <a href="https://arxiv.org/abs/2607.08443" target="_blank" rel="noopener">arXiv</a></div>
+        
       </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Dynamic traffic variations in Open Radio Access Networks (O-RAN) lead to drift, which degrades the performance of Artificial Intelligence/Machine Learning (AI/ML) models. Traditional retraining approaches maintain foreca…</p></div>
+      <div class="R">
+        <p class="sum">ADORN은 O-RAN 환경의 동적 트래픽 drift 상황에서 시계열 예측 모델의 재학습 시점을 Q-learning 기반 Reinforcement Learning으로 적응적으로 결정하는 방법입니다. 상태별 특화 LSTM 앙상블과 drift 크기 기반 보상 함수를 결합해, 불필요한 재학습 비용을 줄이면서도 예측 정확도를 SLA 허용 한계 이내로 유지합니다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>트래픽 통계 특성(mean, variance)을 상태로 두고 재학습 여부를 이진 행동으로 정의한 MDP와 drift 크기를 반영한 구간별 보상 함수를 설계해, Q-learning 에이전트가 예측 정확도와 재학습 비용의 균형을 학습하도록 합니다. 또한 상태별 특화 LSTM 앙상블을 결합해 트래픽 패턴 변화에 따른 catastrophic forgetting을 완화하고 동적 네트워크 환경에서의 예측 안정성을 높입니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>고정 임계치 기반 규칙 대신 Q-learning으로 재학습 시점을 적응적으로 결정해 불필요한 연산 비용을 줄입니다.</li><li>drift 크기를 반영한 구간별 보상 함수로 SLA 허용 한계 준수와 재학습 빈도 절감 사이의 균형을 학습합니다.</li><li>트래픽 상태별 특화 LSTM 앙상블을 사용해 단일 모델의 catastrophic forgetting을 완화합니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 이산화된 상태 공간은 연속적 트래픽 변화가 큰 동적 환경에서의 확장성을 제한합니다.</li><li>저자 보고: 테이블 기반 Q-learning 방식은 학습되지 않은 미지 상태로의 일반화에 한계가 있습니다.</li><li>해석: 비교 대상이 Greedy Baseline과 Random Baseline뿐이어서 기존 drift 대응 기법 대비 우위가 불명확합니다.</li><li>해석: Colosseum traffic dataset 단일 도메인에만 평가되었으며 사전 설정한 drift 임계치와 보상 가중치에 의존합니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">학습 및 적응</span></div><div class="f"><span class="lbl">데이터셋</span><span>Colosseum traffic dataset 기반 O-RAN downlink (DL) 트래픽 시나리오</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Greedy Baseline</span><span class="cmp">Random Baseline</span></span></div></details>
+      </div>
     </article>
-    <article class="card pending" data-group="pending">
+    <article class="card big" id="p-2605.30002" data-group="LLM·에이전트">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2605.30002" target="_blank" rel="noopener">KairosAgent: Agentic Time Series Forecasting with Fused Semantic Reasoning</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2605.30002</span></div>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 70 · 프록시 추정">완성도 70</span><span class="badge org">🔴 Ant/Robbyant</span><span class="badge conf">🎓 EMNLP</span></div>
+        <div class="meta"><span class="id">2605.30002</span> · 2026-05-28 · <a href="https://arxiv.org/abs/2605.30002" target="_blank" rel="noopener">arXiv</a></div>
+        
       </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Cross-domain multimodal time series forecasting is a challenging task, requiring models to integrate precise numerical comprehension, cross-domain semantic understanding, and effective multimodal fusion. Existing approac…</p></div>
+      <div class="R">
+        <p class="sum">KairosAgent는 통계 분석 도구를 호출하는 LLM 추론기와 TSFM 예측기를 결합한 에이전트 기반 멀티모달 시계열 예측 프레임워크입니다. LLM이 도출한 미래 형태론(morphology) 추론을 게이트 교차 모달 융합(gated cross-modal fusion)으로 예측기에 통합하고 턴 단위 RL로 최적화하여 제로샷 예측 성능과 해석 가능성을 동시에 높였습니다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>도구 증강 다중 턴 추론 코퍼스인 T-STAR와 동결된 예측기 손실을 보상으로 쓰는 턴 단위 GRPO 강화학습 파이프라인을 제안했습니다. 이를 통해 LLM의 수치 환각과 TSFM의 의미 이해 부재를 동시에 보완하는 reason-then-forecast 구조를 구현했습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>LLM이 통계 도구로 시계열을 분석하고 TSFM이 수치 예측을 맡아 역할 분리가 명확합니다.</li><li>턴 단위 보상(turn-level credit assignment)이 결과 기반 RL보다 추론과 예측을 일관되게 개선합니다.</li><li>Time-MMD와 Time-IMM의 규칙·불규칙 멀티모달 벤치마크에서 별도 학습 없이 강한 제로샷 성능을 보입니다.</li><li>도구 호출과 형태론 서술 과정이 투명하게 남아 예측 결과의 해석 가능성을 높입니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: TSFM 백본을 Kairos 단일 모델로만 검증해 다른 TSFM으로의 일반화는 미확인 상태입니다.</li><li>저자 보고: 연구 범위가 추론과 예측에 한정되어 분류나 이상 탐지 등 다른 시계열 과제로는 확장되지 않았습니다.</li><li>해석: 다중 턴 LLM 추론과 도구 호출이 추가되어 단일 TSFM 순전파 대비 전체 추론 지연 비용이 큽니다.</li><li>해석: 형태론 추론 품질 평가가 GPT-5.2 기반 LLM-as-a-judge에 의존해 평가자 편향 가능성이 있습니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">LLM·에이전트 기반 예측</span></div><div class="f"><span class="lbl">데이터셋</span><span>학습에 T-STAR 코퍼스를 사용하고, 평가에 Time-MMD 및 Time-IMM 멀티모달 시계열 벤치마크를 사용함.</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Aurora</span><span class="cmp">Sundial</span><span class="cmp">Moirai</span><span class="cmp">ChronosBolt</span><span class="cmp">Chronos-2</span><span class="cmp">TiRex</span><span class="cmp">Moirai-2</span><span class="cmp">T3Time</span><span class="cmp">TimeCMA</span><span class="cmp">CALF</span><span class="cmp">TiMi</span><span class="cmp">IMM-TSF</span><span class="cmp">PatchTST</span><span class="cmp">DLinear</span><span class="cmp">GPT-5.2</span><span class="cmp">DeepSeek-R1</span><span class="cmp">Llama-3.1-8B-Instruct</span><span class="cmp">DeepSeek-R1-Distill-Qwen-7B</span></span></div></details>
+      </div>
     </article>
+  </section>
+  <details>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-24 수집 · 44편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2605.29401" target="_blank" rel="noopener">Rethinking Post-Training Recipes for Multimodal Time-Series Forecasting</a></h3>
@@ -541,7 +549,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-24 06:07 · WM_surveybot</footer>
+<footer>built 2026-12-25 00:21 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');
