@@ -151,8 +151,8 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum muted health">상태 · 마지막 카드 작성 <b>2026-12-25</b> · 마지막 실행 2026-12-25 00:05 UTC · 대기 244편</p>
-  <h2 class="date">🆕 2026-12-25 추가 · 11편</h2>
+  <p class="sum muted health">상태 · 마지막 카드 작성 <b>2026-12-25</b> · 마지막 실행 2026-12-25 06:05 UTC · 대기 232편</p>
+  <h2 class="date">🆕 2026-12-25 추가 · 19편</h2>
   <ul class="dd-list">
     <li><a href="topic_agentic-robotics.html#p-2612.38446">JevBot: Embodied Decision Models as Efficient Robot-Use Agents</a><div class="sum">JevBot은 텍스트 추론을 생성하지 않고 단일 forward pass로 다음 keyframe 선택지를 예측해 외부 motion planner로 로봇을 제어하는 decision model 기반 Robot-Use Agent다. 시뮬레이션 데모 지도 학습 후 이진 성공 보상 기반의 Robot-Use Reinforcement Learning(RURL)을 적용해 추론 지연을 크게 줄이면서도 시뮬레이션과 실물 로봇 제어를 수행한다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.38306">WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model</a><div class="sum">WorldRUA는 별도의 로봇 학습 데이터 없이 범용 언어모델 에이전트가 작업 중 자체 world model을 점진적으로 구축하고, 실행 전 모든 제어 프로그램을 모델 안에서 리허설해 안전성이 검증된 단계만 로봇에 실행하는 zero-shot robot-use agent 하네스다. 접촉이 필요한 지점만 정밀하게 모델링하는 foveated modeling, 불확실한 대상을 능동 촬영하는 active perception, 작업 간 장면 정보를 보존하는 persistent scene memory를 결합해 시행착오를 실제 로봇에서 모델 내부로 옮긴다.</div></li>
@@ -163,8 +163,16 @@ article.dd{padding:22px 18px}
     <li><a href="topic_agentic-robotics.html#p-2612.37328">AgenDexGrasp: Universal Cross-Embodiment Dexterous Grasping with Agent-Learned Skills</a><div class="sum">AgenDexGrasp는 coding agent가 시뮬레이션 피드백을 바탕으로 신경망 없는 closed-loop code policy 라이브러리를 자율 개발하는 범용 dexterous grasping 프레임워크이다. URDF 기반 일회성 kinematic calibration과 geometry-conditioned 공유 규칙을 통해 단일 코드 정책으로 unseen hands, arms, mounting configurations에 zero-shot 전이하며 선택적 few-shot 적응도 지원한다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.37232">StreamingRUA: Physical Choices Are All You Need for Streaming Robot-Use Agents</a><div class="sum">LLM이 추론하는 동안에도 로봇이 계속 움직이는 streaming robot-use agent 환경에서, 지연된 지시가 여전히 효력을 갖도록 보장하는 물리적 선택지(physical choices) 이론과 StreamingRUA 제어기를 제안한다. 모델의 응답을 기다리는 동안 여러 후보 요청을 동시에 달성 가능하게 유지하고 최대 margin으로 행동을 선택함으로써, 실시간·full-duplex 언어 모델 연동 시 수정 지시에 대한 대응 가능 시간을 넓힌다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.37225">Agentic Robotic Ultrasound with an LLM Coding Agent</a><div class="sum">사전 학습된 범용 LLM coding agent에 별도 학습이나 초음파 전용 API 없이 쉘 접근권과 자연어 지시만 부여해 자율 로봇 초음파 스캔을 수행하는 agentic robotic ultrasound 방식을 제안한다. 에이전트가 캘리브레이션, 실시간 힘 제어, 안전 검사 및 스캔 코드를 직접 작성하고 초음파 영상을 해석해 다음 동작을 결정하며, 검증된 절차는 skill plugin으로 축적해 후속 과제에 재사용한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.37035">TouchICL: Efficient and Evolving Tactile In-Context Learning for Contact-Rich Robot Manipulation</a><div class="sum">TouchICL은 사전학습된 frozen VLM인 GPT-6 Astra가 학습 없이 접촉이 풍부한 로봇 조작을 효율적이고 안정적으로 수행하도록 돕는 촉각 in-context learning 프레임워크다. 접촉 전이 기반 시연 압축(CCC), 단계별 적응형 추론 입도(ARG), 고주파 로컬 촉각 중단 및 자가 진화 스킬 라이브러리를 결합해 추론 비용을 줄이면서 정밀한 폐루프 제어를 달성한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.36946">VSAP: Visual Servoing as Policies -- Agentic Design for Real-Time Manipulation</a><div class="sum">VSAP는 오프라인 에이전트가 digital twin에서 시각 특징과 단계 논리를 선언적 task specification으로 컴파일하고, 온라인에서는 고정된 MPC와 DOB 제어기가 이를 실시간 실행하는 로봇 조작 아키텍처입니다. 정책 학습이나 제어 루프 내 추론 없이도 동적 외란에 실시간 대응하며, LIBERO-Dynamic과 Astribot S1 실로봇 실험으로 유효성을 입증했습니다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.36513">TempoPlan: Programmatic Task Planning with Online Scene Adaptation for Laboratory Robotics</a><div class="sum">TempoPlan은 실험실 로봇 조작을 위해 고성능 코딩 에이전트가 시뮬레이션 피드백으로 태스크 프로그램을 합성해 동결하고, 저비용 에이전트가 평가 시 온라인으로 장면에 적응해 실행하는 프레임워크이다. 공유 모듈 인터페이스와 과거 성공·실패 기반 의사결정을 결합해 별도의 태스크별 학습이나 파인튜닝 없이 미지 레이아웃에 대응한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.36391">ForceDuplex: Full-Duplex Force-Aware Robot Agents that Listen, Feel and Revise While Acting</a><div class="sum">ForceDuplex는 동작과 접촉 중에도 언어·시각·힘 피드백을 동시에 처리해 의도를 실시간 수정하는 전이중(full-duplex) 로봇 에이전트 프레임워크다. 버전·임대(lease) 기반 제어 계약과 디코딩 중 끼워넣기(in-generation interleaving), 양방향 접촉 인증서(certificate)를 결합해 동결된 MiniCPM-o 4.5 VLM이 고속 로컬 제어기를 멈춤 없이 지휘하도록 설계했다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.36361">Raiden: Multi-Modal Data Collection and Digital-Twin Policy Evaluation for Bimanual YAMs</a><div class="sum">Raiden은 양팔 YAM 로봇의 멀티모달 데이터 수집과 실환경 정책 평가를 통합하고, 동일한 파이프라인을 디지털 트윈에서 실행하는 Raiden-Sim과 아홉 가지 조작 태스크 벤치마크를 제공하는 오픈소스 툴킷이다. 시뮬레이션 공동 학습 없이도 트윈 평가가 VLA, WAM 및 코딩 에이전트 정책(ASPIRE)의 실로봇 성능 순위를 일치하게 예측하며, 트윈에서 수집한 에이전트 성공 롤아웃을 VLA에 증류해 실로봇 OOD 성능을 끌어올릴 수 있음을 보인다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.36158">LongRua-Mech: Agency Above, Accountability Below for Compositional Robot-Use Agents</a><div class="sum">LongRua-Mech는 상위 Python 정책 구성과 하위 결정론적 물리 검증을 계층적으로 분리한 학습 불필요(training-free) 로봇 에이전트 런타임이다. 관찰 허용 목록, 동작 버전 기반 HostCustodyLedger, strong-Kleene 3치 증거 대수, 선택적 transfer routing과 contact servo를 결합해 RoboDojo-Sim 조작 태스크에서 안정적 제어를 지원한다.</div></li>
     <li><a href="topic_time-series-forecasting.html#p-2607.08443">ADORN: Adaptive Drift handling for Open RAN using Reinforcement Learning</a><div class="sum">ADORN은 O-RAN 환경의 동적 트래픽 drift 상황에서 시계열 예측 모델의 재학습 시점을 Q-learning 기반 Reinforcement Learning으로 적응적으로 결정하는 방법입니다. 상태별 특화 LSTM 앙상블과 drift 크기 기반 보상 함수를 결합해, 불필요한 재학습 비용을 줄이면서도 예측 정확도를 SLA 허용 한계 이내로 유지합니다.</div></li>
     <li><a href="topic_time-series-forecasting.html#p-2605.30002">KairosAgent: Agentic Time Series Forecasting with Fused Semantic Reasoning</a><div class="sum">KairosAgent는 통계 분석 도구를 호출하는 LLM 추론기와 TSFM 예측기를 결합한 에이전트 기반 멀티모달 시계열 예측 프레임워크입니다. LLM이 도출한 미래 형태론(morphology) 추론을 게이트 교차 모달 융합(gated cross-modal fusion)으로 예측기에 통합하고 턴 단위 RL로 최적화하여 제로샷 예측 성능과 해석 가능성을 동시에 높였습니다.</div></li>
+    <li><a href="topic_time-series-forecasting.html#p-2605.29401">Rethinking Post-Training Recipes for Multimodal Time-Series Forecasting</a><div class="sum">PostTime은 시계열 파운데이션 모델(TSFM)의 수치 예측을 사전값으로 두고, LLM이 멀티모달 텍스트 맥락에 따라 이를 수정하거나 유지하도록 훈련하는 2단계 사후학습(post-training) 레시피입니다. 다양한 예측 시점 추론 경로와 폴백(fallback) 사례를 보존한 CoT-SFT에 이어, 기존 예측 대비 개선 비율을 보상하는 ImpRatio 기반 RLVR을 결합해 TimesX 벤치마크에서 우수한 성능을 보입니다.</div></li>
+    <li><a href="topic_time-series-forecasting.html#p-2604.27840">CastFlow: Bridging Evidence Acquisition and Accurate Prediction in Agentic Time Series Forecasting</a><div class="sum">CastFlow는 Experience Memory 기반의 도구 탐색과 특화 LLM의 수치 예측 정제를 역할 분리해 결합한 에이전트형 시계열 예측 프레임워크다. 동결된 범용 LLM이 멀티뷰 진단 도구 계획과 검증을 맡고, SFT와 RLVR로 학습된 경량 예측 LLM이 앙상블 사전 예측을 정제한다.</div></li>
   </ul>
   <h2 class="date">🆕 2026-12-23 추가 · 18편</h2>
   <ul class="dd-list">
@@ -194,8 +202,8 @@ article.dd{padding:22px 18px}
   </ul>
   <h2 class="date">🔎 수집 중인 주제</h2>
   <ul class="dd-list">
-    <li><a href="topic_agentic-robotics.html"><b>Agentic Robotics</b></a> <span class="muted">· 카드 130장 · 최신 2026-12-23 · 대기 200편 · 주제 요약 2026-12-19</span><div class="src">LLM·VLM·코딩 에이전트가 하네스로 로봇을 제어하는 연구 — 직접 명령, 코드, 스킬/도구, 정책 감독, 기억·자기개선, 벤치마크</div></li>
-    <li><a href="topic_time-series-forecasting.html"><b>시계열 예측</b></a> <span class="muted">· 카드 2장 · 최신 2026-07-09 · 대기 44편 · 주제 요약 없음</span><div class="src">시계열 foundation model · LLM/에이전트 예측 · 확률 예측 · 예측 모델의 강화학습·후학습 · 벤치마크</div></li>
+    <li><a href="topic_agentic-robotics.html"><b>Agentic Robotics</b></a> <span class="muted">· 카드 136장 · 최신 2026-12-23 · 대기 190편 · 주제 요약 2026-12-19</span><div class="src">LLM·VLM·코딩 에이전트가 하네스로 로봇을 제어하는 연구 — 직접 명령, 코드, 스킬/도구, 정책 감독, 기억·자기개선, 벤치마크</div></li>
+    <li><a href="topic_time-series-forecasting.html"><b>시계열 예측</b></a> <span class="muted">· 카드 4장 · 최신 2026-07-09 · 대기 42편 · 주제 요약 2026-12-25</span><div class="src">시계열 foundation model · LLM/에이전트 예측 · 확률 예측 · 예측 모델의 강화학습·후학습 · 벤치마크</div></li>
   </ul>
   <h2 class="date">🗄 레거시 (수집 중단)</h2>
   <ul class="dd-list">
@@ -203,7 +211,7 @@ article.dd{padding:22px 18px}
   </ul>
   <p class="sum"><a class="btn primary" href="request.html">＋ 주제 추가·상태 변경 요청</a> <span class="muted">요청은 수집 PC가 몇 분 안에 처리합니다 (본인 토큰 필요).</span></p>
 </main>
-<footer>built 2026-12-25 00:21 · WM_surveybot</footer>
+<footer>built 2026-12-25 06:21 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');

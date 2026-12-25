@@ -141,11 +141,11 @@ article.dd{padding:22px 18px}
   <div class="nav"><a class="btn ghost on" aria-current=page data-tab="cards" href="topic_time-series-forecasting.html">논문 카드</a><a class="btn ghost" data-tab="rank" href="topic_time-series-forecasting_rankings.html#rank">모델 순위</a><a class="btn ghost" data-tab="papers" href="topic_time-series-forecasting_rankings.html#papers">논문 성적</a><a class="btn ghost" data-tab="data" href="topic_time-series-forecasting_rankings.html#data">학습 데이터</a></div>
 </div></header>
 <main>
-  <p class="sum muted">🧭 주제 요약은 카드가 3장 이상 모이면 만들어집니다 (현재 2장).</p>
+  <p class="sum">🧭 <a href="topic_time-series-forecasting_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-25 기준 · 카드 4장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">2</span></button><button class="chip" data-g="LLM·에이전트" onclick="filterGroup(this.dataset.g,this)">LLM·에이전트<span class="n">1</span></button><button class="chip" data-g="RL·후학습" onclick="filterGroup(this.dataset.g,this)">RL·후학습<span class="n">1</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">4</span></button><button class="chip" data-g="LLM·에이전트" onclick="filterGroup(this.dataset.g,this)">LLM·에이전트<span class="n">2</span></button><button class="chip" data-g="RL·후학습" onclick="filterGroup(this.dataset.g,this)">RL·후학습<span class="n">2</span></button></div>
   <section>
-    <h2 class="date">2026-12-25 추가 · 2편</h2>
+    <h2 class="date">2026-12-25 추가 · 4편</h2>
     <article class="card" id="p-2607.08443" data-group="RL·후학습">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2607.08443" target="_blank" rel="noopener">ADORN: Adaptive Drift handling for Open RAN using Reinforcement Learning</a></h3>
@@ -168,25 +168,31 @@ article.dd{padding:22px 18px}
         <p class="sum">KairosAgent는 통계 분석 도구를 호출하는 LLM 추론기와 TSFM 예측기를 결합한 에이전트 기반 멀티모달 시계열 예측 프레임워크입니다. LLM이 도출한 미래 형태론(morphology) 추론을 게이트 교차 모달 융합(gated cross-modal fusion)으로 예측기에 통합하고 턴 단위 RL로 최적화하여 제로샷 예측 성능과 해석 가능성을 동시에 높였습니다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>도구 증강 다중 턴 추론 코퍼스인 T-STAR와 동결된 예측기 손실을 보상으로 쓰는 턴 단위 GRPO 강화학습 파이프라인을 제안했습니다. 이를 통해 LLM의 수치 환각과 TSFM의 의미 이해 부재를 동시에 보완하는 reason-then-forecast 구조를 구현했습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>LLM이 통계 도구로 시계열을 분석하고 TSFM이 수치 예측을 맡아 역할 분리가 명확합니다.</li><li>턴 단위 보상(turn-level credit assignment)이 결과 기반 RL보다 추론과 예측을 일관되게 개선합니다.</li><li>Time-MMD와 Time-IMM의 규칙·불규칙 멀티모달 벤치마크에서 별도 학습 없이 강한 제로샷 성능을 보입니다.</li><li>도구 호출과 형태론 서술 과정이 투명하게 남아 예측 결과의 해석 가능성을 높입니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: TSFM 백본을 Kairos 단일 모델로만 검증해 다른 TSFM으로의 일반화는 미확인 상태입니다.</li><li>저자 보고: 연구 범위가 추론과 예측에 한정되어 분류나 이상 탐지 등 다른 시계열 과제로는 확장되지 않았습니다.</li><li>해석: 다중 턴 LLM 추론과 도구 호출이 추가되어 단일 TSFM 순전파 대비 전체 추론 지연 비용이 큽니다.</li><li>해석: 형태론 추론 품질 평가가 GPT-5.2 기반 LLM-as-a-judge에 의존해 평가자 편향 가능성이 있습니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">LLM·에이전트 기반 예측</span></div><div class="f"><span class="lbl">데이터셋</span><span>학습에 T-STAR 코퍼스를 사용하고, 평가에 Time-MMD 및 Time-IMM 멀티모달 시계열 벤치마크를 사용함.</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Aurora</span><span class="cmp">Sundial</span><span class="cmp">Moirai</span><span class="cmp">ChronosBolt</span><span class="cmp">Chronos-2</span><span class="cmp">TiRex</span><span class="cmp">Moirai-2</span><span class="cmp">T3Time</span><span class="cmp">TimeCMA</span><span class="cmp">CALF</span><span class="cmp">TiMi</span><span class="cmp">IMM-TSF</span><span class="cmp">PatchTST</span><span class="cmp">DLinear</span><span class="cmp">GPT-5.2</span><span class="cmp">DeepSeek-R1</span><span class="cmp">Llama-3.1-8B-Instruct</span><span class="cmp">DeepSeek-R1-Distill-Qwen-7B</span></span></div></details>
       </div>
     </article>
-  </section>
-  <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-24 수집 · 44편)</summary>
-    <article class="card pending" data-group="pending">
+    <article class="card" id="p-2605.29401" data-group="RL·후학습">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2605.29401" target="_blank" rel="noopener">Rethinking Post-Training Recipes for Multimodal Time-Series Forecasting</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2605.29401</span></div>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2605.29401</span> · 2026-05-28 · <a href="https://arxiv.org/abs/2605.29401" target="_blank" rel="noopener">arXiv</a></div>
+        
       </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Time-Series Foundation Models (TSFMs) excel at zero-shot unimodal forecasting using numerical data, but unlike LLMs they cannot consume multimodal, non-numerical context that often shape real-world trajectories. In this …</p></div>
+      <div class="R">
+        <p class="sum">PostTime은 시계열 파운데이션 모델(TSFM)의 수치 예측을 사전값으로 두고, LLM이 멀티모달 텍스트 맥락에 따라 이를 수정하거나 유지하도록 훈련하는 2단계 사후학습(post-training) 레시피입니다. 다양한 예측 시점 추론 경로와 폴백(fallback) 사례를 보존한 CoT-SFT에 이어, 기존 예측 대비 개선 비율을 보상하는 ImpRatio 기반 RLVR을 결합해 TimesX 벤치마크에서 우수한 성능을 보입니다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>LLM을 단독 예측기가 아닌 TSFM 사전 예측의 맥락 기반 수정자(reviser)로 설정하고, 정답 힌트 없이 생성한 다양한 유효 추론 경로와 수정 불가 폴백 사례를 함께 활용하는 자동 CoT-SFT 데이터 구축법을 제안합니다. 또한 절대 오차 대신 TSFM 기준 예측 대비 개선 비율을 보상하는 ImpRatio 기반 GRPO 강화학습 단계를 결합하여 보상 붕괴를 줄이고 안정적인 맥락 개입 정책을 학습합니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>TSFM 수치 예측을 사전값으로 활용해 LLM 단독 예측 대비 출력 형식 안정성과 수치 정확도를 높였습니다.</li><li>정답 노출 없이 다양한 추론 경로와 수정 불가 폴백 사례를 자동 구축해 꼬리 오차와 불필요한 개입을 줄였습니다.</li><li>절대 오차 대신 기준 예측 대비 개선 비율을 보상하는 ImpRatio로 GRPO 학습 시 보상 붕괴를 완화했습니다.</li><li>Gemma-3-4B와 Qwen3-4B 및 서로 다른 추론 경로 생성기에서 일관된 성능 향상을 입증했습니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 이미지 등 텍스트 외 추가 모달리티를 포함하는 멀티모달 예측 환경은 검증하지 않았습니다.</li><li>저자 보고: 코드 실행, 도구 사용, 외부 웹·지식그래프 검색을 활용한 수정 방식은 다루지 않았습니다.</li><li>해석: 단일 벤치마크(TimesX)의 단변량·고정 예측 구간과 TimesFM-2.5 사전값에만 한정해 평가했습니다.</li><li>해석: SFT 추론 경로 생성을 외부 프론티어 LLM의 다중 샘플링에 의존해 오프라인 데이터 구축 비용이 듭니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">학습 및 적응</span></div><div class="f"><span class="lbl">데이터셋</span><span>TimesX 멀티모달 시계열 예측 벤치마크 (리프레시 버전; 99개 변수 대상 ID/OOD 분할 평가)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">TimesFM-2.5</span><span class="cmp">Moirai-2.0</span><span class="cmp">Sundial</span><span class="cmp">TTS (iTransformer + GPT2)</span><span class="cmp">TTS (PatchTST + GPT2)</span><span class="cmp">TimeOmni-1-7B</span><span class="cmp">Aurora</span><span class="cmp">ChatTS-8B</span><span class="cmp">GPT-5</span><span class="cmp">Gemini-3.1-Pro</span><span class="cmp">Qwen-3-VL-32B</span><span class="cmp">GPT-OSS-120B</span><span class="cmp">Gemma-4-31B</span><span class="cmp">Gemma-3-4B</span><span class="cmp">ENS (GPT-5 + TimesFM)</span><span class="cmp">REV (GPT-5 + TimesFM)</span></span></div></details>
+      </div>
     </article>
-    <article class="card pending" data-group="pending">
+    <article class="card" id="p-2604.27840" data-group="LLM·에이전트">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2604.27840" target="_blank" rel="noopener">CastFlow: Bridging Evidence Acquisition and Accurate Prediction in Agentic Time Series Forecasting</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2604.27840</span></div>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2604.27840</span> · 2026-04-30 · <a href="https://arxiv.org/abs/2604.27840" target="_blank" rel="noopener">arXiv</a></div>
+        
       </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Time series forecasting is a fundamental task in temporal data analytics, and large language model (LLM)-based agents offer a promising paradigm through autonomous tool interaction and evidence-grounded reasoning. Howeve…</p></div>
+      <div class="R">
+        <p class="sum">CastFlow는 Experience Memory 기반의 도구 탐색과 특화 LLM의 수치 예측 정제를 역할 분리해 결합한 에이전트형 시계열 예측 프레임워크다. 동결된 범용 LLM이 멀티뷰 진단 도구 계획과 검증을 맡고, SFT와 RLVR로 학습된 경량 예측 LLM이 앙상블 사전 예측을 정제한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>훈련 시 탐색 경로에서 구축한 읽기 전용 Experience Memory로 동결 LLM의 인스턴스 맞춤형 진단 도구 계획을 유도하고, 앙상블 사전 예측과 진단 근거를 결합해 정제하는 역할 분리 구조를 제안한다. 예측 전담 LLM만 SFT와 절대 정확도·사전 예측 대비 개선을 결합한 검증 가능 보상 기반 RLVR(GRPO)로 선택적 최적화한다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>도구 계획·검증 LLM은 동결하고 경량 예측 LLM만 SFT·RLVR로 최적화해 학습 부담을 줄였다.</li><li>절대 오차와 앙상블 사전 예측 대비 개선을 결합한 하이브리드 검증 가능 보상이 예측 정제에 효과적이다.</li><li>예측 시점 정보 경계를 준수하며 전력·재생에너지·수문 등 다중 도메인 벤치마크에서 광범위하게 검증했다.</li><li>진단 특징 재사용과 단계별 영속 복구를 지원해 도구 중복 연산과 중단 후 재실행 비용을 낮췄다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 일부 데이터셋에서는 진단 도구 추가가 일관된 개선을 주지 못하며 PJM 등 예외도 존재한다.</li><li>저자 보고: 보상 함수가 추론 근거의 충실도를 직접 검증하지 못하며 일부 격차의 통계적 유의성도 미검증이다.</li><li>해석: 계획·검증과 교사 생성을 폐쇄형 모델 Grok 4에 의존해 추론 비용과 외부 API 의존성이 크다.</li><li>해석: 오프라인 앙상블 사전 예측과 데이터셋별 보상 스케일 설정 의존도가 높아 신규 도메인 확장이 제한적이다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">LLM·에이전트 예측</span></div><div class="f"><span class="lbl">데이터셋</span><span>EPF 전력 시장(BE, DE, NP, FR, PJM), 전력망(ETTh, ETTm), 재생에너지 발전(WP, SP), 하천 유량(MOPEX) 등 다중 도메인 실세계 시계열 벤치마크</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Prophet</span><span class="cmp">ARIMA</span><span class="cmp">XGBoost</span><span class="cmp">LightGBM</span><span class="cmp">Autoformer</span><span class="cmp">DLinear</span><span class="cmp">PatchTST</span><span class="cmp">iTransformer</span><span class="cmp">TimeXer</span><span class="cmp">ConvTimeNet</span><span class="cmp">Chronos</span><span class="cmp">TimesFM</span><span class="cmp">Sundial</span><span class="cmp">Time-LLM</span><span class="cmp">PromptCast</span><span class="cmp">TokenCast</span><span class="cmp">S2IP-LLM</span><span class="cmp">TimeReasoner</span><span class="cmp">Time-R1</span><span class="cmp">TimeSeriesScientist</span><span class="cmp">AlphaCast</span></span></div></details>
+      </div>
     </article>
+  </section>
+  <details>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-25 수집 · 42편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2603.04791" target="_blank" rel="noopener">Timer-S1: A Billion-Scale Time Series Foundation Model with Serial Scaling</a></h3>
@@ -549,7 +555,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-25 00:21 · WM_surveybot</footer>
+<footer>built 2026-12-25 06:21 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');

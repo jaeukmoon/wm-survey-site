@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>시계열 예측 · 주제 요약 · Research Survey</title>
+<style>
+:root{--panel:#fff;--ink:#1a1f2e;--mut:#6b7280;--line:#e6e8ee;--accent:#3b5bdb}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;color:var(--ink);background:#f4f6fb}
+header{background:linear-gradient(135deg,#0b1020,#1e293b);color:#fff;padding:26px 20px}
+header .wrap{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header h1{margin:0 0 6px;font-size:24px;letter-spacing:-.3px}
+header h1 a{color:#fff;text-decoration:none}
+header p{margin:0;color:#aab3c5;font-size:13px}
+header p a{color:#9db4ff}
+.topics{display:flex;gap:4px;padding:0 max(12px,calc((100% - 1100px)/2));background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+.topics a{flex:0 0 auto;padding:11px 14px 9px;font-size:14px;font-weight:700;color:var(--mut);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+.topics a:hover{color:var(--accent)}
+.topics a.on{color:var(--accent);border-bottom-color:var(--accent)}
+.nav{display:flex;gap:10px}
+.btn{display:inline-block;padding:9px 16px;border-radius:10px;font-size:13.5px;font-weight:700;text-decoration:none;cursor:pointer;border:0}
+.btn.primary{background:#3b5bdb;color:#fff}
+.btn.primary:hover{background:#4c6ef5}
+.btn.ghost{background:rgba(255,255,255,.12);color:#e7ecf5;border:1px solid rgba(255,255,255,.25)}
+.btn.ghost:hover{background:rgba(255,255,255,.2)}
+.btn.ghost.on{background:#3b5bdb;color:#fff;border-color:#3b5bdb}
+#upd-status{font-size:12px;color:#ffdeb0;margin-top:6px;min-height:14px}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 64px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.chip{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--mut);font-size:13px;font-weight:700;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip .n{opacity:.65;font-weight:600;margin-left:4px;font-size:11.5px}
+h2.date{font-size:15px;color:var(--mut);font-weight:600;margin:30px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.card{display:grid;grid-template-columns:340px 1fr;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card.big{border-left:4px solid #e03131}
+.card.pending{border-left:4px solid #f59f00;background:#fffdf5}
+.card .L{min-width:0}
+.card h3{margin:0 0 8px;font-size:16px;line-height:1.35}
+.card h3 a{color:var(--ink);text-decoration:none}
+.card h3 a:hover{color:var(--accent);text-decoration:underline}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.badge{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:999px;background:#eef1f7;color:#374151}
+.badge.org{background:#ffe3e3;color:#c92a2a}
+.badge.conf{background:#e7f5ff;color:#1971c2}
+.badge.arxiv{background:#f1f3f5;color:#495057}
+.badge.up{background:#fff4e6;color:#e8590c}
+.badge.bw{background:#fff3bf;color:#9a6700}
+.badge.pri{font-weight:800;letter-spacing:.2px;cursor:help;border:1px solid transparent}
+.badge.pri.gA{background:#12b886;color:#fff}
+.badge.pri.gB{background:#40c057;color:#fff}
+.badge.pri.gC{background:#fab005;color:#3d2c00}
+.badge.pri.gD{background:#fd7e14;color:#fff}
+.badge.pri.gE{background:#e9ecef;color:#868e96}
+.badge.rig{background:#eef2ff;color:#3b4a8a;font-weight:700;cursor:help;border:1px solid #dbe1f5}
+.badge.rig.dd{background:#e6fcf5;color:#0b7285;border-color:#63e6be}
+.R{min-width:0}
+.more>summary{display:none}
+.card:target{outline:3px solid var(--accent)}
+.sum{margin:0 0 10px;font-size:14px;color:#374151;line-height:1.6}
+.muted{color:#9aa3b2;font-style:italic}
+.f{font-size:13px;color:#4b5563;display:flex;gap:8px;align-items:baseline;margin:6px 0}
+.lbl{flex:0 0 56px;color:#94a3b8;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.02em}
+.pm{margin:0;padding-left:18px;line-height:1.55}
+.pm.plus li::marker{content:"+ ";color:#2b8a3e;font-weight:700}
+.pm.minus li::marker{content:"− ";color:#c92a2a;font-weight:700}
+.catv{font-weight:600;padding:1px 8px;border-radius:6px}
+.catv.catknown{background:#ebfbee;color:#2b8a3e}
+.catv.catnew{background:#fff4e6;color:#e8590c}
+.f.col{flex-direction:column;align-items:stretch;gap:5px}
+.cmps{display:flex;flex-wrap:wrap;gap:5px}
+.cmp{font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#3b4ba8;border:1px solid #dfe3fb}
+.scoretab{border-collapse:collapse;width:100%;font-size:12px;margin-top:2px}
+.scoretab th,.scoretab td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+.scoretab th{background:#f1f3f9;color:#475569;font-weight:700;font-size:11px}
+.scoretab td.mt{color:#64748b;white-space:nowrap}
+.scoretab td.me{font-weight:800;color:#2b8a3e;white-space:nowrap}
+.scoretab .note{color:#9aa3b2;font-size:10.5px}
+.fig{max-width:100%;max-height:200px;object-fit:contain;border-radius:10px;border:1px solid var(--line);margin:10px 0 0;background:#fff}
+.meta{font-size:12px;color:var(--mut)}
+.meta a{color:var(--accent);text-decoration:none}.meta a:hover{text-decoration:underline}
+.empty{color:var(--mut);font-size:14px;padding:30px 0}
+footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:var(--mut);font-size:12px}
+.dd-list{list-style:none;padding:0}
+.dd-list li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:10px 0}
+.dd-list a{font-size:16px;font-weight:700;color:var(--ink);text-decoration:none}
+.dd-list a:hover{color:var(--accent)}
+.dd-list .src{font-size:12px;color:var(--mut);margin-top:4px}
+article.dd{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px 34px;line-height:1.7;font-size:15px}
+article.dd img{max-width:100%;border-radius:8px;border:1px solid var(--line)}
+article.dd pre{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:10px;overflow-x:auto;font-size:13px}
+article.dd code{background:#eef1f7;padding:1px 5px;border-radius:4px;font-size:13px}
+article.dd pre code{background:none;padding:0}
+article.dd table{border-collapse:collapse;width:100%;font-size:13.5px}
+article.dd th,article.dd td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+article.dd th{background:#f1f3f9}
+article.dd blockquote{border-left:4px solid #c5cae9;margin:10px 0;padding:4px 14px;color:#4b5563;background:#f8f9ff}
+@media(max-width:760px){
+.card{grid-template-columns:1fr;gap:10px}
+header .wrap{flex-direction:column;align-items:stretch;min-width:0}
+.nav{width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;padding-bottom:4px;scrollbar-width:thin}
+.nav .btn{flex:0 0 auto;white-space:nowrap}
+main{padding:18px 14px 56px}
+.more>summary{display:block;cursor:pointer;padding:8px 0;color:var(--accent);font-size:14px;font-weight:700}
+.more>summary::after{content:" ▾"}
+.more[open]>summary::after{content:" ▴"}
+.fig{display:none}
+article.dd{padding:22px 18px}
+}
+</style><style>
+#qtab{position:fixed;right:0;top:45%;z-index:60;writing-mode:vertical-rl;padding:14px 9px;border:1px solid var(--line);border-right:none;border-radius:10px 0 0 10px;background:#3b5bdb;color:#fff;font-weight:700;cursor:pointer;font-size:13px;letter-spacing:2px}
+#qtab:hover{background:#4c6ef5}
+#qdrawer{position:fixed;right:0;top:0;height:100%;width:360px;max-width:92vw;z-index:70;background:var(--panel,#fff);border-left:1px solid var(--line);box-shadow:-4px 0 18px rgba(16,24,40,.14);padding:18px;overflow-y:auto;font-size:13.5px;box-sizing:border-box}
+#qdrawer h3{margin:0;font-size:15px}
+#qdrawer .qx{border:none;background:none;font-size:16px;cursor:pointer;color:#64748b}
+#qdrawer .qhint{color:#64748b;font-size:12px;margin:8px 0 10px}
+#qselbox{background:#f8f9ff;border:1px solid #dbe1f5;border-radius:8px;padding:8px 10px;margin-bottom:8px;font-size:12px}
+#qselbox .qsellbl{font-weight:700;color:#3b4a8a;margin-right:6px}
+#qselbox button{float:right;border:none;background:none;color:#94a3b8;cursor:pointer;font-size:11px}
+#qtext{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;padding:9px;font-size:13.5px;font-family:inherit;resize:vertical}
+#qsave{width:100%;margin-top:8px;padding:9px;border:none;border-radius:8px;background:#3b5bdb;color:#fff;font-weight:700;cursor:pointer}
+#qsave:hover{background:#4c6ef5}
+#qmsg{font-size:12px;color:#2b8a3e;margin:7px 0;min-height:16px}
+.qlisthead{font-weight:700;font-size:12.5px;color:#475569;margin:14px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+#qlist{list-style:none;margin:0;padding:0}
+#qlist li{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:7px 0;position:relative}
+#qlist li a{font-weight:700;font-size:12.5px}
+#qlist .qbody{margin:4px 0 2px;white-space:pre-wrap}
+#qlist .qmeta{color:#94a3b8;font-size:11px}
+#qlist .qdel{position:absolute;right:8px;top:8px;border:none;background:none;color:#c92a2a;cursor:pointer;font-size:11px}
+#qlist .qempty{border:none;color:#94a3b8;padding:4px 0}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" integrity="sha384-/TQbtLCAerC3jgaim+N78RZSDYV7ryeoBCVqTuzRrFec2akfBkHS7ACQ3PQhvMVi" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/marked-katex-extension@5.1.13/lib/index.umd.min.js" integrity="sha384-q21mSTAlv2ttwltb5XwKwevIIxm/Eciu+I5WnRvNNERI5UZuzXunWYXWPZr4BwN5" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+
+<script defer src="/visitor-counter.js" data-site="wm-survey-site"></script></head>
+<body>
+<nav class="topics" aria-label="연구 주제"><a href="index.html">전체</a><a href="topic_agentic-robotics.html">Agentic Robotics</a><a href="topic_time-series-forecasting.html" class=on aria-current=true>시계열 예측</a><a href="topic_world-action-models.html">WM / WAM / VLA</a></nav>
+<header><div class="wrap">
+  <div>
+    <h1><a href="index.html">시계열 예측 · 주제 요약</a></h1>
+    <p><a href="topic_time-series-forecasting.html">← 시계열 예측 카드 목록</a></p>
+    <div id="upd-status"></div>
+  </div>
+  <div class="nav"><a class="btn ghost" data-tab="cards" href="topic_time-series-forecasting.html">논문 카드</a><a class="btn ghost" data-tab="rank" href="topic_time-series-forecasting_rankings.html#rank">모델 순위</a><a class="btn ghost" data-tab="papers" href="topic_time-series-forecasting_rankings.html#papers">논문 성적</a><a class="btn ghost" data-tab="data" href="topic_time-series-forecasting_rankings.html#data">학습 데이터</a></div>
+</div></header>
+<main>
+  <h2 class="date">🧭 주제 요약 · 2026-12-25 기준 · 카드 4장 · gemini-4-neon-high</h2>
+  <article class="dd" id="dd-body"><p class="muted">렌더링 중… (오프라인이면 CDN 로드 실패 — 원본: topic_reports/time-series-forecasting.md)</p></article>
+  <script>
+  const MD = "## 한눈에 보기\n시계열 예측 주제는 TSFM(시계열 foundation model), LLM·에이전트 기반 예측, 확률 예측, 예측 모델의 Reinforcement Learning 및 post-training, 벤치마크를 포괄하며, 현재 수집된 4편의 카드는 LLM·에이전트 예측과 Reinforcement Learning 기반 학습·적응 연구에 집중되어 있습니다. 주요 연구 흐름은 통계·진단 도구 호출과 수치 예측의 역할을 분리하는 에이전트 프레임워크([2605.30002], [2604.27840]), TSFM의 사전 수치 예측을 텍스트 맥락에 따라 수정·유지하도록 LLM을 사후학습하는 접근([2605.29401]), 그리고 동적 drift 환경에서 예측 모델의 재학습 시점을 적응적으로 제어하는 접근([2607.08443])으로 나뉩니다. 특히 LLM을 활용하는 연구들은 단독 수치 예측의 한계를 보완하기 위해 TSFM이나 앙상블의 사전 예측과 LLM의 추론·도구 활용을 결합하고, GRPO 기반 Reinforcement Learning으로 예측 성능을 최적화하는 공통 방향을 보입니다([2605.30002], [2605.29401], [2604.27840]). 한편 운영 네트워크의 분포 변화에 대응하는 연구는 트래픽 통계 특성과 drift 크기 기반 보상을 활용한 Q-learning과 상태별 특화 LSTM 앙상블로 예측 정확도와 재학습 비용 사이의 균형을 학습합니다([2607.08443]). 전반적으로 이 분야는 단일 모델 예측을 넘어 도구 탐색, 멀티모달 맥락 해석, 사전 예측 정제, 적응형 재학습을 Reinforcement Learning으로 조율하는 복합 파이프라인으로 발전하고 있으며, 추론 지연·외부 모델 의존성·도메인 및 백본 일반화 한계를 해결하는 과제가 남아 있습니다([2607.08443], [2605.30002], [2605.29401], [2604.27840]).\n\n## 분류\n\n### 도구 증강 에이전트 기반 역할 분리 예측\nLLM 에이전트가 통계·진단 도구를 활용해 시계열의 패턴과 근거를 분석하고, 수치 예측이나 사전 예측 정제는 전용 예측기 또는 특화 LLM이 담당하도록 역할을 분리하는 접근입니다. 다중 턴 추론이나 도구 계획을 검증 가능한 예측 손실·보상 기반 GRPO Reinforcement Learning으로 연결해 수치 환각을 줄이면서 예측 정확도와 해석 가능성을 함께 높입니다.\n- [2605.30002] KairosAgent: 통계 분석 도구를 호출하는 LLM 추론기와 TSFM 예측기(Kairos)를 `gated cross-modal fusion`으로 통합하고 턴 단위 GRPO로 최적화하는 `reason-then-forecast` 프레임워크입니다.\n- [2604.27840] CastFlow: 읽기 전용 `Experience Memory`를 활용하는 동결 범용 LLM이 멀티뷰 진단 도구 계획·검증을 맡고, SFT와 RLVR로 학습된 경량 예측 LLM이 앙상블 사전 예측을 정제합니다.\n\n### TSFM 사전 예측 기반 멀티모달 post-training\nLLM을 단독 예측기가 아니라 TSFM의 수치 사전 예측을 멀티모달 텍스트 맥락에 따라 수정하거나 유지(`fallback`)하는 reviser로 훈련하는 접근입니다. 정답 힌트 없이 생성한 다양한 유효 추론 경로와 `fallback` 사례로 CoT-SFT를 수행한 뒤, 기준 예측 대비 개선 비율을 보상하는 `ImpRatio` 기반 RLVR(GRPO)을 결합해 보상 붕괴를 완화하고 안정적인 맥락 개입 정책을 학습합니다.\n- [2605.29401] PostTime: TimesFM-2.5 사전 예측을 기준으로 Gemma-3-4B와 Qwen3-4B 등을 2단계 post-training하여 TimesX 멀티모달 벤치마크에서 성능을 개선합니다.\n\n### Drift 환경의 Reinforcement Learning 기반 적응형 재학습 제어\n동적 트래픽 drift가 발생하는 환경에서 고정 임계치 대신 Reinforcement Learning으로 시계열 예측 모델의 재학습 시점을 적응적으로 결정하는 접근입니다. 트래픽 통계 상태와 drift 크기 기반 구간별 보상으로 SLA 허용 한계 준수와 재학습 비용 절감의 균형을 학습하고, 상태별 특화 모델 앙상블로 `catastrophic forgetting`을 완화합니다.\n- [2607.08443] ADORN: 트래픽 `mean`·`variance` 상태와 이진 재학습 행동으로 MDP를 정의해 Q-learning으로 제어하고, 상태별 특화 LSTM 앙상블로 O-RAN 트래픽을 예측합니다.\n\n## 비교표\n| 논문 | 접근 | 입력(변수·텍스트·외생 정보) | 출력(점·확률 예측) | 학습 방식 | 평가 벤치마크 |\n| --- | --- | --- | --- | --- | --- |\n| [2604.27840] CastFlow | 도구 증강 에이전트 기반 역할 분리 예측 | 실세계 시계열(전력 시장·전력망·재생에너지·하천 유량), 멀티뷰 진단 도구 근거, 오프라인 앙상블 사전 예측 (텍스트·외생 정보는 카드에 없음) | 카드에 없음 | 계획·검증 LLM 동결 및 읽기 전용 `Experience Memory` 구축; 경량 예측 LLM만 SFT + 하이브리드 검증 가능 보상(절대 정확도·사전 예측 대비 개선) 기반 RLVR(GRPO) 선택적 최적화 | EPF 전력 시장(BE, DE, NP, FR, PJM), 전력망(ETTh, ETTm), 재생에너지 발전(WP, SP), 하천 유량(MOPEX) |\n| [2605.29401] PostTime | TSFM 사전 예측 기반 멀티모달 post-training | 단변량 시계열(고정 예측 구간), 멀티모달 텍스트 맥락, TSFM(TimesFM-2.5) 사전 수치 예측 (텍스트 외 모달리티·도구·외부 검색 없음) | 카드에 없음 | 2단계 post-training: 정답 힌트 없는 다중 추론 경로·`fallback` 사례 기반 자동 CoT-SFT + `ImpRatio` 기반 RLVR(GRPO) | TimesX 멀티모달 시계열 예측 벤치마크(리프레시 버전; 99개 변수 ID/OOD 분할) |\n| [2605.30002] KairosAgent | 도구 증강 에이전트 기반 역할 분리 예측 | 규칙·불규칙 멀티모달 시계열, 통계 분석 도구 호출 결과 및 LLM 미래 `morphology` 추론 (세부 변수 수·외생 정보 형식은 카드에 없음) | 카드에 없음 | T-STAR 다중 턴 추론 코퍼스 활용 + 동결된 TSFM 예측기(Kairos) 손실을 보상으로 쓰는 턴 단위 GRPO(`turn-level credit assignment`); 평가 벤치마크는 zero-shot | Time-MMD, Time-IMM |\n| [2607.08443] ADORN | Drift 환경의 Reinforcement Learning 기반 적응형 재학습 제어 | O-RAN downlink(DL) 트래픽 시계열 및 트래픽 통계 특성(`mean`, `variance`) (텍스트·외생 정보는 카드에 없음) | 카드에 없음 | 테이블 기반 Q-learning(MDP, drift 크기 기반 구간별 보상)으로 재학습 시점 학습 + 상태별 특화 LSTM 앙상블 재학습 | Colosseum traffic dataset 기반 O-RAN downlink(DL) 트래픽 시나리오 |\n\n## 읽기 순서\n1. [2605.29401] PostTime: TSFM 사전 예측 위에 LLM을 reviser로 얹고 CoT-SFT와 `ImpRatio` 기반 RLVR(GRPO)로 post-training하는 핵심 구조를 도구 호출 없이 깔끔하게 파악할 수 있습니다.\n2. [2605.30002] KairosAgent: 통계 분석 도구를 호출하는 LLM 추론기와 TSFM 예측기를 `gated cross-modal fusion`과 턴 단위 GRPO로 결합해 `reason-then-forecast` 에이전트 구조로 확장하는 흐름을 익힐 수 있습니다.\n3. [2604.27840] CastFlow: `Experience Memory` 기반 멀티뷰 진단 도구 계획·검증과 경량 예측 LLM의 선택적 RLVR 정제를 분리해 다중 도메인 시계열에 적용하는 에이전트 설계를 비교하며 볼 수 있습니다.\n4. [2607.08443] ADORN: LLM·TSFM 중심의 post-training·에이전트 흐름과 대비되는 운영 환경의 drift 대응 문제에서 Q-learning과 상태별 특화 LSTM 앙상블로 재학습 시점을 제어하는 관점을 보완할 수 있습니다.\n\n## 빈틈과 다음 질문\n- **주제 범위 내 핵심 축의 공백**: 주제 taxonomy에 포함된 TSFM 사전학습(`foundation`), 확률 예측 및 보정(`probabilistic`), 데이터셋별 신규 아키텍처(`architecture`), 전용 벤치마크·분석(`benchmark`)에 해당하는 카드가 아직 없으며, 수록된 4편 모두 출력이 점 예측인지 확률 예측인지 명시하지 않습니다([2607.08443], [2605.30002], [2605.29401], [2604.27840]).\n- **모달리티·도구·과제 확장성 부족**: [2605.29401]은 텍스트 맥락과 단변량·고정 예측 구간만 검증해 이미지 등 추가 모달리티나 도구·외부 검색 결합을 다루지 않았고, [2605.30002]는 추론과 예측에 한정되어 분류·이상 탐지 등 다른 시계열 과제로 확장되지 않았습니다.\n- **도구 증강 추론의 효용과 지연 비용 간 트레이드오프**: [2605.30002]와 [2604.27840]은 도구 기반 근거 수집을 핵심으로 삼지만, [2604.27840]에서는 PJM 등 일부 데이터셋에서 진단 도구 추가가 일관된 개선을 주지 못하는 예외가 보고되었고 [2605.30002]는 다중 턴 LLM·도구 호출로 추론 지연 비용이 커, 어떤 조건에서 도구 에이전트가 [2605.29401] 같은 무도구 post-training보다 유리한지 검증이 필요합니다.\n- **단일 백본·폐쇄형 외부 모델·오프라인 사전값 의존성**: [2605.30002]는 Kairos 단일 TSFM 백본과 GPT-5.2 기반 `LLM-as-a-judge` 평가에, [2605.29401]은 TimesFM-2.5 사전값과 외부 프론티어 LLM 다중 샘플링에, [2604.27840]은 폐쇄형 Grok 4와 오프라인 앙상블 사전 예측 및 데이터셋별 보상 스케일에 의존해 다른 백본이나 신규 도메인으로의 일반화 여부가 미확인 상태입니다.\n- **추론 충실도 검증과 연속 drift 환경 일반화 한계**: [2604.27840]은 보상 함수가 추론 근거의 충실도를 직접 검증하지 못하고 일부 격차의 통계적 유의성이 미검증이며, [2607.08443]은 이산화된 상태 공간과 테이블 기반 Q-learning의 미지 상태 일반화 한계 및 Greedy Baseline·Random Baseline 위주의 비교에 머물러 기존 drift 대응 기법 대비 우위와 연속적 변화 환경에서의 확장성 확인이 필요합니다.";
+  window.addEventListener('DOMContentLoaded', () => {
+    const el = document.getElementById('dd-body');
+    // Math must be handled DURING marked parsing (marked-katex-extension), else
+    // marked mangles LaTeX (underscores -> <em>, $$ blocks -> <p>) before KaTeX runs.
+    let katexInMarked = false;
+    try {
+      // nonStandard: true — allow inline $...$ followed immediately by Korean particles (와/는/로),
+      // otherwise the default regex requires whitespace/punctuation after closing $ and skips them.
+      if (window.markedKatex) { marked.use(window.markedKatex({throwOnError: false, nonStandard: true})); katexInMarked = true; }
+    } catch (e) {}
+    // Disable GFM strikethrough: the notes use ~ for "approx"/ranges (1.5~2.8x, ~20,000,
+    // 8~256 GPU); marked pairs two ~ in a line into <del>. Consume ~ runs as literal text.
+    try {
+      marked.use({ extensions: [{
+        name: 'noStrike', level: 'inline',
+        start(s) { return s.indexOf('~'); },
+        tokenizer(s) { const mm = s.match(/^~+/); if (mm) return { type: 'noStrike', raw: mm[0], text: mm[0] }; },
+        renderer(t) { return t.text; }
+      }] });
+    } catch (e) {}
+    el.innerHTML = marked.parse(MD);
+    // Fallback only if the extension failed to load (e.g. offline CDN)
+    if (!katexInMarked && window.renderMathInElement) renderMathInElement(el, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '\\[', right: '\\]', display: true}
+      ], throwOnError: false
+    });
+  });
+  </script>
+</main>
+<footer>built 2026-12-25 06:21 · WM_surveybot</footer>
+<script>
+async function runUpdate(){
+  const st = document.getElementById('upd-status');
+  st.textContent = '업데이트 중… (arXiv/HF 수집 → 사이트 재생성, 1~2분)';
+  try{
+    const r = await fetch('/api/update', {method:'POST'});
+    const j = await r.json();
+    st.textContent = j.summary || JSON.stringify(j);
+    if(j.ok) setTimeout(()=>location.reload(), 1500);
+  }catch(e){
+    st.textContent = '서버가 없습니다 — 터미널에서 `python surveybot/serve.py` 실행 후 http://localhost:8777 로 접속하세요. (요약·딥다이브 생성은 Claude 세션에서 /wm-survey)';
+  }
+}
+</script>
+
+</body></html>

@@ -151,11 +151,11 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-19 기준 · 카드 83장 · 이후 추가 47장</span></p>
+  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-19 기준 · 카드 83장 · 이후 추가 53장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">130</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">6</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">17</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">15</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">13</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">31</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">44</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">4</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">136</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">7</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">19</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">15</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">13</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">31</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">47</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">4</span></button></div>
   <section>
-    <h2 class="date">2026-12-25 추가 · 9편</h2>
+    <h2 class="date">2026-12-25 추가 · 15편</h2>
     <article class="card" id="p-2612.38446" data-group="Direct control">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.38446" target="_blank" rel="noopener">JevBot: Embodied Decision Models as Efficient Robot-Use Agents</a></h3>
@@ -253,6 +253,72 @@ article.dd{padding:22px 18px}
       </div>
       <div class="R">
         <p class="sum">사전 학습된 범용 LLM coding agent에 별도 학습이나 초음파 전용 API 없이 쉘 접근권과 자연어 지시만 부여해 자율 로봇 초음파 스캔을 수행하는 agentic robotic ultrasound 방식을 제안한다. 에이전트가 캘리브레이션, 실시간 힘 제어, 안전 검사 및 스캔 코드를 직접 작성하고 초음파 영상을 해석해 다음 동작을 결정하며, 검증된 절차는 skill plugin으로 축적해 후속 과제에 재사용한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>시연 데이터나 장기별 전용 API 없이 범용 coding agent(Claude Code, Claude Opus 5.5)가 지각·캘리브레이션·실시간 admittance 힘 제어·안전 계층 스크립트를 직접 작성해 실제 로봇 초음파 시스템(UR3e)을 구동할 수 있음을 보였다. 또한 에이전트가 동작 근거를 자연어로 설명해 사람이 구두로 절차를 수정할 수 있게 하고, 승인된 노하우와 코드를 버전 관리되는 skill plugin(us-robot-scan)에 축적해 재사용하는 워크플로를 제시했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>별도 시연 데이터나 초음파 전용 API 없이 자연어 지시만으로 다양한 장기와 검사 과제를 수행한다.</li><li>느린 에이전트 추론과 에이전트가 작성한 실시간 힘 제어·안전 루프를 분리해 접촉 스캔 안정성을 확보했다.</li><li>동작 근거를 자연어로 기록해 구두 피드백 수정이 가능하며 승인된 노하우와 코드를 skill plugin으로 재사용한다.</li><li>매 시행마다 팬텀 위치를 바꿔도 카메라와 깊이 영상으로 좌표와 스캔 경로를 새로 산출해 재현성을 검증했다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 단일 정적 복부 팬텀에서만 평가되어 호흡에 따른 장기 이동, 조직 변형, 개인차 등 인체 조건은 미검증이다.</li><li>저자 보고: 에이전트 영상 해석이 실시간이 아니어서 움직이는 표적을 연속 추적하기 어렵다.</li><li>저자 보고: 힘 제한 등 안전 검사가 에이전트 생성 코드에 포함되어 독립적 안전 계층과 임상 검증 체계가 부재하다.</li><li>해석: 단일 상용 모델(Claude Opus 5.5)만 평가했고 기존 로봇 초음파 정책이나 타 LLM과의 비교 실험이 없다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">코드 기반 정책 (Code as policy)</span></div><div class="f"><span class="lbl">데이터셋</span><span>ABDFAN 상복부 초음파 트레이닝 팬텀과 UR3e 로봇 팔 기반 자체 구축 세 가지 스캔 시나리오(심와부 스캔, 신장 단·장축 영상 획득, 간 병변 탐색·재방문)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Claude Code (Claude Opus 5.5)</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.37035" data-group="Direct control">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.37035" target="_blank" rel="noopener">TouchICL: Efficient and Evolving Tactile In-Context Learning for Contact-Rich Robot Manipulation</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.37035</span> · 2026-12-22 · <a href="https://arxiv.org/abs/2612.37035" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">TouchICL은 사전학습된 frozen VLM인 GPT-6 Astra가 학습 없이 접촉이 풍부한 로봇 조작을 효율적이고 안정적으로 수행하도록 돕는 촉각 in-context learning 프레임워크다. 접촉 전이 기반 시연 압축(CCC), 단계별 적응형 추론 입도(ARG), 고주파 로컬 촉각 중단 및 자가 진화 스킬 라이브러리를 결합해 추론 비용을 줄이면서 정밀한 폐루프 제어를 달성한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>촉각 신호를 단순 수동 입력 토큰으로 취급하던 기존 tactile RUA의 한계를 극복하기 위해 촉각 경험을 구조화(CCC), 스케줄링(ARG), 실행·복구(로컬 중단 및 진화형 스킬 라이브러리)의 세 가지 물리적 역할로 재구성했다. 모델 가중치 업데이트 없이 시뮬레이션 벤치마크와 실세계 로봇 조작 전반에서 기존 tactile ICL 및 학습 기반 베이스라인 대비 높은 성공률과 추론 효율을 입증했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>촉각 변형과 전단 단서로 시연을 분할해 자유 공간 토큰을 줄이고 핵심 접촉 전이를 보존한다.</li><li>조작 단계에 따라 coarse와 fine 행동 청크를 동적으로 전환해 VLM 호출과 정밀도의 균형을 맞춘다.</li><li>로컬 고주파 촉각 모니터가 청크 도중 이상 접촉을 즉시 중단해 스킬 기반 복구 가능성을 높인다.</li><li>시뮬레이션 벤치마크와 실세계 RealMan RM75 로봇에서 모델 재학습 없이 일관된 성능 향상을 보였다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 제약 없는 반복 스킬 업데이트는 과도한 정렬 확인을 유발해 기존 성공 태스크에서 성능 퇴행을 일으킨다.</li><li>저자 보고: 실험실 평가는 비제약 인간 환경의 안전을 보장하지 않으며 실배치 전 하드웨어별 힘 안전 검증이 필요하다.</li><li>해석: 모든 시뮬레이션과 실세계 실험이 GPT-6 Astra 단일 모델에 의존해 타 VLM으로의 일반화가 미검증이다.</li><li>해석: 주요 벤치마크와 실세계 평가는 초기 고정 스킬 라이브러리만 사용해 자가 진화의 실효성 검증이 제한적이다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">직접 제어</span></div><div class="f"><span class="lbl">데이터셋</span><span>UniVTAC, OpenViTac, TacMind (Isaac Sim 시뮬레이션) 및 Daimon 촉각 센서를 장착한 RealMan RM75 실세계 조작 태스크(기어 조립, 열쇠 잠금 해제, 보드 지우기, 접시 닦기)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">TacTalent</span><span class="cmp">GPT-GEAR</span><span class="cmp">TouchWAM</span><span class="cmp">Contact-WAM</span><span class="cmp">N0-TWAM</span><span class="cmp">N0-VTLA</span><span class="cmp">VISTA</span><span class="cmp">CaTS</span><span class="cmp">FTP-1</span><span class="cmp">UniVTAC-ACT</span><span class="cmp">π0.5</span><span class="cmp">OpenVTLA</span><span class="cmp">TacMind-0</span><span class="cmp">OpenDM</span><span class="cmp">Openπ0.5</span><span class="cmp">ACT</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.36946" data-group="Code as policy">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.36946" target="_blank" rel="noopener">VSAP: Visual Servoing as Policies -- Agentic Design for Real-Time Manipulation</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.36946</span> · 2026-12-22 · <a href="https://arxiv.org/abs/2612.36946" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">VSAP는 오프라인 에이전트가 digital twin에서 시각 특징과 단계 논리를 선언적 task specification으로 컴파일하고, 온라인에서는 고정된 MPC와 DOB 제어기가 이를 실시간 실행하는 로봇 조작 아키텍처입니다. 정책 학습이나 제어 루프 내 추론 없이도 동적 외란에 실시간 대응하며, LIBERO-Dynamic과 Astribot S1 실로봇 실험으로 유효성을 입증했습니다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>오프라인 에이전트 기반 환경 모델링·특징 검출 코드 생성·유한상태기계 태스크 명세 설계와 온라인 MPC+DOB 기반 image-based visual servoing을 분리해 실시간 피드백 제어 간극을 해소했습니다. 또한 실패 원인 진단과 경험 요약을 harness에 축적해 사후 태스크 명세를 반복 개선하고, 별도 정책 학습 없이 다양한 마커리스 조작 작업을 수행하도록 설계했습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>오프라인 에이전트 설계와 실시간 MPC+DOB 제어를 분리해 제어 지연 문제를 근본적으로 줄였습니다.</li><li>DOB 외란 보상으로 이동 표적과 미모델링 동역학이 있는 LIBERO-Dynamic 환경에서 기존 정책을 앞섰습니다.</li><li>정책 재학습 없이 digital twin 검증과 실패 요약만으로 Astribot S1 마커리스 실로봇 조작을 구현했습니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 새 작업마다 오프라인 계획과 검증을 수행해야 해 배포 준비에 오랜 시간이 소요됩니다.</li><li>저자 보고: 고정된 단계 시퀀스를 실행 중 수정할 수 없어 물체 낙하 같은 태스크 수준 외란에 취약합니다.</li><li>해석: LIBERO-Dynamic 평가는 시뮬레이터 정답 포즈로 투영한 이상적 특징과 지연 없는 조건을 가정했습니다.</li><li>해석: 벤치마크 명세는 시연 스크립트 기반이며 실로봇도 감독 하에 구성되어 완전 자율 에이전트 검증은 제한적입니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">코드 기반 정책</span></div><div class="f"><span class="lbl">데이터셋</span><span>LIBERO-Dynamic 벤치마크 및 Astribot S1 실로봇 조작 태스크</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">OpenVLA-OFT</span><span class="cmp">π0</span><span class="cmp">FastWAM</span><span class="cmp">VLA-JEPA</span><span class="cmp">FastWAM-Joint</span><span class="cmp">π0.5</span><span class="cmp">VSAP w/o DOB</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.36513" data-group="Code as policy">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.36513" target="_blank" rel="noopener">TempoPlan: Programmatic Task Planning with Online Scene Adaptation for Laboratory Robotics</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.36513</span> · 2026-12-22 · <a href="https://arxiv.org/abs/2612.36513" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">TempoPlan은 실험실 로봇 조작을 위해 고성능 코딩 에이전트가 시뮬레이션 피드백으로 태스크 프로그램을 합성해 동결하고, 저비용 에이전트가 평가 시 온라인으로 장면에 적응해 실행하는 프레임워크이다. 공유 모듈 인터페이스와 과거 성공·실패 기반 의사결정을 결합해 별도의 태스크별 학습이나 파인튜닝 없이 미지 레이아웃에 대응한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>시뮬레이터 간 공통 모듈 인터페이스, 최초 검증 성공 시 프로그램을 고정하는 First-Success Freezing, 그리고 현재 RGB-D 관측과 과거 성공·실패 이력을 결합한 온라인 의사결정 전략을 통합하여 프로그램 합성 비용을 줄이면서 레이아웃 적응형 실험실 조작을 구현했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>공유 모듈 인터페이스와 어댑터로 이기종 시뮬레이터 간 태스크 로직과 실행을 분리했다.</li><li>First-Success Freezing으로 개발과 실행 에이전트를 분리해 테스트 시 재합성 비용을 줄였다.</li><li>현재 RGB-D 관측과 과거 성공·실패 이력을 활용해 별도 파인튜닝 없이 미지 레이아웃에 적응한다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 실제 실험실 로봇 검증이 없으며 모든 실험은 시뮬레이션 환경에 국한되었다.</li><li>저자 보고: 사례 가이던스, 복구 메커니즘, First-Success Freezing의 절제 실험이 부재하다.</li><li>저자 보고: 태스크별 개별 프로그램을 작성하며 시뮬레이터 간 프로그램 직접 전이는 검증하지 않았다.</li><li>해석: 플랫폼 베이스라인을 원논문 수치로 인용해 동일 레이아웃·평가 조건에서의 직접 비교가 제한적이다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">코드 기반 정책 (Code as policy)</span></div><div class="f"><span class="lbl">데이터셋</span><span>LabUtopia, AutoBio, Pipette (Franka Panda, UR5e, ALOHA VX300s 시뮬레이션 환경)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">GPT-6.2-sol (high)</span><span class="cmp">GPT-6-luna (high)</span><span class="cmp">DeepSeek4.1-Flash (high)</span><span class="cmp">ACT</span><span class="cmp">DP</span><span class="cmp">π0</span><span class="cmp">RDT</span><span class="cmp">SmolVLA</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.36391" data-group="Harness/benchmark">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.36391" target="_blank" rel="noopener">ForceDuplex: Full-Duplex Force-Aware Robot Agents that Listen, Feel and Revise While Acting</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.36391</span> · 2026-12-22 · <a href="https://arxiv.org/abs/2612.36391" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">ForceDuplex는 동작과 접촉 중에도 언어·시각·힘 피드백을 동시에 처리해 의도를 실시간 수정하는 전이중(full-duplex) 로봇 에이전트 프레임워크다. 버전·임대(lease) 기반 제어 계약과 디코딩 중 끼워넣기(in-generation interleaving), 양방향 접촉 인증서(certificate)를 결합해 동결된 MiniCPM-o 4.5 VLM이 고속 로컬 제어기를 멈춤 없이 지휘하도록 설계했다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>느린 VLM과 고속 제어기 사이의 시맨틱-물리 제어 계약, 디코딩 도중 새 발화와 접촉 정보를 주입하는 in-generation interleaving, 범위 상속(scope inheritance)이 있는 목표 패치(goal patch)를 통합했다. 또한 장면별 가변 행동 집합을 선택하는 힘 게이트 포인터 헤드(force-gated pointer head)와 접촉 막힘을 VLM에 보고하는 화이트박스 HICS 솔버로 접촉 복구 루프를 닫았다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>버전·임대 기반 계약과 디코딩 중 개입으로 동작 중 지시 수정 시 제어 지연 없이 명령을 즉시 철회한다.</li><li>장면별 행동 임베딩과 힘 게이트 포인터 헤드로 고정 어휘 없이 미학습 물체·표현에 zero-shot 일반화한다.</li><li>HICS 접촉 인증서가 걸림 상태를 VLM에 환류해 후퇴·재관찰·재진입으로 이어지는 폐루프 복구를 구현한다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 단일 체크포인트와 제한된 시뮬레이션 시드만 사용했으며 포인터 헤드는 프로그래밍된 접촉 조건으로 학습했다.</li><li>저자 보고: 실제 UR5 검증은 대규모 통계 평가가 아닌 감독하 배포 수준이며 동작 중 수정의 실기 검증이 남아 있다.</li><li>해석: 외부 VLA나 타 로봇 에이전트 베이스라인과의 직접 비교 없이 내부 구성 절제 실험 중심으로 성능이 검증되었다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">로봇 정책 하네스·평가</span></div><div class="f"><span class="lbl">데이터셋</span><span>MuJoCo 시뮬레이션(쌍대 절제·스트레스 테스트·실시간 끼워넣기 픽스처), 오프라인 양안 포인터 헤드 데이터셋, 실제 UR5(손목 힘/토크 센서·Robotiq 2F·측면/손목 RGB-D) 환경</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">V5.2 fixed</span><span class="cmp">V6.0 DSL half</span><span class="cmp">V6.0 DSL full</span><span class="cmp">V6.1 free 6D</span><span class="cmp">V6.1 admittance</span><span class="cmp">V6.3 HICS</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.36361" data-group="Harness/benchmark">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.36361" target="_blank" rel="noopener">Raiden: Multi-Modal Data Collection and Digital-Twin Policy Evaluation for Bimanual YAMs</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 56 · 프록시 추정">완성도 56</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.36361</span> · 2026-12-22 · <a href="https://arxiv.org/abs/2612.36361" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">Raiden은 양팔 YAM 로봇의 멀티모달 데이터 수집과 실환경 정책 평가를 통합하고, 동일한 파이프라인을 디지털 트윈에서 실행하는 Raiden-Sim과 아홉 가지 조작 태스크 벤치마크를 제공하는 오픈소스 툴킷이다. 시뮬레이션 공동 학습 없이도 트윈 평가가 VLA, WAM 및 코딩 에이전트 정책(ASPIRE)의 실로봇 성능 순위를 일치하게 예측하며, 트윈에서 수집한 에이전트 성공 롤아웃을 VLA에 증류해 실로봇 OOD 성능을 끌어올릴 수 있음을 보인다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>카메라 캘리브레이션, 스테레오 깊이, 원격조작 및 정책 서빙을 단일 CLI로 묶은 Raiden과 수동 튜닝된 디지털 트윈 Raiden-Sim을 공개하고, 동일한 ID·OOD 초기 조건에서 VLA·WAM·에이전트형 VLM 정책을 실환경과 시뮬레이션으로 쌍대 비교했다. 또한 느린 에이전트 시스템(ASPIRE)을 디지털 트윈에서 실행해 얻은 OOD 성공 궤적을 빠른 VLA(π0.5)에 파인튜닝하는 증류 프로토콜로 추가 원격조작 없이 실로봇 성능을 개선했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>실로봇과 디지털 트윈이 동일한 인터페이스와 초기 조건을 공유해 정책 개발과 제로샷 사전 선별 비용을 줄인다.</li><li>VLA, WAM과 함께 3D 깊이·캘리브레이션을 활용하는 에이전트형 VLM(ASPIRE)까지 실·시뮬 쌍대 평가로 비교했다.</li><li>렌더링 백엔드를 경량화해도 실·시뮬 순위 상관이 유지되고, 트윈 내 에이전트 롤아웃 증류로 실로봇 일반화를 높였다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 각 태스크 트윈을 3D 스캔과 수동 물리 튜닝으로 제작해 신규 태스크 확장 비용이 크고 시뮬 점수가 실환경보다 낮다.</li><li>저자 보고: 에이전트 롤아웃 증류 검증이 SortUtensils 한 태스크와 단일 학생 정책(π0.5)에만 한정되어 일반화 범위가 미검증이다.</li><li>저자 보고: 태스크별 단일 스테이션에서만 평가해 물리 스테이션 간 순위 전이와 시뮬 영상 특유 단서 학습 여부는 확인하지 못했다.</li><li>해석: 평가 대상 에이전트가 ASPIRE 한 종류에 머물러 다양한 에이전트 아키텍처 전반에 대한 트윈 예측 신뢰도는 추가 검증이 필요하다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">로봇 정책 하네스·벤치마크 및 평가</span></div><div class="f"><span class="lbl">데이터셋</span><span>Raiden Benchmark의 아홉 가지 양팔 YAM 조작 태스크(BikeRotorToolUse, BuildSprinkler, CleanUpSpill, HangMugs, MakeCoffee, PlaceTeaBagInTeapot, SortUtensils, SweepBeans, ToastBread) 원격조작 시연 및 ID·OOD 초기 조건 뱅크, 학습 정책 사전학습용 공개 YAM 데이터셋(ABC-130K, MolmoAct2)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">π0.5</span><span class="cmp">Foundry-Qwen3VLA</span><span class="cmp">Cosmos3-Edge-Policy</span><span class="cmp">Flex-π</span><span class="cmp">ASPIRE (GPT-6.2 Astra)</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.36158" data-group="Harness/benchmark">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.36158" target="_blank" rel="noopener">LongRua-Mech: Agency Above, Accountability Below for Compositional Robot-Use Agents</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 56 · 프록시 추정">완성도 56</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.36158</span> · 2026-12-22 · <a href="https://arxiv.org/abs/2612.36158" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">LongRua-Mech는 상위 Python 정책 구성과 하위 결정론적 물리 검증을 계층적으로 분리한 학습 불필요(training-free) 로봇 에이전트 런타임이다. 관찰 허용 목록, 동작 버전 기반 HostCustodyLedger, strong-Kleene 3치 증거 대수, 선택적 transfer routing과 contact servo를 결합해 RoboDojo-Sim 조작 태스크에서 안정적 제어를 지원한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>메타데이터 비간섭을 만족하는 이중 입력 관찰 경계(L0–L5) 위에 동작 버전 기반 HostCustodyLedger, strong-Kleene 3치 증거 대수, 4종 일반 지지 기하(planar, container, hanging, seated insertion) 기반 PlacementGuard를 통합했다. 여기에 선택적 기하 사전조건 transfer routing, 다중 시점 wrist triangulation 정제, contact servo를 결합하고 RoboDojo-Sim Agent Track과 clean-room fixture, 종료 선언 감사로 체계적 절제 분석을 수행했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>정책 구성과 물리 검증을 계층 분리해 메타데이터 누출과 구 시점 기반 오작동을 구조적으로 차단한다.</li><li>strong-Kleene 3치 증거 대수와 4종 일반 지지 기하로 태스크 특화 분기 없이 릴리스 검증을 분리한다.</li><li>모델 세대 간 절제 실험과 clean-room 검증, 종료 선언 감사로 런타임 각 요소의 효과를 엄밀히 분석한다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 단일 시드의 RoboDojo-Sim 4개 차원만 평가했고 다중 시뮬레이터와 실물 로봇 검증은 수행하지 않았다.</li><li>저자 보고: 비공개 플래너가 서로 다른 시기에 실행되고 Astra에 Basic composed가 빠져 런타임 순수 기여 분리가 어렵다.</li><li>해석: 기본 설정은 PlacementGuard가 꺼져 있고 Astra의 wrist 정제도 전량 폴백해 핵심 모듈의 실전 기여가 불분명하다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">로봇 정책 하네스·평가</span></div><div class="f"><span class="lbl">데이터셋</span><span>RoboDojo-Sim Agent Track (Generalization, Precision, Long-Horizon, Memory 4개 차원), 자체 clean-room 기하 fixture 및 종료 구간 감사 클립</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">GPT-6.3 Astra</span><span class="cmp">GPT-6.2 Sol</span><span class="cmp">DeepSeek v4.1 Flash</span><span class="cmp">Basic stepwise</span><span class="cmp">Basic composed</span></span></div></details>
       </div>
     </article>
   </section>
@@ -1624,7 +1690,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-24 수집 · 200편)</summary>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-25 수집 · 190편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.24235" target="_blank" rel="noopener">ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree</a></h3>
@@ -3091,86 +3157,6 @@ article.dd{padding:22px 18px}
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.37035" target="_blank" rel="noopener">TouchICL: Efficient and Evolving Tactile In-Context Learning for Contact-Rich Robot Manipulation</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.37035</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Frontier vision-language models (VLMs) with native visuo-tactile understanding have catalyzed robot-use agents (RUAs) for contact-rich manipulation, yet translating this perceptual capability into efficient, reliable clo…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.36946" target="_blank" rel="noopener">VSAP: Visual Servoing as Policies -- Agentic Design for Real-Time Manipulation</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.36946</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Deployed manipulation policies and robot-use agents struggle to react to runtime disturbances. Large policies execute open-loop action chunks between slow inferences, and reasoning agents think far too slowly for a feedb…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.36646" target="_blank" rel="noopener">Grounding Visual Evidence for Long-Range Language-Conditioned Navigation</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.36646</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Long-range language-conditioned visual navigation (LCVN) requires embodied agents to follow natural-language instructions across environments spanning hundreds of meters. Topology-based LCVN relies on visual appearance f…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.36513" target="_blank" rel="noopener">TempoPlan: Programmatic Task Planning with Online Scene Adaptation for Laboratory Robotics</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.36513</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Robotic manipulation in biomedical laboratories must accommodate changes in object and equipment layouts while completing tasks within platform-defined deadlines. Demonstration-trained policies often require task-specifi…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.36391" target="_blank" rel="noopener">ForceDuplex: Full-Duplex Force-Aware Robot Agents that Listen, Feel and Revise While Acting</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.36391</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Many robot agents process new instructions only after the current action or inference step ends. We introduce ForceDuplex, a full-duplex robot-use agent that integrates language, vision and force feedback while moving an…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.36388" target="_blank" rel="noopener">Grasp2Use: Human-Guided Grasp Scoring for Reinforcement Learning in Functional Tool Manipulation</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.36388</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Dexterous tool grasping is purpose-dependent, as the same tool requires different grasps for different tasks and a geometrically valid grasp may still block functional use or become unstable under disturbance. However, r…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.36361" target="_blank" rel="noopener">Raiden: Multi-Modal Data Collection and Digital-Twin Policy Evaluation for Bimanual YAMs</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.36361</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Progress in robot learning relies on collecting demonstrations and evaluating policies, and both demand substantial engineering effort before producing results. We present Raiden, an open-source toolkit for bimanual YAM …</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.36281" target="_blank" rel="noopener">4DTac: Imagining Touch from Visual Geometry for Contact-Rich Manipulation</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.36281</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Tactile sensing is critical for contact-rich manipulation, yet tactile sensors remain costly, fragile, and absent from most robot datasets. We present 4DTac, which lets robot policies perceive and predict contact without…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.36158" target="_blank" rel="noopener">LongRua-Mech: Agency Above, Accountability Below for Compositional Robot-Use Agents</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.36158</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — We present LongRua-Mech, a training-free, contract-governed robot-use agent runtime built on an explicit architectural separation: policy agency above, deterministic physical accountability below. Unconstrained code-as-p…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.36140" target="_blank" rel="noopener">EnJade: Simulating Coupled Multi-Joint and Deformable Contact Dynamics</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.36140</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Physics simulation underpins reinforcement learning and agentic robotics. Training and evaluating manipulation policies requires plausible contact with deformable objects at a limited cost per step. Global truncation can…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.35965" target="_blank" rel="noopener">Scaling by Structure: The Champion Solution to the 2026 BEHAVIOR Challenge</a></h3>
         <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
         <div class="meta"><span class="id">2612.35965</span></div>
@@ -3251,7 +3237,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-25 00:21 · WM_surveybot</footer>
+<footer>built 2026-12-25 06:21 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');
