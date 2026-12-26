@@ -141,11 +141,11 @@ article.dd{padding:22px 18px}
   <div class="nav"><a class="btn ghost on" aria-current=page data-tab="cards" href="topic_time-series-forecasting.html">논문 카드</a><a class="btn ghost" data-tab="rank" href="topic_time-series-forecasting_rankings.html#rank">모델 순위</a><a class="btn ghost" data-tab="papers" href="topic_time-series-forecasting_rankings.html#papers">논문 성적</a><a class="btn ghost" data-tab="data" href="topic_time-series-forecasting_rankings.html#data">학습 데이터</a></div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_time-series-forecasting_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-25 기준 · 카드 4장 · 이후 추가 2장</span></p>
+  <p class="sum">🧭 <a href="topic_time-series-forecasting_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-25 기준 · 카드 4장 · 이후 추가 4장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">6</span></button><button class="chip" data-g="Foundation model" onclick="filterGroup(this.dataset.g,this)">Foundation model<span class="n">2</span></button><button class="chip" data-g="LLM·에이전트" onclick="filterGroup(this.dataset.g,this)">LLM·에이전트<span class="n">2</span></button><button class="chip" data-g="RL·후학습" onclick="filterGroup(this.dataset.g,this)">RL·후학습<span class="n">2</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">8</span></button><button class="chip" data-g="Foundation model" onclick="filterGroup(this.dataset.g,this)">Foundation model<span class="n">4</span></button><button class="chip" data-g="LLM·에이전트" onclick="filterGroup(this.dataset.g,this)">LLM·에이전트<span class="n">2</span></button><button class="chip" data-g="RL·후학습" onclick="filterGroup(this.dataset.g,this)">RL·후학습<span class="n">2</span></button></div>
   <section>
-    <h2 class="date">2026-12-26 추가 · 2편</h2>
+    <h2 class="date">2026-12-26 추가 · 4편</h2>
     <article class="card" id="p-2603.04791" data-group="Foundation model">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2603.04791" target="_blank" rel="noopener">Timer-S1: A Billion-Scale Time Series Foundation Model with Serial Scaling</a></h3>
@@ -166,6 +166,28 @@ article.dd{padding:22px 18px}
       </div>
       <div class="R">
         <p class="sum">Moirai 2.0은 기존 Moirai 1.0의 masked-encoder와 혼합 분포 출력을 단순한 decoder-only 구조, 단일 patch, quantile loss로 전환한 시계열 파운데이션 모델입니다. multi-token prediction과 autoregressive multi-quantile decoding을 결합해 GIFT-Eval 벤치마크에서 정확도, 모델 크기, 추론 속도 간 우수한 균형을 달성했습니다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>decoder-only Transformer에 단일 patch 입력, residual block 투영, quantile loss, multi-token prediction, 확장-축약 방식의 autoregressive multi-quantile decoding을 결합한 경량 시계열 파운데이션 모델을 제안했습니다. 또한 비누수 공개 데이터, 합성 데이터, 내부 Salesforce CloudOps telemetry 데이터를 통합한 사전학습 코퍼스를 구축하고 GIFT-Eval과 단계별 ablation으로 각 설계 선택의 효과를 검증했습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>decoder-only 구조와 단일 patch, quantile loss로 설계를 단순화해 정확도와 추론 효율을 함께 높였습니다.</li><li>autoregressive multi-quantile decoding으로 분위수 순환 예측의 차원 불일치를 풀고 불확실성을 보존합니다.</li><li>단계별 ablation을 통해 새 코퍼스, quantile loss, 재귀 디코딩 등 각 설계 요소의 기여를 명확히 검증했습니다.</li><li>decoder-only 구조 덕분에 KV cache를 활용해 반복 예측 시 연산 중복을 줄일 수 있는 실용적 이점을 보였습니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 모델 파라미터를 키울수록 오히려 성능이 저하되어 아키텍처와 데이터 간 스케일링 한계가 드러났습니다.</li><li>저자 보고: 예측 구간이 길어질수록 상대 성능이 약화되며 다변량 상호작용과 외생 공변량 지원을 제외했습니다.</li><li>저자 보고: GIFT-Eval의 Nature 도메인에서는 상위권에 들지 못해 사전학습 도메인 편향 가능성이 지적됩니다.</li><li>해석: 사전학습에 내부 Salesforce telemetry 데이터가 포함되고 주 평가가 GIFT-Eval 한 벤치마크에 집중됩니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">파운데이션 모델</span></div><div class="f"><span class="lbl">데이터셋</span><span>사전학습: GIFT-Eval Pretrain, GIFT-Eval TrainTest(학습 분할), Chronos-Mixup, KernelSynth, 내부 Salesforce CloudOps telemetry 데이터 / 평가: GIFT-Eval</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Chronos-2</span><span class="cmp">TimesFM-2.5</span><span class="cmp">TimesFM-2.0</span><span class="cmp">TimesFM</span><span class="cmp">TiRex</span><span class="cmp">FlowState</span><span class="cmp">Granite-FlowState-R1</span><span class="cmp">Kairos</span><span class="cmp">Toto</span><span class="cmp">Sundial</span><span class="cmp">TabPFN-TS</span><span class="cmp">YingLong</span><span class="cmp">Chronos</span><span class="cmp">Chronos-Bolt</span><span class="cmp">Moirai 1.0</span><span class="cmp">TTM-R1-Pretrained</span><span class="cmp">Lag-Llama</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2510.15821" data-group="Foundation model">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2510.15821" target="_blank" rel="noopener">Chronos-2: From Univariate to Universal Forecasting</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2510.15821</span> · 2025-10-17 · <a href="https://arxiv.org/abs/2510.15821" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">Chronos-2는 단변량, 다변량 및 공변량(covariate) 기반 시계열 예측을 zero-shot으로 통합 처리하는 사전학습 파운데이션 모델입니다. 배치 축의 group attention을 통한 in-context learning(ICL)과 합성 다변량 학습 데이터를 결합해 fev-bench, GIFT-Eval, Chronos Benchmark II 전반에서 우수한 성능을 달성했습니다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>동일 그룹 내 시계열·변수·공변량 간 정보를 교환하는 group attention 기반 encoder-only transformer와 multivariatizer 합성 다변량 데이터 학습 방식을 제안했습니다. 이를 통해 별도 학습 없이 단변량 cross-learning, 다변량 예측, 과거·미래 및 범주형 공변량 활용을 단일 zero-shot 모델로 통합했습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>단일 group attention 구조로 단변량, 다변량, 과거·미래 및 범주형 공변량 예측을 zero-shot으로 통합 지원합니다.</li><li>공변량 포함 과제와 energy·retail 도메인에서 ICL을 통해 기존 foundation model 대비 큰 성능 향상을 보였습니다.</li><li>배치 축 기반 group attention과 합성 다변량 데이터 학습으로 변수 수 증가에 선형적인 메모리 확장성과 높은 추론 효율을 갖춥니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 수치형과 범주형 공변량만 지원하며 텍스트 등 multimodal 입력은 다루지 못합니다.</li><li>저자 보고: 공변량이 없는 다변량 과제에서는 ICL 적용에 따른 성능 향상이 단변량 추론 대비 제한적이었습니다.</li><li>저자 보고: GIFT-Eval 평가 시 테스트 구간은 제외했으나 일부 데이터셋의 학습 구간이 사전학습 코퍼스와 겹칩니다.</li><li>해석: 다변량·공변량 학습을 전적으로 합성 데이터에 의존하고 벤치마크 비교에서 task-specific 딥러닝 모델이 제외되었습니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">파운데이션 모델</span></div><div class="f"><span class="lbl">데이터셋</span><span>평가에는 fev-bench, GIFT-Eval, Chronos Benchmark II와 energy·retail 도메인 사례를 사용했으며, 사전학습에는 Chronos·GIFT-Eval의 실제 단변량 코퍼스와 TSI, TCM, multivariatizer 기반 합성 데이터를 활용했습니다.</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">TiRex</span><span class="cmp">TimesFM-2.5</span><span class="cmp">Toto-1.0</span><span class="cmp">Moirai-2.0</span><span class="cmp">TabPFN-TS</span><span class="cmp">COSMIC</span><span class="cmp">Sundial</span><span class="cmp">Chronos-Bolt</span><span class="cmp">AutoARIMA</span><span class="cmp">AutoETS</span><span class="cmp">AutoTheta</span><span class="cmp">Stat. Ensemble</span><span class="cmp">SeasonalNaive</span><span class="cmp">Naive</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2502.00816" data-group="Foundation model">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2502.00816" target="_blank" rel="noopener">Sundial: A Family of Highly Capable Time Series Foundation Models</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2502.00816</span> · 2025-02-02 · <a href="https://arxiv.org/abs/2502.00816" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">Sundial은 이산 토큰화나 사전 분포 가정 없이 flow-matching 기반 TimeFlow Loss로 연속 시계열을 직접 학습하는 생성형 시계열 파운데이션 모델 계열이다. 대규모 TimeBench로 사전학습되어 TSLib, GIFT-Eval, FEV 등 다양한 벤치마크에서 빠른 속도로 우수한 zero-shot 점·확률 예측 성능을 달성한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>연속 시계열 패치 토큰화와 flow-matching 기반 매개변수화 손실 함수 TimeFlow Loss를 결합해 mode collapse를 완화하고 사전 분포 제약 없는 확률적 예측을 구현했다. 또한 RoPE, Pre-LN, FlashAttention, KV Cache, multi-patch 예측을 적용한 decoder-only Transformer와 대규모 TimeBench 코퍼스를 통해 모델·데이터 확장성과 빠른 zero-shot 추론을 입증했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>이산 토큰화나 사전 분포 가정 없이 TimeFlow Loss로 연속 시계열의 다음 패치 분포를 직접 학습한다.</li><li>공유 lookback 표현과 multi-patch 예측, KV Cache를 활용해 빠르게 다중 확률 예측을 생성한다.</li><li>모델과 데이터 확장에 따른 성능 향상과 함께 TSLib, GIFT-Eval, FEV에서 우수한 zero-shot 성능을 보였다.</li><li>재학습 없이 추론 시 샘플 수와 flow-matching 스텝 수를 조절하는 test-time calibration을 지원한다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 단변량 사전학습 구조로 인해 변수 간 상관관계나 공변량 정보를 명시적으로 활용하지 못한다.</li><li>저자 보고: 중·저주파 위주 데이터로 초고주파 성능이 보장되지 않으며 hallucination과 다단계 자기회귀 과평활 한계가 남는다.</li><li>해석: TimeBench에서 기상 데이터 비중이 크게 편중되어 있고, 단기·장기 벤치마크에 따라 예측 길이 설정이 다른 모델을 별도로 학습했다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">파운데이션 모델</span></div><div class="f"><span class="lbl">데이터셋</span><span>사전학습에 TimeBench를 구축해 사용했으며, 평가에는 Time-Series-Library (TSLib: ETTm1, ETTm2, ETTh1, ETTh2, ECL, Weather), GIFT-Eval, FEV 벤치마크를 사용함.</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Time-MoE</span><span class="cmp">Timer-XL</span><span class="cmp">Moirai</span><span class="cmp">Chronos</span><span class="cmp">TimesFM</span><span class="cmp">TabPFN</span><span class="cmp">PatchTST</span><span class="cmp">iTransformer</span><span class="cmp">N-BEATS</span><span class="cmp">TiDE</span><span class="cmp">DeepAR</span><span class="cmp">Auto ARIMA</span><span class="cmp">Auto Theta</span></span></div></details>
       </div>
     </article>
   </section>
@@ -217,23 +239,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-26 수집 · 46편)</summary>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2510.15821" target="_blank" rel="noopener">Chronos-2: From Univariate to Universal Forecasting</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2510.15821</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Pretrained time series models have enabled inference-only forecasting systems that produce accurate predictions without task-specific training. However, existing approaches largely focus on univariate forecasting, limiti…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2502.00816" target="_blank" rel="noopener">Sundial: A Family of Highly Capable Time Series Foundation Models</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2502.00816</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — We introduce Sundial, a family of native, flexible, and scalable time series foundation models. To predict the next-patch&#x27;s distribution, we propose a TimeFlow Loss based on flow-matching, which facilitates native pre-tr…</p></div>
-    </article>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-26 수집 · 44편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2407.07874" target="_blank" rel="noopener">Toto: Time Series Optimized Transformer for Observability</a></h3>
@@ -612,7 +618,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-26 02:53 · WM_surveybot</footer>
+<footer>built 2026-12-26 06:20 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');
