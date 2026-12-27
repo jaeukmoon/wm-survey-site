@@ -151,8 +151,8 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum muted health">상태 · 마지막 카드 작성 <b>2026-12-27</b> · 마지막 실행 2026-12-27 00:05 UTC · 대기 224편</p>
-  <h2 class="date">🆕 2026-12-27 추가 · 9편</h2>
+  <p class="sum muted health">상태 · 마지막 카드 작성 <b>2026-12-27</b> · 마지막 실행 2026-12-27 06:05 UTC · 대기 218편 · 마지막 실패 종류 schema</p>
+  <h2 class="date">🆕 2026-12-27 추가 · 14편</h2>
   <ul class="dd-list">
     <li><a href="topic_agentic-robotics.html#p-2612.40608">Auriga-Atom: Hierarchical Composition of Deliberative Planners and Action Models for Bimanual Manipulation</a><div class="sum">동결된 System 2 VLM 플래너와 System 1 양팔 행동 모델을 가중치 비결합 인터페이스로 통합해 정밀 조작과 접촉 제어를 분담하는 계층적 제어 아키텍처 Auriga-Atom을 제안한다. 구조화된 계층 지시, 신뢰도 게이팅 및 시각 감독, 닫힌 형식의 궤적 보정을 결합해 순수 플래너와 외부 행동 모델 대비 과제 완료율과 토큰 효율을 동시에 개선했다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.40577">Coding Agents as Task Compilers: From Specifications to State-Centric Visual Control Specialists</a><div class="sum">코딩 에이전트를 온라인 제어기로 매 스텝 호출하는 대신, 개발 단계에서 작업 명세를 독립 실행 가능한 시각 제어 프로그램으로 컴파일하는 task compilation 패러다임을 제안합니다. State-Centric Task Compilation(SCTC)은 시각 인코더 E, 상태·메모리 모듈 Z, 제어 정책 P를 명시적 상태 인터페이스로 분리해 저비용·저지연 로컬 실행과 부분 재컴파일을 지원합니다.</div></li>
@@ -161,8 +161,13 @@ article.dd{padding:22px 18px}
     <li><a href="topic_agentic-robotics.html#p-2612.40330">STARS*: Staged Agentic Robotic Disassembly System with a Self-Improving Frontier Model</a><div class="sum">STARS*는 시뮬레이션이나 가중치 업데이트 없이 실제 로봇의 데스크톱 마더보드 분해에 프론티어 모델(GPT-6.2 Astra)의 recursive self-improvement(RSI)를 적용한 단계적 에이전트 시스템이다. 단일 소스 보드에서 측정된 pose error로 노트와 코드 루틴 라이브러리(CALIPER)를 스스로 작성·수정하고 Claude Fable 5.2의 감사 후 동결해, 미학습 보드에서도 정밀한 접근과 코드 기반 스킬 실행을 수행한다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.39739">The Harness: One Agent Harness for Anything that Acts</a><div class="sum">The Harness는 코딩 에이전트가 분석적·학습 스킬을 조합하는 프로그램과 반응형 가드·제어기를 작성하고, 고정 안전 실드 위에서 이를 실행하게 하는 범용 에이전트 하네스 플랫폼이다. 단일 설정 인터페이스로 언어 모델, 학습 정책, 로봇·데스크톱·게임 구현체를 교체할 수 있으며, RoboDojo, OSWorld, Minecraft 전반에서 기존 단일 정책이나 언어 모델 단독 제어의 한계를 보완한다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.39195">OpenXNav: A Generalist Physical Agent for Any Open-World Navigation</a><div class="sum">OpenXNav는 사전 학습된 멀티모달 파운데이션 모델에 최소한의 agent harness를 결합해 사전 정의된 태스크 분류나 하위 작업 분해 없이 오픈월드 주행을 수행하는 범용 물리 에이전트이다. 파노라마 시점과 로봇 자세의 누적 컨텍스트, 디지털 지도 도구, 픽셀 목표 기반 물리 인터페이스를 통해 추가 학습 없이 실내외 복합 환경에서 장거리 자율 주행을 달성한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.39037">Selection, Not Compression: Adaptive Context Management for Embodied Agents in Long-Horizon Manipulation</a><div class="sum">SKIM은 frozen 상태의 embodied agent를 위해 전체 이력을 압축하는 대신 과제에 핵심적인 기록만 골라 compact decision state를 구성하는 context 관리 프레임워크다. 시각 관측, 텍스트 계획, 행동 피드백, 경험 메모리를 모달리티별로 점수화해 선택하고 KV cache 재사용이 가능한 prefix 배치를 사용한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.33033">EndoNav-RSI: Decision-Level Attribution of Autonomy in Self-Improving Robotic Endoscopy</a><div class="sum">EndoNav-RSI는 코딩 에이전트(OpenAI Codex)가 물리 시험 피드백을 바탕으로 내시경 로봇의 policy와 실행 runtime을 인간 감독 하에 반복 개선(RSI)하는 프레임워크다. 또한 Decision Attribution Harness(DAH)와 fixed-weight replay를 통해 재시도·이탈·제어권 이양(handover)의 실제 트리거가 학습 점수인지 timeout 규칙인지 결정 단위로 규명한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.32974">Free-RUA: Training-Free Robotic Manipulation via Action-Conditioned 3D Grounding</a><div class="sum">Free-RUA는 추가 학습 없이 frozen VLM의 2D 시각 정보를 action-conditioned 3D grounding으로 연결해 로봇 조작을 수행하는 training-free robot-use agent이다. 의도한 동작과 대상 기하학에 따라 관측 전략을 선택하고, 표면 깊이에 기하학적 오프셋과 실행 피드백을 결합해 3D waypoint를 계산한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.32891">InfiniRUA: Asynchronous Context Compaction for Continuous Robot Use</a><div class="sum">InfiniRUA는 연속적인 robot-use agent (RUA) 운용에서 현재 작업의 작업 기억과 완료된 작업 이력을 분리해, 다음 작업을 수행하는 동안 이전 이력을 백그라운드에서 비동기 요약하는 런타임입니다. 로컬 이력과 전체 프롬프트의 토큰 증가율을 함께 예측하는 제어기를 통해 컨텍스트 예산을 지키면서 요약 시점과 길이를 조절합니다.</div></li>
     <li><a href="topic_time-series-forecasting.html#p-2407.07874">Toto: Time Series Optimized Transformer for Observability</a><div class="sum">Datadog이 제안한 Toto는 observability 메트릭과 다중 도메인 시계열 데이터로 대규모 사전학습된 decoder-only 시계열 foundation 모델입니다. Proportional Factorized Space-Time Attention과 Student-T mixture model 헤드를 결합해 다변량 확률 예측을 수행하며, 공개 LSF 벤치마크와 observability 벤치마크 모두에서 우수한 zero-shot 성능을 보입니다.</div></li>
     <li><a href="topic_time-series-forecasting.html#p-2310.10688">A decoder-only foundation model for time-series forecasting</a><div class="sum">TimesFM은 입력 패칭과 더 긴 출력 패치를 결합한 decoder-only Transformer 기반 시계열 파운데이션 모델이다. 실제 웹 데이터와 합성 시계열 코퍼스로 사전학습되어 별도 재학습 없이도 다양한 도메인과 시간 단위, 예측 길이에서 지도학습 모델에 근접한 zero-shot 예측 성능을 보인다.</div></li>
+    <li><a href="topic_time-series-forecasting.html#p-2612.40413">CPformer: A Multi-Scale Cross-Patch Transformer for Time Series Forecasting</a><div class="sum">CPformer는 여러 patch 길이를 하나의 Transformer encoder에서 함께 처리하는 multi-scale 시계열 예측 모델이다. 시간적으로 겹치는 patch끼리만 scale을 넘어 attention하도록 제한하는 Cross-Patch Attention을 제안한다.</div></li>
   </ul>
   <h2 class="date">🆕 2026-12-26 추가 · 17편</h2>
   <ul class="dd-list">
@@ -208,8 +213,8 @@ article.dd{padding:22px 18px}
   </ul>
   <h2 class="date">🔎 수집 중인 주제</h2>
   <ul class="dd-list">
-    <li><a href="topic_agentic-robotics.html"><b>Agentic Robotics</b></a> <span class="muted">· 카드 156장 · 최신 2026-12-24 · 대기 182편 · 주제 요약 2026-12-26</span><div class="src">LLM·VLM·코딩 에이전트가 하네스로 로봇을 제어하는 연구 — 직접 명령, 코드, 스킬/도구, 정책 감독, 기억·자기개선, 벤치마크</div></li>
-    <li><a href="topic_time-series-forecasting.html"><b>시계열 예측</b></a> <span class="muted">· 카드 10장 · 최신 2026-07-09 · 대기 42편 · 주제 요약 2026-12-25</span><div class="src">시계열 foundation model · LLM/에이전트 예측 · 확률 예측 · 예측 모델의 강화학습·후학습 · 벤치마크</div></li>
+    <li><a href="topic_agentic-robotics.html"><b>Agentic Robotics</b></a> <span class="muted">· 카드 160장 · 최신 2026-12-24 · 대기 177편 · 주제 요약 2026-12-26</span><div class="src">LLM·VLM·코딩 에이전트가 하네스로 로봇을 제어하는 연구 — 직접 명령, 코드, 스킬/도구, 정책 감독, 기억·자기개선, 벤치마크</div></li>
+    <li><a href="topic_time-series-forecasting.html"><b>시계열 예측</b></a> <span class="muted">· 카드 11장 · 최신 2026-12-24 · 대기 41편 · 주제 요약 2026-12-25</span><div class="src">시계열 foundation model · LLM/에이전트 예측 · 확률 예측 · 예측 모델의 강화학습·후학습 · 벤치마크</div></li>
   </ul>
   <h2 class="date">🗄 레거시 (수집 중단)</h2>
   <ul class="dd-list">
@@ -217,7 +222,7 @@ article.dd{padding:22px 18px}
   </ul>
   <p class="sum"><a class="btn primary" href="request.html">＋ 주제 추가·상태 변경 요청</a> <span class="muted">요청은 수집 PC가 몇 분 안에 처리합니다 (본인 토큰 필요).</span></p>
 </main>
-<footer>built 2026-12-27 00:19 · WM_surveybot</footer>
+<footer>built 2026-12-27 06:15 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');

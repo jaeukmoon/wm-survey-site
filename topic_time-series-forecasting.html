@@ -141,11 +141,22 @@ article.dd{padding:22px 18px}
   <div class="nav"><a class="btn ghost on" aria-current=page data-tab="cards" href="topic_time-series-forecasting.html">논문 카드</a><a class="btn ghost" data-tab="rank" href="topic_time-series-forecasting_rankings.html#rank">모델 순위</a><a class="btn ghost" data-tab="papers" href="topic_time-series-forecasting_rankings.html#papers">논문 성적</a><a class="btn ghost" data-tab="data" href="topic_time-series-forecasting_rankings.html#data">학습 데이터</a></div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_time-series-forecasting_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-25 기준 · 카드 4장 · 이후 추가 6장</span></p>
+  <p class="sum">🧭 <a href="topic_time-series-forecasting_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-25 기준 · 카드 4장 · 이후 추가 7장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">10</span></button><button class="chip" data-g="Foundation model" onclick="filterGroup(this.dataset.g,this)">Foundation model<span class="n">6</span></button><button class="chip" data-g="LLM·에이전트" onclick="filterGroup(this.dataset.g,this)">LLM·에이전트<span class="n">2</span></button><button class="chip" data-g="RL·후학습" onclick="filterGroup(this.dataset.g,this)">RL·후학습<span class="n">2</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">11</span></button><button class="chip" data-g="Foundation model" onclick="filterGroup(this.dataset.g,this)">Foundation model<span class="n">6</span></button><button class="chip" data-g="LLM·에이전트" onclick="filterGroup(this.dataset.g,this)">LLM·에이전트<span class="n">2</span></button><button class="chip" data-g="모델 구조" onclick="filterGroup(this.dataset.g,this)">모델 구조<span class="n">1</span></button><button class="chip" data-g="RL·후학습" onclick="filterGroup(this.dataset.g,this)">RL·후학습<span class="n">2</span></button></div>
   <section>
-    <h2 class="date">2026-12-27 추가 · 2편</h2>
+    <h2 class="date">2026-12-27 추가 · 3편</h2>
+    <article class="card" id="p-2612.40413" data-group="모델 구조">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.40413" target="_blank" rel="noopener">CPformer: A Multi-Scale Cross-Patch Transformer for Time Series Forecasting</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · claude-sonnet-5-5-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.40413</span> · 2026-12-24 · <a href="https://arxiv.org/abs/2612.40413" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">CPformer는 여러 patch 길이를 하나의 Transformer encoder에서 함께 처리하는 multi-scale 시계열 예측 모델이다. 시간적으로 겹치는 patch끼리만 scale을 넘어 attention하도록 제한하는 Cross-Patch Attention을 제안한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>intra-scale의 local·strided 연결과 scale 간 temporal overlap 기반 inter-scale 연결을 하나의 mask로 결합한 Cross-Patch Attention을 제안한다. 이를 단일 encoder에서 임의의 patch 길이 조합으로 처리하고 scale별 예측을 학습된 linear layer로 융합하는 CPformer를 설계했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>서로 겹치는 patch끼리만 연결하는 규칙이 간단하며 비정렬 patch 구성에도 적용된다.</li><li>9개 공개 벤치마크에서 6개 baseline과 비교해 MAE 기준으로 일관된 우위를 보인다.</li><li>ablation으로 multi-scale patching, intra-scale, inter-scale 각 구성요소의 효과를 분리해 검증했다.</li><li>attention mask의 희소성을 query-key 쌍 수 기준으로 정량적으로 분석했다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 현재 구현은 mask 적용 전에 전체 score matrix를 계산해 quadratic 비용이 그대로 남는다.</li><li>저자 보고: MSE 기준 우위는 MAE보다 일관성이 떨어지고 Traffic 등에서는 baseline이 더 낫다.</li><li>저자 보고: PatchTST와 iTransformer보다 파라미터·FLOPs·메모리를 더 사용한다.</li><li>해석: 메인 실험이 입력 길이 96으로 고정되고 baseline 대부분이 타 논문 보고치라 비교 조건이 완전히 통제되지 않았을 수 있다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">아키텍처: 데이터셋별로 학습하는 새로운 예측 모델</span></div><div class="f"><span class="lbl">데이터셋</span><span>ETTh1, ETTh2, ETTm1, ETTm2, Traffic, Electricity, Weather, Exchange, ILI (9개 공개 벤치마크)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">TimeXer</span><span class="cmp">iTransformer</span><span class="cmp">PatchTST</span><span class="cmp">Crossformer</span><span class="cmp">TimesNet</span><span class="cmp">DLinear</span></span></div></details>
+      </div>
+    </article>
     <article class="card" id="p-2407.07874" data-group="Foundation model">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2407.07874" target="_blank" rel="noopener">Toto: Time Series Optimized Transformer for Observability</a></h3>
@@ -264,7 +275,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-26 수집 · 42편)</summary>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-27 수집 · 41편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.38801" target="_blank" rel="noopener">Controlled Rate Editing in Time-Series Foundation Model Representations</a></h3>
@@ -563,14 +574,6 @@ article.dd{padding:22px 18px}
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.40413" target="_blank" rel="noopener">CPformer: A Multi-Scale Cross-Patch Transformer for Time Series Forecasting</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.40413</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Time series often exhibit short-term fluctuations, recurring patterns, and long-term trends that interact across multiple temporal scales. Although patch-based Transformers have demonstrated strong forecasting performanc…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.40401" target="_blank" rel="noopener">Fusing Zero-Shot Foundation Model Forecasts with Arrival Hazards for Serverless Keep-Alive Decisions</a></h3>
         <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
         <div class="meta"><span class="id">2612.40401</span></div>
@@ -627,7 +630,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-27 00:19 · WM_surveybot</footer>
+<footer>built 2026-12-27 06:15 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');

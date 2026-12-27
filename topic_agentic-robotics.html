@@ -151,11 +151,11 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-26 기준 · 카드 142장 · 이후 추가 14장</span></p>
+  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-26 기준 · 카드 142장 · 이후 추가 18장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">156</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">9</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">20</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">18</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">14</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">36</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">55</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">4</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">160</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">9</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">20</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">18</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">14</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">37</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">58</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">4</span></button></div>
   <section>
-    <h2 class="date">2026-12-27 추가 · 7편</h2>
+    <h2 class="date">2026-12-27 추가 · 11편</h2>
     <article class="card" id="p-2612.40608" data-group="Supervisor">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.40608" target="_blank" rel="noopener">Auriga-Atom: Hierarchical Composition of Deliberative Planners and Action Models for Bimanual Manipulation</a></h3>
@@ -231,6 +231,50 @@ article.dd{padding:22px 18px}
       </div>
       <div class="R">
         <p class="sum">OpenXNav는 사전 학습된 멀티모달 파운데이션 모델에 최소한의 agent harness를 결합해 사전 정의된 태스크 분류나 하위 작업 분해 없이 오픈월드 주행을 수행하는 범용 물리 에이전트이다. 파노라마 시점과 로봇 자세의 누적 컨텍스트, 디지털 지도 도구, 픽셀 목표 기반 물리 인터페이스를 통해 추가 학습 없이 실내외 복합 환경에서 장거리 자율 주행을 달성한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>파노라마 영상과 포즈를 결합한 멀티모달 이력, POI 및 지도 검색 도구, LiDAR 깊이 역투영으로 3D 목표를 생성하는 통합 pixel goal 인터페이스(SCAN-Planner 연동)를 단일 프레임워크로 설계했다. 또한 추론 중 주행을 지속하는 비동기 실행과 백그라운드 컨텍스트 압축을 결합해 단기 반응성과 장기 주행의 확장성을 동시에 확보했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>추가 학습이나 현장 튜닝 없이 실내외 복합 공간과 주야간·다층 환경에서 단일 아키텍처로 자율 주행을 검증했다.</li><li>과거 파노라마 이미지를 보존하는 멀티모달 컨텍스트와 pixel goal 인터페이스가 기존 대안 대비 우수함을 체계적으로 입증했다.</li><li>비동기 추론·주행과 백그라운드 컨텍스트 압축으로 추론 대기 시간을 줄이고 장거리 주행의 지연 증가를 억제했다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 조작(manipulation) 능력이 없어 엘리베이터 버튼 조작, 출입문 통과, 음식 적재 시 사람의 보조가 필요하다.</li><li>해석: 실차 주행이 외부 프론티어 모델(Codex 경유)과 디지털 지도 도구에 의존하며 추론 지연과 GPS 오차의 영향을 받는다.</li><li>해석: 시뮬레이션 비교 일부가 기출판 수치나 비공동 학습 조건에 기반하고 실세계 주행에서는 타 시스템과의 직접 비교가 없다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">에이전트 하네스·평가</span></div><div class="f"><span class="lbl">데이터셋</span><span>Habitat-GS, OpenNav-100 및 다양한 실내외 실세계 환경(wheeled quadruped 실차 주행)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">SuperNav</span><span class="cmp">SuperNav-1.5</span><span class="cmp">LightNav-0</span><span class="cmp">GPT-6.1 Terra</span><span class="cmp">GPT-6.2 sol</span><span class="cmp">GPT-6.3 Astra</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.39037" data-group="Harness/benchmark">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.39037" target="_blank" rel="noopener">Selection, Not Compression: Adaptive Context Management for Embodied Agents in Long-Horizon Manipulation</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · claude-sonnet-5-5-high</span><span class="badge rig" title="완성도(rigor) 56 · 프록시 추정">완성도 56</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.39037</span> · 2026-12-23 · <a href="https://arxiv.org/abs/2612.39037" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">SKIM은 frozen 상태의 embodied agent를 위해 전체 이력을 압축하는 대신 과제에 핵심적인 기록만 골라 compact decision state를 구성하는 context 관리 프레임워크다. 시각 관측, 텍스트 계획, 행동 피드백, 경험 메모리를 모달리티별로 점수화해 선택하고 KV cache 재사용이 가능한 prefix 배치를 사용한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>모달리티별 cumulative coverage 선택과 cache-aware prefix 레이아웃으로 구성된 training-free 코어(SKIM-Zero)를 제안한다. SAC로 학습한 경량 정책(SKIM-Adapt)이 단계별로 threshold를 조절하도록 확장한다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>Policy Orchestration, Agent-as-Policy, Code-as-Policy 세 패러다임에 모두 적용되는 agent 비의존적 구조다.</li><li>Sliding Window, Agent Self-Summarization, Full History와의 통제 비교와 modality/cache ablation을 제공한다.</li><li>시뮬레이션뿐 아니라 세 종류의 실제 로봇 플랫폼에서 토큰, latency, 성공률을 함께 검증했다.</li><li>성공한 짝(matched successes)에서만 비용을 비교하는 평가 프로토콜을 명시해 조기 실패가 효율로 보이는 것을 막았다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 평가는 고정된 과제 목표와 tabletop 플랫폼을 가정하며, 목표 변경이나 더 다양한 embodiment는 검증하지 않았다.</li><li>해석: SKIM-Adapt는 단일 LIBERO-10 과제로만 학습해 일반화 근거가 제한적이다.</li><li>해석: 일부 실제 로봇 과제는 시행 횟수가 적고 Full History 대비 비교에 의존한다.</li><li>해석: 폐쇄형 API 기반 agent와 provider-side caching에 의존해 재현성과 일반성에 제약이 있을 수 있다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">Harness: 에이전트 context 관리 레이어</span></div><div class="f"><span class="lbl">데이터셋</span><span>LIBERO-PRO(Object, Spatial, Goal, LIBERO-10), RoboCasa365(Atomic, Composite-seen), 실제 로봇(Dual-Franka, YAM, AGIBOT G2)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Full History</span><span class="cmp">Sliding Window</span><span class="cmp">Agent Self-Summarization</span><span class="cmp">SKIM-Zero</span><span class="cmp">SKIM-Adapt</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.33033" data-group="Self-improvement">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.33033" target="_blank" rel="noopener">EndoNav-RSI: Decision-Level Attribution of Autonomy in Self-Improving Robotic Endoscopy</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 52 · 프록시 추정">완성도 52</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.33033</span> · 2026-12-20 · <a href="https://arxiv.org/abs/2612.33033" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">EndoNav-RSI는 코딩 에이전트(OpenAI Codex)가 물리 시험 피드백을 바탕으로 내시경 로봇의 policy와 실행 runtime을 인간 감독 하에 반복 개선(RSI)하는 프레임워크다. 또한 Decision Attribution Harness(DAH)와 fixed-weight replay를 통해 재시도·이탈·제어권 이양(handover)의 실제 트리거가 학습 점수인지 timeout 규칙인지 결정 단위로 규명한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>Decision Attribution Harness(DAH)와 fixed-weight counterfactual rule replay를 결합해 물리 내시경 시험에서 continuation·retry·handover의 실제 트리거와 수정 규칙의 적합성을 분리 분석했다. 이를 통해 통과 불가 협착에서의 적절한 제어권 이양이 학습 점수가 아닌 runtime timeout에 의해 발생했으며, 단순 과제 성공률만으로는 자율 이양 학습 여부를 판별할 수 없음을 실증했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>내시경 영상·모터 명령·정책 점수·전자기 추적·조작자 평가를 동기화해 결정별 트리거를 정밀하게 추적한다.</li><li>Fixed-weight counterfactual replay로 정책 가중치를 고정한 채 수정된 runtime 규칙의 영향을 분리 분석한다.</li><li>단순 과제 성공률만으로는 드러나지 않는 timeout 의존 이양과 통과 후 중단 시점의 모호성을 실물 시험으로 규명했다.</li><li>시연 수집 로봇과 별도의 평가 로봇을 분리해 실물 위·식도 팬텀에서 반복 배포 과정을 체계적으로 검증했다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 조건별 표본이 작고 비무작위 분리 세션으로 진행되어 코딩 에이전트·정책·runtime의 인과 효과를 분리할 수 없다.</li><li>저자 보고: 단일 조작자가 조건 배정·통과 판정·비상 정지를 모두 수행했으며 독립 맹검 평가와 통과 시각 기준이 부재하다.</li><li>저자 보고: 단일 평가 로봇과 실리콘 팬텀 환경에 한정되어 새로운 형상·장비 및 실제 임상 환경으로의 일반화가 미검증이다.</li><li>해석: 최종 RSI-v8의 통과 불가 협착 이양이 모두 timeout에 의존했고, 동일 가중치 RSI-v7 대비 성능 향상 원인도 미해명이다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">자기개선</span></div><div class="f"><span class="lbl">데이터셋</span><span>자체 구축한 원격조종 내시경 시연 데이터셋(장·위 경로의 정상 주행 및 협착 통과 성공·실패 궤적) 및 실물 위·식도 팬텀(normal lumen, passable narrowing, impassable narrowing) 물리 평가</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">EndoNav-RSI (RSI-v8)</span><span class="cmp">RSI-v7</span><span class="cmp">EndoNav-IL (IL-v8)</span><span class="cmp">RSI-v3</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.32974" data-group="Harness/benchmark">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.32974" target="_blank" rel="noopener">Free-RUA: Training-Free Robotic Manipulation via Action-Conditioned 3D Grounding</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.32974</span> · 2026-12-20 · <a href="https://arxiv.org/abs/2612.32974" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">Free-RUA는 추가 학습 없이 frozen VLM의 2D 시각 정보를 action-conditioned 3D grounding으로 연결해 로봇 조작을 수행하는 training-free robot-use agent이다. 의도한 동작과 대상 기하학에 따라 관측 전략을 선택하고, 표면 깊이에 기하학적 오프셋과 실행 피드백을 결합해 3D waypoint를 계산한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>frozen VLM의 동작·대상·기하학 예측을 바탕으로 손목 카메라 검증, 영역 확대 미세 점 선택, 직접 깊이 샘플링을 분기하는 선택적 지각 정책을 제안했다. 또한 표면 점을 동작·목적지 기하학에 맞는 3D gripper waypoint로 변환하고 실행 피드백 기반 재시도 및 접촉점 최적화를 통합해 post-training 없이도 효율적인 조작 루프를 구현했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>추가 학습이나 시연 데이터 없이 Qwen3.8-27B와 InternVL3.5-14B에 바로 적용된다.</li><li>선택적 지각과 기하학 기반 3D grounding으로 불필요한 VLM 호출과 실행 시간을 줄인다.</li><li>LIBERO-PRO 교란 환경과 가우시안 깊이 노이즈·드롭아웃 조건에서도 안정적인 일반화를 보인다.</li><li>단순 위치 오프셋 외에 손바닥 간섭 최소화 접촉 재탐색과 실행 피드백 재시도를 통합했다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 물체 크기나 외형이 변하는 교란 조건에서 파지 기하학 적응에 큰 성능 저하가 나타난다.</li><li>저자 보고: 체계적 깊이 편향과 광범위한 가림 상황, 다양한 형상·장기 작업·실제 로봇 검증은 미탐구 상태다.</li><li>해석: 기하학 범주별 고정 오프셋과 라벨 판독·물체 표현 프롬프트 등 규칙 기반 설계 비중이 커 도메인 확장에 제약이 있다.</li><li>해석: 시뮬레이션의 보정된 외부·손목 RGB-D 카메라와 Franka Panda 단일 컨트롤러에 의존해 타 로봇 이식성이 불확실하다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">로봇 정책용 하네스·벤치마크·평가</span></div><div class="f"><span class="lbl">데이터셋</span><span>LIBERO (Spatial, Object, Long) 및 LIBERO-PRO Object 시뮬레이션 벤치마크 (Franka Panda)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Fast-RUA</span><span class="cmp">PEAR</span><span class="cmp">PyRUA-Coder 1.0</span><span class="cmp">SoM</span><span class="cmp">MOKA</span><span class="cmp">PIVOT</span><span class="cmp">ZoomClick</span><span class="cmp">ReKep</span><span class="cmp">CaP</span><span class="cmp">VIA</span><span class="cmp">OpenRUA</span><span class="cmp">Robo-Harness K1</span><span class="cmp">Show-Harness-ZS</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.32891" data-group="Harness/benchmark">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.32891" target="_blank" rel="noopener">InfiniRUA: Asynchronous Context Compaction for Continuous Robot Use</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.32891</span> · 2026-12-20 · <a href="https://arxiv.org/abs/2612.32891" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">InfiniRUA는 연속적인 robot-use agent (RUA) 운용에서 현재 작업의 작업 기억과 완료된 작업 이력을 분리해, 다음 작업을 수행하는 동안 이전 이력을 백그라운드에서 비동기 요약하는 런타임입니다. 로컬 이력과 전체 프롬프트의 토큰 증가율을 함께 예측하는 제어기를 통해 컨텍스트 예산을 지키면서 요약 시점과 길이를 조절합니다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>고정된 PEAR 기반 멀티모달 정책(Qwen3.8-27B-PEAR-Fast)을 그대로 유지한 채, 작업 내 턴 폴딩(TurboRUA)과 완료 작업 대상 APEC 스냅샷 비동기 압축, 그리고 로컬–글로벌 압력 제어기를 결합한 계층적 컨텍스트 관리 런타임을 제안합니다. 또한 LIBERO 연속 세션 평가와 CEPGD 교차 에피소드 목표 의존성 테스트를 통해 레이아웃과 스케줄링의 상호작용 및 요약 기반 기억의 출처 오류 문제를 실증적으로 규명합니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>작업 경계로 이력을 분리해 계층적 압축이 평면 압축 대비 동일 작업 성공률과 성공당 논리 토큰 효율을 높였습니다.</li><li>현재 작업 이미지를 건드리지 않고 완료된 텍스트 기록만 비동기 요약해 예산 초과 없이 장시간 연속 세션을 완주했습니다.</li><li>CEPGD 진단으로 물리적 성공만으로는 가려지는 오래된 지시 인용 및 요약 누락 문제를 분리해 드러냈습니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 설정당 단회 실행이고 시뮬레이터가 추론 중 정지·리셋되어 반복 변동성과 실시간 안전성이 미검증입니다.</li><li>저자 보고: 장기 세션에 보조 회상 프롬프트가 포함됐고 캐시 히트율이나 실제 GPU 절감량은 측정하지 않았습니다.</li><li>저자 보고: InfiniRUA가 Flat APEC보다 시간당 완료 작업 수(goodput)가 낮았고 CEPGD에서 최신 목표를 요약 누락했습니다.</li><li>해석: 단일 고정 백본과 시뮬레이션 탁상 작업에만 평가돼 다양한 VLM 정책이나 실물 로봇 환경으로의 일반화가 불명확합니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">하네스·런타임 및 평가</span></div><div class="f"><span class="lbl">데이터셋</span><span>LIBERO (Long, Goal, Object, Spatial; MuJoCo/robosuite 시뮬레이션) 및 CEPGD 교차 에피소드 목표 의존성 테스트</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">InfiniRUA</span><span class="cmp">Hier. Only</span><span class="cmp">Flat APEC</span><span class="cmp">Flat + JointCtrl</span><span class="cmp">Episode Reset</span><span class="cmp">Goal Oracle</span><span class="cmp">Qwen3.8-27B-PEAR-Fast</span></span></div></details>
       </div>
     </article>
   </section>
@@ -1916,7 +1960,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-26 수집 · 182편)</summary>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-27 수집 · 177편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.24235" target="_blank" rel="noopener">ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree</a></h3>
@@ -1996,38 +2040,6 @@ article.dd{padding:22px 18px}
         <div class="meta"><span class="id">2612.33253</span></div>
       </div>
       <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Most vision-language-action (VLA) models rely solely on the current observation, failing to capture the non-Markovian nature of long-horizon tasks where identical instructions and current observations demand different ac…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.33100" target="_blank" rel="noopener">ScenePress: Fast, Low-Cost, Simulation-Ready Indoor Worlds from Lightweight LLMs</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.33100</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Robot policies need varied indoor worlds for training and unfamiliar layouts for testing. For a kitchen retrieval task, each new layout must still have doors that open and shelves that hold graspable objects. The cost an…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.33033" target="_blank" rel="noopener">EndoNav-RSI: Decision-Level Attribution of Autonomy in Self-Improving Robotic Endoscopy</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.33033</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — A robotic endoscope can return control to the operator when learned scores meet the stopping criteria or when a timer expires. Both handovers can earn the same task score. We present EndoNav-RSI, a framework for human-su…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.32974" target="_blank" rel="noopener">Free-RUA: Training-Free Robotic Manipulation via Action-Conditioned 3D Grounding</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.32974</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Vision-language models (VLMs) excel at 2D visual grounding, yet locating an object in an image does not tell a robot where to position its gripper in 3D. Existing approaches often incur substantial post-training costs or…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.32891" target="_blank" rel="noopener">InfiniRUA: Asynchronous Context Compaction for Continuous Robot Use</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.32891</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — As a robot-use agent (RUA) moves between tasks, new observations and earlier instructions compete for space in its context window. Waiting for a summary can delay the next action. We present InfiniRUA, a runtime that sep…</p></div>
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
@@ -3359,14 +3371,6 @@ article.dd{padding:22px 18px}
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.39037" target="_blank" rel="noopener">Selection, Not Compression: Adaptive Context Management for Embodied Agents in Long-Horizon Manipulation</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.39037</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Embodied agents powered by foundation models have become a mainstream paradigm for generalizable robotic manipulation. However, long-horizon manipulation accumulates redundant multimodal context, causing prohibitive toke…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.38929" target="_blank" rel="noopener">RoboWeave: A Probabilistic Neural Skill Graph for Continual Decoupled Manipulation</a></h3>
         <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
         <div class="meta"><span class="id">2612.38929</span></div>
@@ -3399,7 +3403,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-27 00:19 · WM_surveybot</footer>
+<footer>built 2026-12-27 06:15 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');
