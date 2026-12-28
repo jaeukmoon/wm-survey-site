@@ -151,14 +151,24 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum muted health">상태 · 마지막 카드 작성 <b>2026-12-28</b> · 마지막 실행 2026-12-28 00:05 UTC · 대기 213편 · 마지막 실패 종류 source</p>
-  <h2 class="date">🆕 2026-12-28 추가 · 5편</h2>
+  <p class="sum muted health">상태 · 마지막 카드 작성 <b>2026-12-28</b> · 마지막 실행 2026-12-28 06:05 UTC · 대기 201편</p>
+  <h2 class="date">🆕 2026-12-28 추가 · 15편</h2>
   <ul class="dd-list">
     <li><a href="topic_agentic-robotics.html#p-2612.32773">NeSyKC: Neurosymbolic Knowledge Compilation For Lifelong Learning Embodied Agents</a><div class="sum">NeSyKC는 LM 기반 embodied agent가 경험에서 심볼릭 규칙(declarative knowledge)을 만들고 이를 neural adapter(procedural knowledge)로 컴파일하는 lifelong learning 프레임워크이다. 시뮬레이션 벤치마크와 실제 로봇 두 대에서 배포 후에도 규칙을 수정하며 계속 학습함을 보인다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.32395">EvoDex: Unlocking Complex Dexterous Manipulation with Self-Evolving Agents</a><div class="sum">EvoDex는 MLLM 기반 코딩 에이전트가 접촉 추론과 물리 상상(rollout)으로 다지(dexterous) 조작 프로그램을 생성·개선하는 self-evolving 에이전트 프레임워크이다. 자기 진단한 능력 공백을 targeted practice로 메우며 skill과 physical knowledge를 누적한다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.31692">FLaME: Grounding Large Language Models for Embodied Reasoning of Spatial Processes</a><div class="sum">FLaME는 scene graph와 Gaussian Process 기반 공간장 믿음을 통합한 계층적 공간 메모리와 반사실적 전이 모델을 LLM에 접지해 연속 공간 프로세스를 추론하는 체화 로봇 프레임워크다. LLM이 불확실성을 줄일 영역을 선택해 로봇의 능동 센싱과 질의응답을 폐루프로 수행하며, FLaME-Sim 시뮬레이션과 실제 TurtleBot2e 실내 WiFi 환경에서 검증되었다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.31359">Mimic-Free Humanoid Loco-Manipulation via Agentic Reset Synthesis</a><div class="sum">ResetBot은 task-specific motion reference 없이 coding agent가 하중 지지 접촉을 유지하는 forceful reset을 합성·검증하여 humanoid loco-manipulation 정책을 학습하는 프레임워크입니다. 합성된 초기 상태에서 frozen BFM을 balance prior로 삼아 Cartesian space에서 goal-conditioned RL을 수행해 단일 공유 보상으로 다양한 전신 전략을 학습합니다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.31345">AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning</a><div class="sum">AuroRUA는 상호보완적 도구 하네스와 반성 기반 자가학습(ReF2T)을 결합해 오픈소스 VLM을 로봇 조작 에이전트로 학습하는 프레임워크입니다. 시뮬레이션 실패 궤적의 근본 오류 시점을 감사 에이전트가 진단하고 반성 가이드를 제공해 재탐색함으로써, 별도 실환경 학습 없이도 새로운 로봇과 양팔 작업으로 일반화합니다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.31228">Refusal Does Not Reliably Generalize When Models Are Embodied</a><div class="sum">프런티어 멀티모달 LM이 실제 양팔 로봇을 폐루프로 제어할 때 위험한 지시를 안정적으로 거부하는지 대규모로 평가한 연구다. 텍스트 지시나 안전 판단 모드에 비해 EEF 포즈 직접 제어 시 거부율이 크게 떨어지며, 단순 블러나 조악한 이미지 조작만으로도 안전 거부 행동이 쉽게 무너짐을 보였다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.31068">From Episodic to Continual Robot-Use Agents for Long-Horizon Mobile Manipulation</a><div class="sum">기존 턴 기반 robot-use agent(RUA)의 단절 문제를 해결하기 위해, 모델과 로봇 실행기를 바꾸지 않고도 지속적 상호작용과 경험 재사용을 지원하는 Continual RUA 패러다임과 영속적 agent-robot runtime을 제안한다. 공유 BEV 공간 접근, 비동기 능동 조율, 조작 이력 연계 증거 기반 메모리를 결합해 순차 이동 조작과 세션 리셋 환경, 평생 내비게이션에서 완료율과 실행 효율을 함께 높였다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.30834">ManiCycle: Closing the Loop on Policy Self-Improvement with Weight Editing</a><div class="sum">ManiCycle은 초기 태스크와 워크스테이션 설정 이후 코딩 에이전트가 시연 수집, ACT 정책 학습, 배포 실패 진단과 정책 개선까지 무인으로 반복 수행하는 조작 학습 시스템이다. 에이전트는 실행 로그를 바탕으로 DAgger 방식의 표적 시연 미세조정과 weight-space programming(WSP) 기반 직접 가중치 편집 중 적합한 업데이트를 선택해 폐루프 평가로 검증한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.30655">AeroDive: Skydive as a Zero-Shot Pilot for Aerial Vision-Language Navigation</a><div class="sum">AeroDive는 computer-use agent인 Skydive를 별도 학습 없이 AirSim 드론의 제로샷 robot-use agent 조종사로 활용하는 항공 비전-언어 항법 프레임워크다. 언어 지시와 다중 시점 RGB 영상, 비행 이력을 결합해 단거리 경로 생성, 깊이 기반 하강 지점 선택, 근접 호버링 후 정지 여부를 결정한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.30328">Robot Design-and-Use Agent: Towards Autonomous Embodied Morphology-Control Co-Design for Modular Manipulators</a><div class="sum">모듈형 매니퓰레이터의 형태(morphology), 장착 위치, 제어 정책을 코드 공간에서 함께 최적화하는 Robot Design-and-Use Agent(RDUA)와 벤치마크 RDUA-Bench를 제안한 논문입니다. 시뮬레이션 기반 반복 탐색을 통해 코딩 에이전트가 작업 환경에 맞는 로봇 구조와 실행 가능한 제어 정책을 공동 설계할 수 있음을 보였습니다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.30258">Code as Policies via Geometry-Conditioned Evolution</a><div class="sum">LOGIC은 기하학적 가설 분기와 예측 계획 기반 파라미터 식별을 통해, 사전 정의된 스킬 API 없이 6-DoF 엔드이펙터 제어 코드를 합성하는 LLM 프레임워크입니다. 환경 롤아웃으로 파라미터를 병렬 최적화하고 실패 시각 피드백으로 가설과 제어 로직을 반복 진화시켜 희소 관측 및 RGB-D 지각 환경에서 안정적인 조작 정책을 도출합니다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.30179">CyberStudio: From GPU to PPU -- A Software and Infrastructure Architecture for Physical Intelligence</a><div class="sum">CyberStudio는 Human·Virtual·Robotic PPU를 단일 워크로드 계약으로 통합하고, CyberPhysics 측정 계층과 다중 에이전트 CyberAgent를 결합한 피지컬 AI 인프라 아키텍처다. 이를 통해 촉각 기반 4D 디지털 트윈 구축, 반사실적 실패 진단, 샌드박스 도구 합성 및 경험 메모리 기반의 폐루프 자기 개선 워크플로우를 제안한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.30173">AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles</a><div class="sum">AstraBrain-Agent는 사람이 오가는 개방 공간에서 로봇이 실시간 대화와 장기 상시 역할을 동시에 수행하도록 설계된 이중 속도 런타임 하네스입니다. System 1의 즉각적 상호작용·안전 정지와 System 2의 비동기 추론을 격리하고, bounded event-sourced memory와 취소 가능한 output lease로 지연 및 구식 결정 실행을 방지합니다.</div></li>
+    <li><a href="topic_time-series-forecasting.html#p-2612.39630">Finding the Zeitgeist in Time Series Foundation Models</a><div class="sum">TSFM 내부 표현에 sparse autoencoder(SAE)를 대규모로 적용해 잠재 특징을 자동 해석하는 비지도 프레임워크 Zeitgeist를 제안한다. 9개 TSFM의 내부 구조를 다섯 가지 축의 아틀라스로 체계화하고, 발견된 희소 특징으로 가중치 수정 없이 예측을 조향할 수 있음을 보였다.</div></li>
+    <li><a href="topic_time-series-forecasting.html#p-2612.39054">SPS: Sufficient Patch Selection for Information-Preserving Time Series Forecasting</a><div class="sum">시계열 예측의 패칭을 후보 생성과 후보 선택의 두 단계로 재정식화하고, 스펙트럼 기반 다중 스케일 후보에서 예측 정보를 보존하는 핵심 패치만 선별하는 plug-in 모듈 SPS를 제안한다. 전체 입력 기반 teacher 예측 분포와의 KL 발산을 줄이는 학습 목표와 정보 보존 지표 IPS를 함께 도입해, 더 적은 패치로도 높은 예측 정확도를 달성한다.</div></li>
   </ul>
   <h2 class="date">🆕 2026-12-27 추가 · 14편</h2>
   <ul class="dd-list">
@@ -199,8 +209,8 @@ article.dd{padding:22px 18px}
   </ul>
   <h2 class="date">🔎 수집 중인 주제</h2>
   <ul class="dd-list">
-    <li><a href="topic_agentic-robotics.html"><b>Agentic Robotics</b></a> <span class="muted">· 카드 165장 · 최신 2026-12-24 · 대기 172편 · 주제 요약 2026-12-26</span><div class="src">LLM·VLM·코딩 에이전트가 하네스로 로봇을 제어하는 연구 — 직접 명령, 코드, 스킬/도구, 정책 감독, 기억·자기개선, 벤치마크</div></li>
-    <li><a href="topic_time-series-forecasting.html"><b>시계열 예측</b></a> <span class="muted">· 카드 11장 · 최신 2026-12-24 · 대기 41편 · 주제 요약 2026-12-25</span><div class="src">시계열 foundation model · LLM/에이전트 예측 · 확률 예측 · 예측 모델의 강화학습·후학습 · 벤치마크</div></li>
+    <li><a href="topic_agentic-robotics.html"><b>Agentic Robotics</b></a> <span class="muted">· 카드 173장 · 최신 2026-12-24 · 대기 162편 · 주제 요약 2026-12-26</span><div class="src">LLM·VLM·코딩 에이전트가 하네스로 로봇을 제어하는 연구 — 직접 명령, 코드, 스킬/도구, 정책 감독, 기억·자기개선, 벤치마크</div></li>
+    <li><a href="topic_time-series-forecasting.html"><b>시계열 예측</b></a> <span class="muted">· 카드 13장 · 최신 2026-12-24 · 대기 39편 · 주제 요약 2026-12-25</span><div class="src">시계열 foundation model · LLM/에이전트 예측 · 확률 예측 · 예측 모델의 강화학습·후학습 · 벤치마크</div></li>
   </ul>
   <h2 class="date">🗄 레거시 (수집 중단)</h2>
   <ul class="dd-list">
@@ -208,7 +218,7 @@ article.dd{padding:22px 18px}
   </ul>
   <p class="sum"><a class="btn primary" href="request.html">＋ 주제 추가·상태 변경 요청</a> <span class="muted">요청은 수집 PC가 몇 분 안에 처리합니다 (본인 토큰 필요).</span></p>
 </main>
-<footer>built 2026-12-28 03:08 · WM_surveybot</footer>
+<footer>built 2026-12-28 06:20 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');
