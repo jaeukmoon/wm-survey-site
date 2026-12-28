@@ -151,9 +151,67 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-26 기준 · 카드 142장 · 이후 추가 18장</span></p>
+  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-26 기준 · 카드 142장 · 이후 추가 23장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">160</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">9</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">20</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">18</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">14</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">37</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">58</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">4</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">165</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">9</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">20</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">18</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">15</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">41</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">58</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">4</span></button></div>
+  <section>
+    <h2 class="date">2026-12-28 추가 · 5편</h2>
+    <article class="card" id="p-2612.32773" data-group="Self-improvement">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.32773" target="_blank" rel="noopener">NeSyKC: Neurosymbolic Knowledge Compilation For Lifelong Learning Embodied Agents</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · claude-sonnet-5-5-high</span><span class="badge rig" title="완성도(rigor) 70 · 프록시 추정">완성도 70</span><span class="badge conf">🎓 NEURIPS</span></div>
+        <div class="meta"><span class="id">2612.32773</span> · 2026-12-20 · <a href="https://arxiv.org/abs/2612.32773" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">NeSyKC는 LM 기반 embodied agent가 경험에서 심볼릭 규칙(declarative knowledge)을 만들고 이를 neural adapter(procedural knowledge)로 컴파일하는 lifelong learning 프레임워크이다. 시뮬레이션 벤치마크와 실제 로봇 두 대에서 배포 후에도 규칙을 수정하며 계속 학습함을 보인다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>공유 심볼릭 표현을 통해 declarative rule base의 확장·검증(Neurosymbolic Generalization)과 검증된 절차의 incremental adapter 컴파일(Neurosymbolic Proceduralization)을 하나의 루프로 연결했다. 이를 통해 심볼릭 도구 기반의 숙고적 추론에서 LM 내부의 효율적 추론으로 점진적으로 전환한다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>심볼릭 검증을 통과한 규칙 갱신만 채택해 지식 수정의 신뢰성을 확보한다.</li><li>컴파일된 adapter가 심볼릭 도구 호출을 줄여 추론 효율을 높인다.</li><li>네 가지 벤치마크와 서로 다른 두 로봇에서 일관된 경향을 보인다.</li><li>한 로봇의 시연을 다른 로봇의 규칙 수정에 활용하는 지식 전이를 보여준다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 평가가 주로 단일 에이전트 설정에 한정되어 다중 에이전트 간 지식 검증·재사용은 다루지 못했다.</li><li>해석: 모든 환경을 PDDL 스타일 심볼릭 인터페이스로 표준화해야 해 비정형 환경으로의 확장성이 불확실하다.</li><li>해석: 실제 로봇 실험은 소수의 과제와 변형, 미리 정의된 primitive 집합에 한정된 소규모 검증이다.</li><li>해석: 주요 실험이 0.6B급 소형 LM 중심이라 더 큰 모델이나 VLM 기반 에이전트와의 관계는 불분명하다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">Self-improvement: 경험 기반 규칙 수정과 절차 컴파일</span></div><div class="f"><span class="lbl">데이터셋</span><span>VirtualHome(Embodied-Agent-Interface), ALFWorld, EB-Habitat(EmbodiedBench), PDDLGym(Minecraft·Rearrangement) 기반 open-ended 환경과 Franka Research 3·UR7e 실제 로봇 실험</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">RAP</span><span class="cmp">ExpeL</span><span class="cmp">A-Mem</span><span class="cmp">NeSyC</span><span class="cmp">BoT</span><span class="cmp">ReasonFlux</span><span class="cmp">NeSyPr</span><span class="cmp">Gideon (Oracle)</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.32395" data-group="Self-improvement">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.32395" target="_blank" rel="noopener">EvoDex: Unlocking Complex Dexterous Manipulation with Self-Evolving Agents</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · claude-sonnet-5-5-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.32395</span> · 2026-12-19 · <a href="https://arxiv.org/abs/2612.32395" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">EvoDex는 MLLM 기반 코딩 에이전트가 접촉 추론과 물리 상상(rollout)으로 다지(dexterous) 조작 프로그램을 생성·개선하는 self-evolving 에이전트 프레임워크이다. 자기 진단한 능력 공백을 targeted practice로 메우며 skill과 physical knowledge를 누적한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>within-task refinement(Contact-Grounded Dexterous Reasoning, Physics-Guided Action Imagination)와 across-task capability evolution을 하나의 harness로 통합했다. 검증을 통과한 업데이트만 persistent capability state에 반영한다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>접촉 기반 추론과 물리 예측 imagination을 결합해 multi-finger 조작을 프로그램 수준에서 다룬다.</li><li>held-out 인스턴스로 업데이트를 검증해 기존 능력 저하를 막는 안전장치가 있다.</li><li>저비용 백본(DeepSeek-V4.1-Flash)에서도 Base Agent 대비 개선이 나타나 harness의 효과를 보여준다.</li><li>세 벤치마크, in-hand 과제, 실제 로봇까지 폭넓게 평가했다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: HandsOn에서 lift 실패가 가장 흔해, 리프트 시점의 안정적 grasp 확보가 어렵다.</li><li>저자 보고: 향후 과제로 실제 로봇 핸드에서의 더 넓은 복잡 과제 배포를 언급해 실제 검증 범위가 제한적이다.</li><li>해석: 인간의 dexterous prior 지식을 에이전트 추론에 주입하므로 완전한 자율 발견으로 보기는 어렵다.</li><li>해석: 실제 로봇 실험이 단순한 tabletop 3개 과제에 한정되고 다수 결과는 시뮬레이션에 의존한다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">자기 개선: 스킬 발견·메모리·실패 진단</span></div><div class="f"><span class="lbl">데이터셋</span><span>DexJoCo, Bench2Dex, HandsOn 벤치마크, in-hand manipulation(drawing, pen rotation) 과제, Franka + 5지 핸드 실제 로봇 3개 과제(bowl stacking, apple placement, cube stacking)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Diffusion Policy</span><span class="cmp">ACT</span><span class="cmp">π0.5</span><span class="cmp">GR00T N1.5</span><span class="cmp">GR00T N1.7</span><span class="cmp">PyRUA-Dex</span><span class="cmp">GPT-6 Astra</span><span class="cmp">Phoenix-MWA</span><span class="cmp">GigaWorld-Policy-0.6</span><span class="cmp">WorldScape Policy 2.5-Preview</span><span class="cmp">OpenWAM</span><span class="cmp">FastWAM</span><span class="cmp">DM0.5</span><span class="cmp">LingBot-VLA</span><span class="cmp">HY-Embodied</span><span class="cmp">Motus</span><span class="cmp">Spatial Forcing</span><span class="cmp">Base Agent</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.31692" data-group="Skills/tools">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.31692" target="_blank" rel="noopener">FLaME: Grounding Large Language Models for Embodied Reasoning of Spatial Processes</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 70 · 프록시 추정">완성도 70</span><span class="badge conf">🎓 AAAI</span></div>
+        <div class="meta"><span class="id">2612.31692</span> · 2026-12-18 · <a href="https://arxiv.org/abs/2612.31692" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">FLaME는 scene graph와 Gaussian Process 기반 공간장 믿음을 통합한 계층적 공간 메모리와 반사실적 전이 모델을 LLM에 접지해 연속 공간 프로세스를 추론하는 체화 로봇 프레임워크다. LLM이 불확실성을 줄일 영역을 선택해 로봇의 능동 센싱과 질의응답을 폐루프로 수행하며, FLaME-Sim 시뮬레이션과 실제 TurtleBot2e 실내 WiFi 환경에서 검증되었다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>scene graph와 Gaussian Process 사후 분포를 다중 스케일 토큰으로 융합하는 계층적 공간 메모리와 구조적 개입에 따른 공간장 변화를 예측하는 반사실적 전이 모델을 LLM의 능동 센싱 결정 루프에 결합했다. 또한 실내 WiFi 공간장과 결정론적 Q&amp;A, 로봇 탐색 인터페이스를 제공하는 시뮬레이터 FLaME-Sim을 구축하고 실제 로봇 전이 가능성을 보였다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>계층적 공간 메모리로 구조 맥락과 연속장 분포를 함께 표현해 다중 스케일 추론을 지원한다.</li><li>반사실적 전이 모델이 구조적 개입 효과를 직접 예측해 가상 시나리오 질의 성능을 크게 높인다.</li><li>LLM이 질문 관련 영역을 골라 능동 센싱을 지시해 전역 탐욕 탐색보다 효율적으로 정보를 수집한다.</li><li>시뮬레이션만으로 학습한 모델이 추가 학습 없이 실제 TurtleBot2e 환경에서도 일관되게 작동한다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 평가가 정적 실내 WiFi RSSI에 한정되며 시공간적으로 변하는 프로세스에는 적용할 수 없다.</li><li>저자 보고: 반사실적 모델은 사전 정의된 개입 공간에 국한되며 보정된 예측 불확실성을 제공하지 않는다.</li><li>저자 보고: 실세계 검증이 단일 로봇과 단일 연구실에 머물러 다양한 건물·플랫폼 일반화가 미검증이다.</li><li>해석: 시뮬레이터 데이터 기반 미세조정과 학습된 메모리 어댑터가 필요해 상용 폐쇄형 LLM에 직접 적용하기 어렵다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">스킬 오케스트레이션</span></div><div class="f"><span class="lbl">데이터셋</span><span>실내 WiFi 공간장과 7개 추론 범주의 결정론적 Q&amp;A를 생성하는 시뮬레이터 FLaME-Sim과 TurtleBot2e 로봇 기반 실제 실내 연구실 WiFi 측정 실험 환경</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">GPT-5.5 + FP</span><span class="cmp">Opus 4.6 + FP</span><span class="cmp">FT Qwen 7B + FP</span><span class="cmp">FT Llama 70B + FP</span><span class="cmp">FT Qwen 7B + PT</span><span class="cmp">FT Llama 70B + PT</span><span class="cmp">Global greedy information gain</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.31359" data-group="Self-improvement">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.31359" target="_blank" rel="noopener">Mimic-Free Humanoid Loco-Manipulation via Agentic Reset Synthesis</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.31359</span> · 2026-12-18 · <a href="https://arxiv.org/abs/2612.31359" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">ResetBot은 task-specific motion reference 없이 coding agent가 하중 지지 접촉을 유지하는 forceful reset을 합성·검증하여 humanoid loco-manipulation 정책을 학습하는 프레임워크입니다. 합성된 초기 상태에서 frozen BFM을 balance prior로 삼아 Cartesian space에서 goal-conditioned RL을 수행해 단일 공유 보상으로 다양한 전신 전략을 학습합니다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>Coding agent가 시뮬레이션 샌드박스에서 physical state와 low-level controller의 actuator preload를 함께 복원하는 forceful reset을 반복 합성·검증해 motion reference 없이 넓은 상태 공간 커버리지를 확보했습니다. 이를 frozen ScaleBFM-M 기반 Cartesian five-link velocity 탐색 및 공유 보상 PPO·SGS 학습과 결합해 다양한 전신 전략을 학습하고 실제 Unitree G1 전이를 검증했습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>Forceful reset으로 actuator preload를 유지해 kinematic reset 대비 접촉 안정성과 학습 효율을 높였습니다.</li><li>독립적인 agentic reset 합성이 궤적 합성보다 균일한 공간 커버리지를 확보해 다양한 전신 전략을 유도합니다.</li><li>Motion reference 없이 단일 공유 보상으로 협동 운반 포함 다양한 태스크를 학습하고 Unitree G1 전이를 검증했습니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 하드웨어 하중 하에서 BFM tracker 오차 특성이 달라져 안정적인 sim-to-real 전이에 한계가 있습니다.</li><li>저자 보고: 실물 평가에서 손-상자 마찰 부족으로 파지가 미끄러져 시뮬레이션 분포 밖 상태로 실패하는 경우가 발생합니다.</li><li>해석: 실물 배포가 motion capture 기반 포즈 추정에 의존하고 box placement 외 태스크는 시뮬레이션 검증에 그칩니다.</li><li>해석: 시뮬레이션 비교가 조건당 단일 시드로 보고되었으며 대규모 병렬 시뮬레이션과 사전학습 BFM에 의존합니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">자기개선·탐색·스킬 발견</span></div><div class="f"><span class="lbl">데이터셋</span><span>시뮬레이션 humanoid loco-manipulation 태스크(box placement, shelf transfer, ladder placement, tire rolling, cooperative carry) 및 실제 Unitree G1 box placement 평가</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">MGRL</span><span class="cmp">HMI</span><span class="cmp">GPT-6.2 Astra (Codex)</span><span class="cmp">GPT-6.2 Sol (Codex)</span><span class="cmp">Claude Opus 5.5 (Claude Code)</span><span class="cmp">Kinematic Resets (ablation)</span><span class="cmp">Direct Joint Control (ablation)</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.31345" data-group="Self-improvement">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.31345" target="_blank" rel="noopener">AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.31345</span> · 2026-12-18 · <a href="https://arxiv.org/abs/2612.31345" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">AuroRUA는 상호보완적 도구 하네스와 반성 기반 자가학습(ReF2T)을 결합해 오픈소스 VLM을 로봇 조작 에이전트로 학습하는 프레임워크입니다. 시뮬레이션 실패 궤적의 근본 오류 시점을 감사 에이전트가 진단하고 반성 가이드를 제공해 재탐색함으로써, 별도 실환경 학습 없이도 새로운 로봇과 양팔 작업으로 일반화합니다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>인지·실행·보조 도구를 다중 경로로 제공하는 상호보완적 도구 하네스와, 실패 턴에서 감사 에이전트의 반성 가이드를 받아 오류 복구 궤적을 자가 학습하는 Reflective Fine-Tuning(ReF2T) 파이프라인을 제안했습니다. 단일 Franka 암 시뮬레이션 학습만으로 LIBERO-PRO와 ManiSkill3 및 미학습 AgileX Piper 단팔·양팔 실환경 작업에서 우수한 일반화와 빠른 추론을 달성했습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>실패 원인 턴에서 감사 에이전트의 반성으로 재탐색해 무작위 탐색 기반 RL·RFT보다 효율적으로 오류를 교정합니다.</li><li>상호보완적 도구셋 덕분에 학습 시 보지 못한 IK 오류나 깊이 누락, 양팔 간섭에도 대안 도구로 유연하게 복구합니다.</li><li>Franka 단일 암 시뮬레이션 학습만으로 ManiSkill3와 미학습 AgileX Piper 단팔·양팔 실환경까지 일반화됩니다.</li><li>간결한 추론과 경량 도구 호출 설계를 통해 긴 추론을 수행하는 기존 오픈소스 에이전트 대비 응답 지연을 크게 줄였습니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: ReF2T가 시뮬레이터 스냅샷 복원과 특권 상태 정보에 의존해 실환경 로봇에 직접 적용하기 어렵습니다.</li><li>저자 보고: LIBERO 기반 시뮬레이션 학습 데이터와 경량 도구 호출의 다양성이 제한되어 코드 생성 등 유연성에 한계가 있습니다.</li><li>해석: 초기 시연 수집에 GPT-6.1-Sol, 감사 에이전트 기본·학습 데이터에 GPT-6.2-Astra 등 독점 모델 의존성이 남아 있습니다.</li><li>해석: 실환경 단팔 평가는 소수 모델과만 비교했고 양팔 실험은 비교 베이스라인 없이 자체 결과만 제시했습니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">자기개선 (실패 진단·자가학습)</span></div><div class="f"><span class="lbl">데이터셋</span><span>학습: LIBERO 에셋 기반 시뮬레이션(Franka Panda 단일 암). 평가: LIBERO-PRO(Spatial·Object·Goal·Long), ManiSkill3(교차 도메인), 실환경 AgileX Piper 단팔·양팔 조작 태스크.</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">CaP-X</span><span class="cmp">RAT</span><span class="cmp">Harness VLA</span><span class="cmp">AgenticRoboRL</span><span class="cmp">SenseNova-RoboRSI</span><span class="cmp">Guava</span><span class="cmp">Neso</span><span class="cmp">PEAR</span><span class="cmp">RoMA</span><span class="cmp">Qwen3.8-27B</span><span class="cmp">GRPO</span><span class="cmp">RFT</span></span></div></details>
+      </div>
+    </article>
+  </section>
   <section>
     <h2 class="date">2026-12-27 추가 · 11편</h2>
     <article class="card" id="p-2612.40608" data-group="Supervisor">
@@ -1960,7 +2018,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-27 수집 · 177편)</summary>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-27 수집 · 172편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.24235" target="_blank" rel="noopener">ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree</a></h3>
@@ -2051,27 +2109,11 @@ article.dd{padding:22px 18px}
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.32773" target="_blank" rel="noopener">NeSyKC: Neurosymbolic Knowledge Compilation For Lifelong Learning Embodied Agents</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.32773</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Lifelong learning in embodied agents requires continually building an understanding of the environment and turning that understanding into effective behavior, allowing experience from past tasks to improve future perform…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.32725" target="_blank" rel="noopener">WBC-Agent: Scaling Self-Improving Agents for Humanoid Whole-Body Control</a></h3>
         <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
         <div class="meta"><span class="id">2612.32725</span></div>
       </div>
       <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Scaling autonomous self-improvement offers a path toward general-purpose humanoids whose capabilities continually expand through experience. Existing agentic frameworks developed primarily for robotic manipulation strugg…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.32395" target="_blank" rel="noopener">EvoDex: Unlocking Complex Dexterous Manipulation with Self-Evolving Agents</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.32395</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Despite recent advances in multimodal large language models (MLLMs) and coding agents, complex dexterous manipulation remains challenging due to intricate contact dynamics and multi-finger coordination. We introduce EvoD…</p></div>
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
@@ -2091,35 +2133,11 @@ article.dd{padding:22px 18px}
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.31692" target="_blank" rel="noopener">FLaME: Grounding Large Language Models for Embodied Reasoning of Spatial Processes</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.31692</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — AI foundation models have significantly improved spatial reasoning over qualitative and quantitative relationships among physical objects, but many applications in robotics and sensing require reasoning about continuous …</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.31362" target="_blank" rel="noopener">Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges</a></h3>
         <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
         <div class="meta"><span class="id">2612.31362</span></div>
       </div>
       <div class="R"><p class="sum muted">⏳ 요약 전 후보 — The pursuit of spatial intelligence, i.e., enabling agents to perceive, represent, reason about, and act within complex environments, is a foundational pillar on the path toward Artificial General Intelligence (AGI). Fro…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.31359" target="_blank" rel="noopener">Mimic-Free Humanoid Loco-Manipulation via Agentic Reset Synthesis</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.31359</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Learning humanoid loco-manipulation often relies on task-specific motion references and imitation-based training. Collecting or generating these references is costly, and generalizing to diverse start and goal configurat…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.31345" target="_blank" rel="noopener">AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.31345</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — While proprietary vision-language models (VLMs) have demonstrated remarkable performance in robot manipulation, the recipe for training a corresponding open-source robot-use agent remains an open question. To this end, w…</p></div>
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
@@ -3403,7 +3421,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-27 06:15 · WM_surveybot</footer>
+<footer>built 2026-12-28 00:14 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');
