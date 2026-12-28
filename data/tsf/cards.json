@@ -4332,8 +4332,22 @@
    "fev": "TSFM-1-224M"
   },
   "first_seen": "2026-12-07",
-  "status": "pending",
-  "card": null
+  "status": "ok",
+  "card": {
+   "one_liner": "Anonymous or undocumented leaderboard submission",
+   "summary": "No public paper, model card, or code is available. Current evidence: leaderboard entry. Only leaderboard measurements are reported.",
+   "arch_type": "Unknown",
+   "org": "",
+   "strengths": [],
+   "weaknesses": [
+    "No public paper, model card, or code; architecture cannot be verified"
+   ],
+   "paper_title": null,
+   "paper_url": null,
+   "is_documented": false
+  },
+  "generated_at": "2026-12-28",
+  "generated_by": "deterministic-template"
  },
  "tsfm1120m": {
   "name": "TSFM-1-120M",
@@ -4341,8 +4355,22 @@
    "fev": "TSFM-1-120M"
   },
   "first_seen": "2026-12-07",
-  "status": "pending",
-  "card": null
+  "status": "ok",
+  "card": {
+   "one_liner": "Anonymous or undocumented leaderboard submission",
+   "summary": "No public paper, model card, or code is available. Current evidence: leaderboard entry. Only leaderboard measurements are reported.",
+   "arch_type": "Unknown",
+   "org": "",
+   "strengths": [],
+   "weaknesses": [
+    "No public paper, model card, or code; architecture cannot be verified"
+   ],
+   "paper_title": null,
+   "paper_url": null,
+   "is_documented": false
+  },
+  "generated_at": "2026-12-28",
+  "generated_by": "deterministic-template"
  },
  "tsfm128m": {
   "name": "TSFM-1-28M",
@@ -4350,8 +4378,22 @@
    "fev": "TSFM-1-28M"
   },
   "first_seen": "2026-12-07",
-  "status": "pending",
-  "card": null
+  "status": "ok",
+  "card": {
+   "one_liner": "Anonymous or undocumented leaderboard submission",
+   "summary": "No public paper, model card, or code is available. Current evidence: leaderboard entry. Only leaderboard measurements are reported.",
+   "arch_type": "Unknown",
+   "org": "",
+   "strengths": [],
+   "weaknesses": [
+    "No public paper, model card, or code; architecture cannot be verified"
+   ],
+   "paper_title": null,
+   "paper_url": null,
+   "is_documented": false
+  },
+  "generated_at": "2026-12-28",
+  "generated_by": "deterministic-template"
  },
  "zitracore35": {
   "name": "Zitra-Core-3.5",
@@ -4369,8 +4411,22 @@
    "fev": "TSFM-1-10M"
   },
   "first_seen": "2026-12-07",
-  "status": "pending",
-  "card": null
+  "status": "ok",
+  "card": {
+   "one_liner": "Anonymous or undocumented leaderboard submission",
+   "summary": "No public paper, model card, or code is available. Current evidence: leaderboard entry. Only leaderboard measurements are reported.",
+   "arch_type": "Unknown",
+   "org": "",
+   "strengths": [],
+   "weaknesses": [
+    "No public paper, model card, or code; architecture cannot be verified"
+   ],
+   "paper_title": null,
+   "paper_url": null,
+   "is_documented": false
+  },
+  "generated_at": "2026-12-28",
+  "generated_by": "deterministic-template"
  },
  "tsfm14m": {
   "name": "TSFM-1-4M",
@@ -4378,8 +4434,22 @@
    "fev": "TSFM-1-4M"
   },
   "first_seen": "2026-12-07",
-  "status": "pending",
-  "card": null
+  "status": "ok",
+  "card": {
+   "one_liner": "Anonymous or undocumented leaderboard submission",
+   "summary": "No public paper, model card, or code is available. Current evidence: leaderboard entry. Only leaderboard measurements are reported.",
+   "arch_type": "Unknown",
+   "org": "",
+   "strengths": [],
+   "weaknesses": [
+    "No public paper, model card, or code; architecture cannot be verified"
+   ],
+   "paper_title": null,
+   "paper_url": null,
+   "is_documented": false
+  },
+  "generated_at": "2026-12-28",
+  "generated_by": "deterministic-template"
  },
  "pathfm300m": {
   "name": "PathFM-300M",
@@ -4571,8 +4641,22 @@
    "gift": "Acto-Agent-1"
   },
   "first_seen": "2026-12-21",
-  "status": "pending",
-  "card": null
+  "status": "ok",
+  "card": {
+   "one_liner": "Anonymous or undocumented leaderboard submission",
+   "summary": "No public paper, model card, or code is available. Current evidence: leaderboard entry. Only leaderboard measurements are reported.",
+   "arch_type": "Unknown",
+   "org": "",
+   "strengths": [],
+   "weaknesses": [
+    "No public paper, model card, or code; architecture cannot be verified"
+   ],
+   "paper_title": null,
+   "paper_url": null,
+   "is_documented": false
+  },
+  "generated_at": "2026-12-28",
+  "generated_by": "deterministic-template"
  },
  "lldw": {
   "name": "LLDW",
@@ -4671,6 +4755,201 @@
    "fev": "axon-retail-lite"
   },
   "first_seen": "2026-12-21",
+  "status": "pending",
+  "card": null
+ },
+ "ternixforecastagent": {
+  "name": "Ternix-Forecast-Agent",
+  "sources": {
+   "gift": "Ternix-Forecast-Agent"
+  },
+  "first_seen": "2026-12-28",
+  "status": "pending",
+  "card": null
+ },
+ "actoagent11": {
+  "name": "Acto-Agent-1.1",
+  "sources": {
+   "gift": "Acto-Agent-1.1"
+  },
+  "first_seen": "2026-12-28",
+  "status": "pending",
+  "card": null
+ },
+ "taichutimeserieschongzhi": {
+  "name": "Taichu-TimeSeries-Chongzhi",
+  "sources": {
+   "gift": "Taichu-TimeSeries-Chongzhi"
+  },
+  "first_seen": "2026-12-28",
+  "status": "pending",
+  "card": null
+ },
+ "boraagentv1": {
+  "name": "Bora-Agent-v1",
+  "sources": {
+   "gift": "Bora-Agent-v1"
+  },
+  "first_seen": "2026-12-28",
+  "status": "ok",
+  "card": {
+   "one_liner": "Anonymous or undocumented leaderboard submission",
+   "summary": "No public paper, model card, or code is available. Current evidence: GIFT-Eval average rank (CRPS) 21.0. Only leaderboard measurements are reported.",
+   "arch_type": "Unknown",
+   "org": "Guanqiao Chen (Independent)",
+   "strengths": [],
+   "weaknesses": [
+    "No public paper, model card, or code; architecture cannot be verified"
+   ],
+   "paper_title": null,
+   "paper_url": null,
+   "is_documented": false
+  },
+  "generated_at": "2026-12-28",
+  "generated_by": "deterministic-template"
+ },
+ "nxhebc3dmv4": {
+  "name": "NX-HEB-C3-DM-v4",
+  "sources": {
+   "gift": "NX-HEB-C3-DM-v4"
+  },
+  "first_seen": "2026-12-28",
+  "status": "ok",
+  "card": {
+   "one_liner": "Anonymous or undocumented leaderboard submission",
+   "summary": "No public paper, model card, or code is available. Current evidence: GIFT-Eval average rank (CRPS) 29.4. Only leaderboard measurements are reported.",
+   "arch_type": "Unknown",
+   "org": "Stadelman",
+   "strengths": [],
+   "weaknesses": [
+    "No public paper, model card, or code; architecture cannot be verified"
+   ],
+   "paper_title": null,
+   "paper_url": null,
+   "is_documented": false
+  },
+  "generated_at": "2026-12-28",
+  "generated_by": "deterministic-template"
+ },
+ "madistv4": {
+  "name": "MADI-ST-v4",
+  "sources": {
+   "gift": "MADI-ST-v4"
+  },
+  "first_seen": "2026-12-28",
+  "status": "ok",
+  "card": {
+   "one_liner": "Anonymous or undocumented leaderboard submission",
+   "summary": "No public paper, model card, or code is available. Current evidence: GIFT-Eval average rank (CRPS) 30.7. Only leaderboard measurements are reported.",
+   "arch_type": "Unknown",
+   "org": "MADI",
+   "strengths": [],
+   "weaknesses": [
+    "No public paper, model card, or code; architecture cannot be verified"
+   ],
+   "paper_title": null,
+   "paper_url": null,
+   "is_documented": false
+  },
+  "generated_at": "2026-12-28",
+  "generated_by": "deterministic-template"
+ },
+ "nitsfm": {
+  "name": "NiTSFM",
+  "sources": {
+   "gift": "NiTSFM"
+  },
+  "first_seen": "2026-12-28",
+  "status": "pending",
+  "card": null
+ },
+ "utopia10base": {
+  "name": "Utopia-1.0-Base",
+  "sources": {
+   "gift": "Utopia-1.0-Base"
+  },
+  "first_seen": "2026-12-28",
+  "status": "pending",
+  "card": null
+ },
+ "patchfm2": {
+  "name": "PatchFM-2",
+  "sources": {
+   "gift": "PatchFM-2"
+  },
+  "first_seen": "2026-12-28",
+  "status": "pending",
+  "card": null
+ },
+ "patchfm1": {
+  "name": "PatchFM-1",
+  "sources": {
+   "gift": "PatchFM-1"
+  },
+  "first_seen": "2026-12-28",
+  "status": "pending",
+  "card": null
+ },
+ "ijon00": {
+  "name": "IJON-0.0",
+  "sources": {
+   "gift": "IJON-0.0"
+  },
+  "first_seen": "2026-12-28",
+  "status": "pending",
+  "card": null
+ },
+ "farda1224m": {
+  "name": "Farda-1-224M",
+  "sources": {
+   "fev": "Farda-1-224M"
+  },
+  "first_seen": "2026-12-28",
+  "status": "pending",
+  "card": null
+ },
+ "farda1120m": {
+  "name": "Farda-1-120M",
+  "sources": {
+   "fev": "Farda-1-120M"
+  },
+  "first_seen": "2026-12-28",
+  "status": "pending",
+  "card": null
+ },
+ "farda128m": {
+  "name": "Farda-1-28M",
+  "sources": {
+   "fev": "Farda-1-28M"
+  },
+  "first_seen": "2026-12-28",
+  "status": "pending",
+  "card": null
+ },
+ "farda110m": {
+  "name": "Farda-1-10M",
+  "sources": {
+   "fev": "Farda-1-10M"
+  },
+  "first_seen": "2026-12-28",
+  "status": "pending",
+  "card": null
+ },
+ "farda14m": {
+  "name": "Farda-1-4M",
+  "sources": {
+   "fev": "Farda-1-4M"
+  },
+  "first_seen": "2026-12-28",
+  "status": "pending",
+  "card": null
+ },
+ "atlasts": {
+  "name": "atlas-ts",
+  "sources": {
+   "fev": "atlas-ts"
+  },
+  "first_seen": "2026-12-28",
   "status": "pending",
   "card": null
  }
