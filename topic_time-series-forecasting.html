@@ -141,11 +141,22 @@ article.dd{padding:22px 18px}
   <div class="nav"><a class="btn ghost on" aria-current=page data-tab="cards" href="topic_time-series-forecasting.html">논문 카드</a><a class="btn ghost" data-tab="rank" href="topic_time-series-forecasting_rankings.html#rank">모델 순위</a><a class="btn ghost" data-tab="papers" href="topic_time-series-forecasting_rankings.html#papers">논문 성적</a><a class="btn ghost" data-tab="data" href="topic_time-series-forecasting_rankings.html#data">학습 데이터</a></div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_time-series-forecasting_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-25 기준 · 카드 4장 · 이후 추가 10장</span></p>
+  <p class="sum">🧭 <a href="topic_time-series-forecasting_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-25 기준 · 카드 4장 · 이후 추가 11장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">14</span></button><button class="chip" data-g="Foundation model" onclick="filterGroup(this.dataset.g,this)">Foundation model<span class="n">6</span></button><button class="chip" data-g="LLM·에이전트" onclick="filterGroup(this.dataset.g,this)">LLM·에이전트<span class="n">2</span></button><button class="chip" data-g="모델 구조" onclick="filterGroup(this.dataset.g,this)">모델 구조<span class="n">2</span></button><button class="chip" data-g="RL·후학습" onclick="filterGroup(this.dataset.g,this)">RL·후학습<span class="n">2</span></button><button class="chip" data-g="벤치마크·분석" onclick="filterGroup(this.dataset.g,this)">벤치마크·분석<span class="n">2</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">15</span></button><button class="chip" data-g="Foundation model" onclick="filterGroup(this.dataset.g,this)">Foundation model<span class="n">6</span></button><button class="chip" data-g="LLM·에이전트" onclick="filterGroup(this.dataset.g,this)">LLM·에이전트<span class="n">2</span></button><button class="chip" data-g="모델 구조" onclick="filterGroup(this.dataset.g,this)">모델 구조<span class="n">3</span></button><button class="chip" data-g="RL·후학습" onclick="filterGroup(this.dataset.g,this)">RL·후학습<span class="n">2</span></button><button class="chip" data-g="벤치마크·분석" onclick="filterGroup(this.dataset.g,this)">벤치마크·분석<span class="n">2</span></button></div>
   <section>
-    <h2 class="date">2026-12-29 추가 · 1편</h2>
+    <h2 class="date">2026-12-29 추가 · 2편</h2>
+    <article class="card" id="p-2612.42950" data-group="모델 구조">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.42950" target="_blank" rel="noopener">Patterns Persist, Expressions Change: Long-Horizon Time-Series Forecasting via Temporal Pattern Deformation</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.42950</span> · 2026-12-26 · <a href="https://arxiv.org/abs/2612.42950" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">비정상 시계열에서 반복 패턴의 진폭·위상·채널 간 정렬이 변하는 temporal pattern deformation 문제를 다루기 위해 NSTime 프레임워크를 제안한다. 재귀적 이동평균 분해, 연속 순환 좌표 생성기(CCTG), 진폭-위상 변조 모듈(NSF)과 잔차 예측 경로를 결합해 다변량 장기 시계열 예측 성능을 높인다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>재귀적 이동평균 분해로 얻은 세부 잔차에 대해 CCTG로 과거와 미래 시점을 공유된 연속 순환 좌표에 정렬하고, NSF가 학습된 진폭 및 위상 필드로 반복 패턴의 변형을 명시적으로 모델링하는 계층적 예측 아키텍처 NSTime을 제안했다. 또한 채널별 학습 가능한 오프셋과 순환 선형 보간을 수행하는 CCTG 모듈이 기존 다양한 시계열 예측 백본에도 호환되어 성능을 보완할 수 있음을 검증했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>진폭·위상 변조와 잔차 경로를 결합해 다수의 다변량 장기 예측 벤치마크에서 전반적으로 우수한 성능을 보인다.</li><li>CCTG는 채널별 연속 오프셋과 순환 보간을 통해 다양한 기존 예측 백본에 플러그인 형태로 결합되어 성능을 높인다.</li><li>소량 학습 데이터(few-shot) 설정에서도 외부 사전학습 없이 기존 시계열 및 언어·비전 모델 대비 경쟁력 있는 결과를 낸다.</li><li>진폭·위상 드리프트 수준별 절제 실험과 비정상성 진단을 통해 모듈의 작동 특성을 다각도로 분석했다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 학습된 표현 공간의 비정상성을 직접 정량화하기 어려워 NSF의 이득이 데이터셋과 드리프트 수준에 따라 달라진다.</li><li>저자 보고: 구조화된 AM-PM 경로는 주기 L에 종속된 주기적 변조 필드만 표현하며 일부 ETT 지표에서는 경쟁 모델에 뒤처진다.</li><li>해석: 기준 주기 길이 L을 사전 설정해야 하고 학습 후 채널 오프셋과 게이트가 고정되어 급격한 비주기적 변화 대응에 한계가 있다.</li><li>해석: 확률적 예측 분포가 아닌 점 예측(MSE)에만 집중하고 있어 불확실성 정량화가 필요한 응용에는 직접 적용하기 어렵다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">예측 아키텍처</span></div><div class="f"><span class="lbl">데이터셋</span><span>ETTh1, ETTh2, ETTm1, ETTm2, Weather, Electricity, Solar, PEMS03, PEMS04, PEMS07, PEMS08 다변량 시계열 벤치마크</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">DTAF</span><span class="cmp">TimeMosaic</span><span class="cmp">TimeBridge</span><span class="cmp">RAFT</span><span class="cmp">S-Mamba</span><span class="cmp">CycleNet</span><span class="cmp">iTransformer</span><span class="cmp">Koopa</span><span class="cmp">DLinear</span><span class="cmp">Crossformer</span></span></div></details>
+      </div>
+    </article>
     <article class="card" id="p-2612.38801" data-group="벤치마크·분석">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.38801" target="_blank" rel="noopener">Controlled Rate Editing in Time-Series Foundation Model Representations</a></h3>
@@ -314,7 +325,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-29 수집 · 40편)</summary>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-29 수집 · 38편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.38617" target="_blank" rel="noopener">Conformal Prediction for Multivariate Time Series Forecasting Under Heterogeneous Distribution Shifts</a></h3>
@@ -613,22 +624,6 @@ article.dd{padding:22px 18px}
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.42950" target="_blank" rel="noopener">Patterns Persist, Expressions Change: Long-Horizon Time-Series Forecasting via Temporal Pattern Deformation</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.42950</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Long-horizon forecasting implicitly relies on temporal patterns observed in history remaining informative beyond the observed window. Under structured non-stationarity, recurring patterns may remain informative even as t…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.42882" target="_blank" rel="noopener">Do News-Derived Sentiment Signals Improve Bitcoin Price Forecasting? Evidence from Large Language Models</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.42882</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Cryptocurrency forecasting studies increasingly incorporate sentiment information, assuming that textual signals improve predictive performance. However, the independent predictive value of news-derived sentiment remains…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.41993" target="_blank" rel="noopener">From Metals to Chips to Compute: Preregistered Tail Forecasts and Shock Cascades with a Topology-Conditioned Generative Model</a></h3>
         <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
         <div class="meta"><span class="id">2612.41993</span></div>
@@ -661,7 +656,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-29 04:37 · WM_surveybot</footer>
+<footer>built 2026-12-29 06:20 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');

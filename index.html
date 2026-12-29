@@ -151,8 +151,8 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum muted health">상태 · 마지막 카드 작성 <b>2026-12-29</b> · 마지막 실행 2026-12-29 00:05 UTC · 대기 189편</p>
-  <h2 class="date">🆕 2026-12-29 추가 · 8편</h2>
+  <p class="sum muted health">상태 · 마지막 카드 작성 <b>2026-12-29</b> · 마지막 실행 2026-12-29 06:05 UTC · 대기 194편</p>
+  <h2 class="date">🆕 2026-12-29 추가 · 19편</h2>
   <ul class="dd-list">
     <li><a href="topic_agentic-robotics.html#p-2612.29980">InterHarness: Agentic Synthesis of Diverse Dexterous Humanoid Loco-Manipulation</a><div class="sum">InterHarness는 코딩 에이전트가 확장 가능한 스킬 라이브러리 위에서 태스크 프로그램을 작성해 시연 없이 휴머노이드 전신 조작 데이터를 합성하는 시뮬레이션 하네스다. 비전-언어 비평가의 롤아웃 지적을 재사용 가능한 실행 검증으로 누적해 다중 로봇 형태에서 접촉 결함이 적은 장기 상호작용 데이터를 자동 생성한다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.29497">Targeted Reinforcement Learning via Agentic Programmatic Exploration</a><div class="sum">EdgeRunner는 LLM 기반 coding agent가 programmatic exploration으로 MDP skill graph를 먼저 탐색해 해결 가능한 구간과 deep RL이 필요한 bridge sub-MDP를 구분하는 에이전트 로봇 시스템이다. 프로그램 스킬과 표적 RL 정책을 결합하고 composer agent로 실패 복구까지 통합해, 장시간 조작 및 휴머노이드 loco-manipulation 과제에서 높은 성공률과 학습 효율을 보인다.</div></li>
@@ -161,7 +161,18 @@ article.dd{padding:22px 18px}
     <li><a href="topic_agentic-robotics.html#p-2612.27471">Scaling Unattended Evolution of Robot-Use Agents in the Real World</a><div class="sum">COHERE는 실세계 이종 양팔 로봇 플릿이 사람의 개입 없이 장시간 스스로 스킬과 도구를 진화시키도록 설계된 계층형 Robot-Use Agent(RUA) 프레임워크입니다. Executor와 Resetter의 System 2 플래너가 저지연 공유 System 1 에이전트를 번갈아 구동하고, 비동기 백그라운드 Writer–Reviewer 루프가 전체 에피소드 추적 기록에서 검증된 스킬과 복합 도구를 지속 축적합니다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.26902">StreamRUA: Full-Duplex Streaming Robot-Use Agents</a><div class="sum">StreamRUA는 사전학습 VLM이 단일 줄 action primitive를 SSE로 스트리밍하면 개행 즉시 로봇 동작을 시작해 추론과 물리 실행을 겹치는 학습 없는 full-duplex 런타임입니다. 실행 직전 경량 로컬 규칙으로 작은 3D 위치 드리프트는 제자리 보정하고, 큰 변화·물리적 결함·사람의 개입 시 즉시 스트림을 중단해 재계획함으로써 다단계 계획의 효율성과 폐루프 반응성을 동시에 확보합니다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.26856">GigaBrain-R0: Recursive Self-Improvement-Empowered Online RL for Precise Robotic Manipulation</a><div class="sum">GigaBrain-R0는 정밀 로봇 조작을 위해 Human-in-the-Loop(HIL)과 Agent-in-the-Loop(AIL)을 통합한 온라인 강화학습 프레임워크로, 고정된 GPT-6 Astra 감독자를 통해 Recursive Self-Improvement(RSI)를 구현한다. 고정된 GigaBrain-0.7 VLA 백본 위에 task-progress 표현을 재사용하는 경량 actor–critic과 training-time RTC를 결합하여, 자율적인 결과 평가·환경 초기화·예외 복구와 비동기 온라인 정책 개선을 연결한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.42946">CRANE: Training-Free Robot Manipulation with a VLM Agent, One Wrist Camera, and One Demonstration per Object</a><div class="sum">CRANE은 별도 학습 없이 기성 VLM(Qwen4-35B-A3B)이 에이전트 하네스를 통해 저가형 SO-101 로봇 팔을 제어하도록 설계한 조작 프레임워크다. 단일 손목 카메라와 물체별 단일 시연, 수동 작업공간 기록만으로 안전한 역기구학 제어와 시연 동작 재생을 결합해 로봇과 환경이 바뀌어도 재학습 없이 동작한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.42814">LazyRUA: Why Plan Again When You Can Act?</a><div class="sum">LazyRUA는 매 도구 호출마다 비전-언어 플래너를 다시 호출하는 대신, 플래너의 내부 표현을 경량 컨트롤러로 갱신해 여러 라운드의 센싱과 행동을 로컬에서 이어가는 선택적 재계획 프레임워크입니다. 최신 측정값으로 로컬 프로그램을 구성하고 신뢰도·접촉·기하학적 검증을 통과하지 못할 때만 플래너를 호출하여, 작업 성공률을 유지하면서도 플래너 호출과 실행 시간을 줄입니다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.42731">ReFlex: Real-Time Failure Monitoring and Pose-Adaptive Recovery Across Tasks</a><div class="sum">ReFlex는 배포 중 동결된 로봇 정책의 접촉 실패를 실시간으로 감지하고, 사람의 개입 없이 자율 복구를 수행하는 agent-in-the-loop 감독 프레임워크입니다. 사전학습된 Qwen3.5-4B 기반 경량 멀티모달 모니터를 오프라인 데모만으로 보정하고, RGB-D 기반 포즈 적응형 복구 파이프라인과 결합해 미지 태스크에서도 폐루프 성능을 높입니다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.42716">BIRD: On-Policy Reasoning Distillation for Efficient Embodied AI</a><div class="sum">BIRD는 교사 LLM의 추론과 행동 능력을 DAgger 방식의 on-policy 온라인 증류로 소형 언어-행동 모델(SAM)에 전이하는 프레임워크입니다. 학습 시에는 autoregressive reasoning head를 정규화 신호로 함께 훈련하고 추론 시에는 non-autoregressive action head만 단일 패스로 실행해 연산량과 메모리 트래픽을 크게 줄이면서 일반화 성능을 높입니다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.42338">Code2World2Action: Code-Guided World Action Models</a><div class="sum">Coding-WAM은 단일 RGB-D 이미지로 구축한 물리 트윈에서 coding agent가 제어 코드를 작성·검증해 twin video를 생성하고, 이를 World Action Model(WAM)의 in-context 참조 영상으로 제공하는 Code2World2Action 파이프라인이다. 사람 시연 영상 대신 로봇 시점의 물리 검증된 계획을 전달함으로써, 추가 시연 없이 미학습 조작 태스크와 새로운 물체·배치에 폐루프로 일반화한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.42300">DexHarness: Harness Learning for Dexterous Manipulation</a><div class="sum">DexHarness는 모델 가중치를 고정한 채 coding agent가 2단계(pre-training, post-training)로 공통 도구·지침과 태스크별 skill library를 학습하는 dexterous manipulation용 범용 agent harness입니다. 이를 통해 GPT-6.3 Astra의 agentic direct control 성능을 DexBench 전반에서 크게 끌어올렸으며, 추가 학습 없이 다른 모델과 HandsOn 및 실제 로봇 환경으로도 전이됨을 보였습니다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.42242">EvoPMG-Nav: Recursive Self-Improvement for Navigation over Physical Memory Graphs</a><div class="sum">EvoPMG-Nav는 frozen VLA 정책의 공간 망각과 결정 망각을 해결하기 위해 3D Physical Memory Graph, Manhattan Goal Field, Attempt Memory를 결합한 training-free 내비게이션 프레임워크다. 오프라인에서 LLM 기반 proposer가 좌표 독립적 정체 회복 규칙을 재귀적으로 진화시키고 다단계 안전 검증 캐스케이드로 선별하여 미지 경로에서도 안정적인 장거리 실내 주행을 지원한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.41960">Don&#x27;t Wait for the Brain: Latency-Aware Plan Prefetching and Re-grounding for Hierarchical VLA Agents</a><div class="sum">느린 VLM 플래너와 빠른 VLA 정책으로 구성된 계층적 로봇 에이전트에서 발생하는 추론 지연 문제를 재학습 없이 완화하는 런타임 스케줄러 Prefetch-ReGround(PR-deadline)를 제안한다. 서브태스크 소요 시간 통계로 계획을 선요청하고, 선행 예측 정확도와 남은 마감 시간을 고려해 예측 범위를 조절하며, 캐시된 서브골의 좌표를 채택 시점의 현재 이미지로 다시 접지(re-grounding)한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.41945">ImiAgent: Geometry-Grounded Agentic Imitation for Robotic Manipulation</a><div class="sum">ImiAgent는 참조 시연의 상호작용 제약을 기하 도구를 통해 현재 장면에 정합하여 실행하는 기하 기반 에이전트 모방 프레임워크다. 고정된 파운데이션 모델의 파라미터를 학습하는 대신, 연습 롤아웃 성찰과 실패 진단을 통해 하네스와 경험 코드북을 스스로 개선하며 시연에 충실한 로봇 조작을 수행한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.41881">Scaling Physical Intelligence through Verifiable Experience</a><div class="sum">오프라인 병렬 시뮬레이션에서 frontier coding model이 실행 가능한 로봇 제어 코드와 재사용 스킬을 반복 진화시키는 폐루프 Recursive Self-Improvement(RSI) 파이프라인을 제안한다. 수렴된 정책은 시연 데이터나 배포 시 클라우드 API 호출 없이 로컬 경량 인식 모델과 플래너만으로 시뮬레이션 및 실제 로봇에 zero-shot 배포된다.</div></li>
     <li><a href="topic_time-series-forecasting.html#p-2612.38801">Controlled Rate Editing in Time-Series Foundation Model Representations</a><div class="sum">동결된 time-series foundation model의 은닉 표현에서 주파수나 심박수 같은 해석 가능한 시간 속성을 제어할 수 있는지 검증하는 PETS-FMR 프레임워크를 제안한다. 위치별 decoder-conditioned β-VAE로 속성 임베딩과 잔여 잠재 코드를 분리해 Chronos-2, TimesFM, Sundial의 예측 출력 속도를 의도한 대로 편집할 수 있음을 보인다.</div></li>
+    <li><a href="topic_time-series-forecasting.html#p-2612.42950">Patterns Persist, Expressions Change: Long-Horizon Time-Series Forecasting via Temporal Pattern Deformation</a><div class="sum">비정상 시계열에서 반복 패턴의 진폭·위상·채널 간 정렬이 변하는 temporal pattern deformation 문제를 다루기 위해 NSTime 프레임워크를 제안한다. 재귀적 이동평균 분해, 연속 순환 좌표 생성기(CCTG), 진폭-위상 변조 모듈(NSF)과 잔차 예측 경로를 결합해 다변량 장기 시계열 예측 성능을 높인다.</div></li>
   </ul>
   <h2 class="date">🆕 2026-12-28 추가 · 15편</h2>
   <ul class="dd-list">
@@ -200,8 +211,8 @@ article.dd{padding:22px 18px}
   </ul>
   <h2 class="date">🔎 수집 중인 주제</h2>
   <ul class="dd-list">
-    <li><a href="topic_agentic-robotics.html"><b>Agentic Robotics</b></a> <span class="muted">· 카드 180장 · 최신 2026-12-24 · 대기 166편 · 주제 요약 2026-12-26</span><div class="src">LLM·VLM·코딩 에이전트가 하네스로 로봇을 제어하는 연구 — 직접 명령, 코드, 스킬/도구, 정책 감독, 기억·자기개선, 벤치마크</div></li>
-    <li><a href="topic_time-series-forecasting.html"><b>시계열 예측</b></a> <span class="muted">· 카드 14장 · 최신 2026-12-24 · 대기 40편 · 주제 요약 2026-12-25</span><div class="src">시계열 foundation model · LLM/에이전트 예측 · 확률 예측 · 예측 모델의 강화학습·후학습 · 벤치마크</div></li>
+    <li><a href="topic_agentic-robotics.html"><b>Agentic Robotics</b></a> <span class="muted">· 카드 190장 · 최신 2026-12-26 · 대기 156편 · 주제 요약 2026-12-26</span><div class="src">LLM·VLM·코딩 에이전트가 하네스로 로봇을 제어하는 연구 — 직접 명령, 코드, 스킬/도구, 정책 감독, 기억·자기개선, 벤치마크</div></li>
+    <li><a href="topic_time-series-forecasting.html"><b>시계열 예측</b></a> <span class="muted">· 카드 15장 · 최신 2026-12-26 · 대기 38편 · 주제 요약 2026-12-25</span><div class="src">시계열 foundation model · LLM/에이전트 예측 · 확률 예측 · 예측 모델의 강화학습·후학습 · 벤치마크</div></li>
   </ul>
   <h2 class="date">🗄 레거시 (수집 중단)</h2>
   <ul class="dd-list">
@@ -209,7 +220,7 @@ article.dd{padding:22px 18px}
   </ul>
   <p class="sum"><a class="btn primary" href="request.html">＋ 주제 추가·상태 변경 요청</a> <span class="muted">요청은 수집 PC가 몇 분 안에 처리합니다 (본인 토큰 필요).</span></p>
 </main>
-<footer>built 2026-12-29 04:37 · WM_surveybot</footer>
+<footer>built 2026-12-29 06:20 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');
