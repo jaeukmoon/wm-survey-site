@@ -151,8 +151,8 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum muted health">상태 · 마지막 카드 작성 <b>2026-12-30</b> · 마지막 실행 2026-12-30 00:05 UTC · 대기 182편</p>
-  <h2 class="date">🆕 2026-12-30 추가 · 9편</h2>
+  <p class="sum muted health">상태 · 마지막 카드 작성 <b>2026-12-30</b> · 마지막 실행 2026-12-30 06:05 UTC · 대기 207편</p>
+  <h2 class="date">🆕 2026-12-30 추가 · 21편</h2>
   <ul class="dd-list">
     <li><a href="topic_agentic-robotics.html#p-2612.41875">JoyBench 1.0: A Benchmark and Paired Egocentric Dataset for Long-Horizon Robotic Manipulation</a><div class="sum">JoyBench 1.0은 장기 가정용 로봇 조작을 위한 시뮬레이션 벤치마크(20개 과제)와 11개 공유 atomic action으로 정렬된 대규모 인간 egocentric 시연 데이터셋을 결합한 평가 플랫폼이다. FastSim 기반의 물리 검증 하네스 위에서 미세조정 VLA 정책(π0.5, GR00T-N1.7)과 폐루프 도구 호출 VLM 에이전트(GPT-6-Astra)를 비교해 장기·이동 조작의 한계를 드러낸다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.41839">TRIAD: A Tri-Layer Embodied Knowledge Graph for Precondition-Grounded Long-Horizon Planning</a><div class="sum">TRIAD는 동적 객체 위상(GL1), affordance 온톨로지(GL2), 전제조건-효과 규칙(GL3)을 분리한 3계층 체화 지식 그래프(Tri-EKG) 기반의 뉴로-심볼릭 장기 로봇 플래닝 프레임워크다. LLM의 의미 추론에 이중 경로 위상 탐색, 재귀적 전제조건 역추적, Execute-Monitor-Update(EMU) 폐루프 복구를 결합해 물리적으로 유효한 내비게이션과 다단계 조작 계획을 생성한다.</div></li>
@@ -161,8 +161,20 @@ article.dd{padding:22px 18px}
     <li><a href="topic_agentic-robotics.html#p-2612.25287">RUABench: A Real-Time Dynamic Manipulation Benchmark for Robot-Use Agents</a><div class="sum">RUABench는 추론 중에도 물리 시뮬레이션 시간이 실제 벽시계 시간과 연동해 연속 진행되는 실시간 동적 조작 벤치마크이자 통합 평가 하네스입니다. household, logistics, laboratory 환경의 73개 동적 과업과 4종 로봇 embodiment에서 robot-use agent와 end-to-end 정책의 실시간 폐루프 성능을 공정하게 진단합니다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.24820">Smoke Before Fire: Sequential VLA Failure Detection for Timely Robot-Use Agent Intervention</a><div class="sum">frozen VLA 정책의 실패를 에피소드 단위 이진 레이블만으로 조기 탐지해 상위 VLM 기반 RUA 개입을 적시에 호출하는 경량 인과 모니터 ReSET을 제안한다. ReSET은 순서가 보존된 action-chunk 변화량과 자가 초기화되는 Shiryaev-Roberts 재귀를 결합해 기존 모니터의 시간 드리프트와 오경보를 줄이고 폐루프 복구 성능을 높인다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.22936">PRIORA: Integrating Multimodal Reasoning and Learned Action Priors for Generalist Robot Manipulation</a><div class="sum">PRIORA는 MLLM과 학습된 action foundation model이 공유 end-effector 인터페이스를 통해 협력하도록 설계된 RUA 하네스이다. 에이전트는 카메라 영상에 투영된 손끝 궤적 제안을 시각적으로 검토해 그대로 실행하거나 수정·대체하고, 필요 시 하위 작업 지시문을 동적으로 갱신해 폐루프 조작을 수행한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.46308">Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation</a><div class="sum">Robota-PD는 같은 VLM 계열의 동결된 특권 teacher와 student를 순수 RL 안에서 함께 rollout하여 robot-use agent의 추론 지연과 학습 비용을 줄이는 privileged distillation 방법이다. 추론 노력을 특권으로 삼는 Robota-PD-Fast는 짧은 CoT로 저노력 제어 성능을 높이고, 시뮬레이터 ground truth를 특권으로 삼는 Robota-PD-Lite는 명시적 multi-view perception harness를 통해 RGB만으로 효율적인 조작과 3D 인식을 학습한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.46283">Instant-RUA: Less Reasoning through Skill and Program Reuse</a><div class="sum">Instant-RUA는 robot-use agent(RUA)의 지연 문제를 &#x27;더 빠른 추론&#x27;이 아닌 &#x27;더 적은 추론&#x27; 관점으로 전환해, 성공한 실행을 재사용 가능한 프로그램으로 저장·활용하는 프레임워크다. 각 접촉 지점을 새 관측에 독립적으로 정렬해 언어 모델 호출 없이 작업을 수행하고, 전이나 국소 수리가 실패할 때만 폐루프로 언어 모델에 제어권을 넘긴다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.46251">Code-Guided Policy Learning</a><div class="sum">CGPL은 코딩 에이전트가 특권 시뮬레이터 상태를 사용하는 폐루프 프로그램 교사를 작성하고, 이를 온폴리시 증류로 경량 RGB 신경망 정책에 전이하는 에이전트-투-정책 학습 패러다임이다. 나아가 Student-Aware Teacher Refinement를 통해 학생 롤아웃의 실패를 진단하고 교사 코드를 반복 수정함으로써 교사의 회복 가능성과 학생의 학습 용이성을 함께 높인다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.46234">Recursive Sim-to-Real: Co-Evolving a Simulator and a Policy through Physical Self-Improvement</a><div class="sum">LLM coding agent가 안전한 잔차 강화학습(safe residual RL)과 물리 시뮬레이터 재보정을 번갈아 수행하며 시뮬레이터와 정책을 공진화시키는 Recursive Sim-to-Real(RS2R) 프레임워크를 제안한다. 실제 양팔 로봇 피아노 연주 과제에서 실기 피드백 기반 재기준화(re-anchoring)와 국소 궤적 보정을 결합해, 직접 궤적을 수정하는 code-as-policy baseline을 넘어 오류 없는 연주에 도달했다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.46056">Can Embodied Agents Proactively Take Socially Appropriate Actions?</a><div class="sum">EmbSocialBench는 가사 작업을 수행하는 humanoid 제어 VLM 에이전트가 주변 사람에게 자발적으로 사회적으로 적절한 행동을 취하는지 폐루프에서 평가하는 벤치마크다. 주요 프론티어 VLM을 평가한 결과, 에이전트가 말로 계획을 세울 때보다 실제 로봇을 제어할 때 사회적 대응이 크게 떨어지는 embodied plan–do gap이 드러났다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.45878">SchemaRUA: Bootstrapping and Re-Bootstrapping Motor Skills for Robot-Use Agents</a><div class="sum">SchemaRUA는 가중치 업데이트나 단계 간 시뮬레이터 리셋 없이, frozen foundation model이 보행 로봇의 로컬 관절 제어 프로그램을 처음부터 작성·보관·재사용·재설계하는 two-timescale RUA 프레임워크다. 시행 사이에는 짧은 calibration walk로 기존 스킬을 추가 모델 호출 없이 먼저 검증해 재활용하고, 실패할 때만 결함 라벨 없는 모션 요약 보고서로 새 보행 구조를 생성해 라이브러리에 축적한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.45578">MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps</a><div class="sum">MapNavBench는 인간용 지도의 추상화(Map Ladder)와 물리 환경 변화(World Ladder)로 생기는 map-to-world gap 하에서 VLM 기반 로봇 내비게이션을 진단하는 벤치마크와 공용 MCP harness를 제안한다. 제어된 pose 개입 실험을 통해 프런티어 VLM의 핵심 병목이 경로 계획이나 지도 독해가 아니라 카메라 영상과 지도를 정합하는 grounding에 있으며, 낡은 지도는 위치가 알려져도 우회 경로를 유발함을 보인다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.45572">Agentic Interactive Real-to-Sim for Robotic Manipulation</a><div class="sum">프런티어 AI 에이전트가 로봇 API로 환경을 직접 탐색·상호작용하며 시뮬레이션 트윈을 구축하는 interactive real-to-sim 능력을 검증한 연구입니다. 비밀 키로 매번 새 장면을 생성하는 동적 벤치마크 Sim2SimBench와 실제 테이블탑 실험을 통해 외형·질량 복원 성과와 마찰·접촉력 추정의 한계를 밝혔습니다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.45377">PodeRUA: Pointing and Coding Turn Small VLMs into Robot-Use Agents</a><div class="sum">PodeRUA는 외부 감지기나 프론티어 모델 없이 소형 VLM(PodeRUA-2B)이 매 턴 2D 이미지 위치와 3D 오프셋을 담은 Python 코드를 작성해 로봇을 제어하는 에이전트 프레임워크입니다. 코드 엔진으로 시뮬레이터 롤아웃에서 실패 복구 궤적을 포함한 학습 데이터를 생성하고, 코드 템플릿 기반 speculative decoding 등으로 추론 속도를 크게 높여 시뮬레이션과 실제 Franka 로봇에서 견고한 조작 성능을 보였습니다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.45317">$η_0$-RL Towards General Embodied Intelligence</a><div class="sum">η0-RL은 인간 시연 없이 시뮬레이션 기반 RLVR만으로 Qwen3.8-27B를 후학습한 범용 Robot-Use Agent(RUA)입니다. 여러 오픈소스 coding harness와 투명한 robot_sdk 환경, 온라인 자동 감사를 결합해 미학습 시뮬레이터와 실로봇까지 zero-shot 일반화와 물리적 자가 디버깅을 달성합니다.</div></li>
     <li><a href="topic_time-series-forecasting.html#p-2612.41993">From Metals to Chips to Compute: Preregistered Tail Forecasts and Shock Cascades with a Topology-Conditioned Generative Model</a><div class="sum">주식·원자재·GPU compute 가격의 극단적 충격 예측에서 위상 조건부 생성 모델 PHINN-2, zero-shot time-series foundation model, 고전 변동성 모델을 사전등록 프로토콜로 비교 평가한 연구입니다. 평가 결과 PHINN-2와 단순 변동성 모델 모두 주식·원자재 꼬리 위험에서 TimesFM 3.0보다 우수했으나, PHINN-2의 위상·극단값·연쇄 구성요소는 ablation 검증에서 유의한 기여를 입증하지 못했습니다.</div></li>
     <li><a href="topic_time-series-forecasting.html#p-2612.38617">Conformal Prediction for Multivariate Time Series Forecasting Under Heterogeneous Distribution Shifts</a><div class="sum">이 논문은 이질적 distribution shift가 발생하는 다변량 시계열 예측에서 변수별 coverage 붕괴를 줄이는 온라인 conformal prediction 기법 BaCR을 제안한다. 사전학습된 예측·분위수 모델을 동결한 채 변수별 tracker의 경계 포화 신호를 통합 recalibrator에 전달하여, 큰 shift가 발생한 변수만 선택적으로 예측 구간을 확장한다.</div></li>
+    <li><a href="topic_time-series-forecasting.html#p-2612.46161">TydFlow 1.0: Sign-Equivariant Multi-Resolution Causal State Models with Non-Parametric Series Memory for Universal Time-Series Forecasting</a><div class="sum">TydFlow 1.0은 부호 등변성, 비교차 분위수, 다중 해상도 패치 융합, 비모수적 시계열 메모리를 단일 causal transformer에 내장한 범용 시계열 예측 foundation model 계열이다. 합성 데이터나 교사 모델 없이 공개 다중 도메인 데이터만으로 사전학습되어 GIFT-Eval에서 특히 소형 모델 구간의 높은 파라미터 효율을 입증했다.</div></li>
+    <li><a href="topic_time-series-forecasting.html#p-2612.45532">Recursive Inference for Test-Time Compute Allocation in Time-Series Foundation Models</a><div class="sum">동결된 time-series foundation model의 가중치를 수정하지 않고, 태스크별로 선택된 encoder block을 반복 실행하는 test-time compute allocation 기법인 recursive inference를 제안한다. 외부 reasoning model이 과거 예측 창에서 측정된 오차 피드백을 바탕으로 compute program을 반복 수정하고, 별도 verification 창으로 검증된 단일 프로그램을 테스트 구간에 고정 배포한다.</div></li>
   </ul>
   <h2 class="date">🆕 2026-12-29 추가 · 19편</h2>
   <ul class="dd-list">
@@ -206,8 +218,8 @@ article.dd{padding:22px 18px}
   </ul>
   <h2 class="date">🔎 수집 중인 주제</h2>
   <ul class="dd-list">
-    <li><a href="topic_agentic-robotics.html"><b>Agentic Robotics</b></a> <span class="muted">· 카드 197장 · 최신 2026-12-26 · 대기 174편 · 주제 요약 2026-12-26</span><div class="src">LLM·VLM·코딩 에이전트가 하네스로 로봇을 제어하는 연구 — 직접 명령, 코드, 스킬/도구, 정책 감독, 기억·자기개선, 벤치마크</div></li>
-    <li><a href="topic_time-series-forecasting.html"><b>시계열 예측</b></a> <span class="muted">· 카드 17장 · 최신 2026-12-26 · 대기 45편 · 주제 요약 2026-12-25</span><div class="src">시계열 foundation model · LLM/에이전트 예측 · 확률 예측 · 예측 모델의 강화학습·후학습 · 벤치마크</div></li>
+    <li><a href="topic_agentic-robotics.html"><b>Agentic Robotics</b></a> <span class="muted">· 카드 207장 · 최신 2026-12-29 · 대기 164편 · 주제 요약 2026-12-26</span><div class="src">LLM·VLM·코딩 에이전트가 하네스로 로봇을 제어하는 연구 — 직접 명령, 코드, 스킬/도구, 정책 감독, 기억·자기개선, 벤치마크</div></li>
+    <li><a href="topic_time-series-forecasting.html"><b>시계열 예측</b></a> <span class="muted">· 카드 19장 · 최신 2026-12-29 · 대기 43편 · 주제 요약 2026-12-25</span><div class="src">시계열 foundation model · LLM/에이전트 예측 · 확률 예측 · 예측 모델의 강화학습·후학습 · 벤치마크</div></li>
   </ul>
   <h2 class="date">🗄 레거시 (수집 중단)</h2>
   <ul class="dd-list">
@@ -215,7 +227,7 @@ article.dd{padding:22px 18px}
   </ul>
   <p class="sum"><a class="btn primary" href="request.html">＋ 주제 추가·상태 변경 요청</a> <span class="muted">요청은 수집 PC가 몇 분 안에 처리합니다 (본인 토큰 필요).</span></p>
 </main>
-<footer>built 2026-12-30 03:26 · WM_surveybot</footer>
+<footer>built 2026-12-30 06:20 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');
