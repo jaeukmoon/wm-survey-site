@@ -141,9 +141,34 @@ article.dd{padding:22px 18px}
   <div class="nav"><a class="btn ghost on" aria-current=page data-tab="cards" href="topic_time-series-forecasting.html">논문 카드</a><a class="btn ghost" data-tab="rank" href="topic_time-series-forecasting_rankings.html#rank">모델 순위</a><a class="btn ghost" data-tab="papers" href="topic_time-series-forecasting_rankings.html#papers">논문 성적</a><a class="btn ghost" data-tab="data" href="topic_time-series-forecasting_rankings.html#data">학습 데이터</a></div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_time-series-forecasting_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-25 기준 · 카드 4장 · 이후 추가 11장</span></p>
+  <p class="sum">🧭 <a href="topic_time-series-forecasting_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-25 기준 · 카드 4장 · 이후 추가 13장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">15</span></button><button class="chip" data-g="Foundation model" onclick="filterGroup(this.dataset.g,this)">Foundation model<span class="n">6</span></button><button class="chip" data-g="LLM·에이전트" onclick="filterGroup(this.dataset.g,this)">LLM·에이전트<span class="n">2</span></button><button class="chip" data-g="모델 구조" onclick="filterGroup(this.dataset.g,this)">모델 구조<span class="n">3</span></button><button class="chip" data-g="RL·후학습" onclick="filterGroup(this.dataset.g,this)">RL·후학습<span class="n">2</span></button><button class="chip" data-g="벤치마크·분석" onclick="filterGroup(this.dataset.g,this)">벤치마크·분석<span class="n">2</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">17</span></button><button class="chip" data-g="Foundation model" onclick="filterGroup(this.dataset.g,this)">Foundation model<span class="n">6</span></button><button class="chip" data-g="LLM·에이전트" onclick="filterGroup(this.dataset.g,this)">LLM·에이전트<span class="n">2</span></button><button class="chip" data-g="확률 예측" onclick="filterGroup(this.dataset.g,this)">확률 예측<span class="n">1</span></button><button class="chip" data-g="모델 구조" onclick="filterGroup(this.dataset.g,this)">모델 구조<span class="n">3</span></button><button class="chip" data-g="RL·후학습" onclick="filterGroup(this.dataset.g,this)">RL·후학습<span class="n">2</span></button><button class="chip" data-g="벤치마크·분석" onclick="filterGroup(this.dataset.g,this)">벤치마크·분석<span class="n">3</span></button></div>
+  <section>
+    <h2 class="date">2026-12-30 추가 · 2편</h2>
+    <article class="card" id="p-2612.41993" data-group="벤치마크·분석">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.41993" target="_blank" rel="noopener">From Metals to Chips to Compute: Preregistered Tail Forecasts and Shock Cascades with a Topology-Conditioned Generative Model</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.41993</span> · 2026-12-25 · <a href="https://arxiv.org/abs/2612.41993" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">주식·원자재·GPU compute 가격의 극단적 충격 예측에서 위상 조건부 생성 모델 PHINN-2, zero-shot time-series foundation model, 고전 변동성 모델을 사전등록 프로토콜로 비교 평가한 연구입니다. 평가 결과 PHINN-2와 단순 변동성 모델 모두 주식·원자재 꼬리 위험에서 TimesFM 3.0보다 우수했으나, PHINN-2의 위상·극단값·연쇄 구성요소는 ablation 검증에서 유의한 기여를 입증하지 못했습니다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>PHINN-2를 부호 있는 다자산 수익률과 자산 간 t-copula, 비음수 연쇄 행렬로 확장하고, twCRPS 기준의 사전등록 비교 평가와 구성요소 ablation을 수행했습니다. 또한 자산군 간 충격 연쇄 전이 분석과 Chronos-3 배치 공유에 따른 미래 정보 누수 점검을 통해 극단 위험 예측 평가의 실무적 기준을 제시했습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>사전등록 프로토콜과 동일 조건 검증 튜닝으로 모델 선택 편향과 사후 과적합 위험을 엄격히 통제했습니다.</li><li>시점 누수 검증을 통해 Chronos-3 기본 배치 공유 설정이 미래 가격을 참조하는 결함을 찾아내 교정했습니다.</li><li>자체 모델 PHINN-2의 구성요소 ablation 실패와 단순 변동성 모델 대비 한계를 투명하게 보고했습니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: TimesFM 극단 꼬리는 별도 Student-t 확장을 적용했고 foundation model의 fine-tuning은 미검증입니다.</li><li>저자 보고: GPU compute는 단일 AWS 데이터로 충격 표본이 적고 PHINN-2 개발자가 직접 비교를 수행해 독립 재현이 필요합니다.</li><li>해석: 평가가 금융·원자재·GPU 가격 시계열에 국한되어 일반 다중 도메인 시계열 벤치마크로의 일반화는 확인되지 않았습니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">벤치마크 및 평가</span></div><div class="f"><span class="lbl">데이터셋</span><span>Yahoo Finance 일별 주식·ETF(희토류, 반도체, 수요 산업, 광업) 및 원자재 선물(금속·에너지), 공개 AWS spot price 아카이브 기반 GPU compute 가격 지수</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">PHINN-2 Finance</span><span class="cmp">TimesFM 3.0</span><span class="cmp">TimesFM 2.5</span><span class="cmp">Chronos-3</span><span class="cmp">HAR + bootstrap</span><span class="cmp">GARCH-t</span><span class="cmp">GJR-GARCH-t</span><span class="cmp">GJR-GARCH-EVT</span><span class="cmp">EWMA normal</span><span class="cmp">Block bootstrap</span><span class="cmp">Historical simulation</span><span class="cmp">Jump-diffusion</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.38617" data-group="확률 예측">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.38617" target="_blank" rel="noopener">Conformal Prediction for Multivariate Time Series Forecasting Under Heterogeneous Distribution Shifts</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 70 · 프록시 추정">완성도 70</span><span class="badge conf">🎓 ICLR</span></div>
+        <div class="meta"><span class="id">2612.38617</span> · 2026-12-23 · <a href="https://arxiv.org/abs/2612.38617" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">이 논문은 이질적 distribution shift가 발생하는 다변량 시계열 예측에서 변수별 coverage 붕괴를 줄이는 온라인 conformal prediction 기법 BaCR을 제안한다. 사전학습된 예측·분위수 모델을 동결한 채 변수별 tracker의 경계 포화 신호를 통합 recalibrator에 전달하여, 큰 shift가 발생한 변수만 선택적으로 예측 구간을 확장한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>이 논문은 유한 분위수 격자 내 즉각적 온라인 보정을 수행하는 component-wise tracker와 주기적 affine 재보정을 수행하는 unified recalibrator를 포화 신호로 결합한 BaCR을 제안한다. 또한 exchangeability 가정 없이도 성립하는 변수별 경험적 coverage 오차의 정확한 분해를 이론적으로 유도하고, 다중 도메인 벤치마크에서 구간 효율성과 coverage의 균형을 검증한다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>사전학습된 point forecaster와 quantile model을 동결한 채 경량 affine 재보정만 수행해 재학습 비용이 없다.</li><li>tracker의 경계 포화 신호로 큰 shift가 발생한 변수만 선택적으로 확장해 불필요한 구간 팽창을 줄인다.</li><li>exchangeability 가정 없이 성립하는 변수별 coverage 오차 분해와 포화 신호의 상계 관계를 이론적으로 증명했다.</li><li>합성 및 실제 다변량 시계열 데이터와 RNN·Transformer 백본에서 일관된 coverage-효율 균형을 보였다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 임의의 shift나 다중 스텝 지연 피드백에서는 종단간 coverage 수렴이 이론적으로 보장되지 않는다.</li><li>저자 보고: 유한 분위수 격자의 한계로 큰 shift 변수나 높은 목표 coverage에서 undercoverage가 남는다.</li><li>저자 보고: horizon 공유 스케일로 단기 구간이 과대보정될 수 있으며 스텝 크기와 포화 이득 설정에 민감하다.</li><li>해석: 실제 평가가 대기질·교통 데이터와 소형 백본에 한정되어 타 도메인이나 최신 예측 모델로의 일반화는 미검증이다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">확률적 예측 및 보정</span></div><div class="f"><span class="lbl">데이터셋</span><span>합성 벤치마크(heterogeneous AR(1)) 및 실제 다변량 시계열 데이터셋 AIR, LA (METR-LA), BAY (PEMS-BAY), SD (LargeST)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">SCP</span><span class="cmp">NexCP</span><span class="cmp">HopCPT</span><span class="cmp">SPCI</span><span class="cmp">CoRel</span><span class="cmp">ACI</span><span class="cmp">LQT</span><span class="cmp">COP</span><span class="cmp">ECI</span><span class="cmp">Conformal PID</span></span></div></details>
+      </div>
+    </article>
+  </section>
   <section>
     <h2 class="date">2026-12-29 추가 · 2편</h2>
     <article class="card" id="p-2612.42950" data-group="모델 구조">
@@ -325,15 +350,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-29 수집 · 38편)</summary>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.38617" target="_blank" rel="noopener">Conformal Prediction for Multivariate Time Series Forecasting Under Heterogeneous Distribution Shifts</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.38617</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — $\textit{Conformal prediction on multivariate time series forecasting}$ provides intervals that cover true values with high probability, supporting reliable decision-making under uncertainty. Existing conformal methods t…</p></div>
-    </article>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-29 수집 · 36편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.38200" target="_blank" rel="noopener">Causal Zero-Shot State Estimation for Irregular Multivariate Time Series</a></h3>
@@ -622,14 +639,6 @@ article.dd{padding:22px 18px}
       </div>
       <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Deep learning-based approaches in scientific modeling, including end-to-end models, self-supervised encoders, and time-series foundation models, use embeddings as compact representations intended to capture the underlyin…</p></div>
     </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.41993" target="_blank" rel="noopener">From Metals to Chips to Compute: Preregistered Tail Forecasts and Shock Cascades with a Topology-Conditioned Generative Model</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.41993</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Price shocks in critical minerals, semiconductors and computing power are rare, heavy-tailed and possibly linked. We ask whether PHINN-2, a generative model that separates the size of a shock from its topological shape, …</p></div>
-    </article>
   </details>
   <script>
 // Phones start with every card folded to its one-line summary; a linked card opens.
@@ -656,7 +665,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-29 06:20 · WM_surveybot</footer>
+<footer>built 2026-12-30 00:18 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');
