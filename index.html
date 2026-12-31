@@ -151,8 +151,8 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum muted health">상태 · 마지막 카드 작성 <b>2026-12-31</b> · 마지막 실행 2026-12-31 00:05 UTC · 대기 196편 · 마지막 실패 종류 source</p>
-  <h2 class="date">🆕 2026-12-31 추가 · 7편</h2>
+  <p class="sum muted health">상태 · 마지막 카드 작성 <b>2026-12-31</b> · 마지막 실행 2026-12-31 06:05 UTC · 대기 204편</p>
+  <h2 class="date">🆕 2026-12-31 추가 · 15편</h2>
   <ul class="dd-list">
     <li><a href="topic_agentic-robotics.html#p-2612.45239">OmniRUA: A Unified Model for Real-Time and Full-Duplex Robot-Use Agents</a><div class="sum">OmniRUA는 단일 하이브리드 VLM 백본 안에서 실시간 시각 모니터링, 네이티브 음성 인터럽션, 제한된 작업 메모리, 로봇 제어 코드 재계획을 통합한 전이중(full-duplex) 로봇 제어 에이전트입니다. 외부 ASR이나 별도 관측 모델 없이 단일 GPU에서 물리적 로봇을 실시간으로 제어하며 중단과 재계획을 수행합니다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.45193">ORA: A Controlled Study of Scaffolding and Action Abstraction for Open Robot-Use Agents</a><div class="sum">오픈웨이트 언어 모델이 로봇 전용 학습 없이 시뮬레이션 및 실제 로봇을 제어할 수 있도록 지원하는 모듈형 하네스 ORA를 제안하고, 스캐폴딩 구성과 행동 추상화 수준을 통제 실험으로 분석한 논문이다. 오픈웨이트 모델은 보정된 3D 측정값이 필수적이지만 도구 위에서 짧은 Python 프로그램을 작성해 실행·복구하는 방식(compose)으로 장거리 과제를 효과적으로 수행하며, 성공 여부는 VQA보다 에이전트 코딩 능력과 밀접하게 연동된다.</div></li>
@@ -160,7 +160,15 @@ article.dd{padding:22px 18px}
     <li><a href="topic_agentic-robotics.html#p-2612.44887">Safety Doesn&#x27;t Translate: Cross-Lingual Safety Degradation in VLM-Controlled Robots</a><div class="sum">VLM 기반 embodied robot planner의 다국어 안전성 저하를 측정하기 위해, 언어 응답과 물리 행동 계획을 분리 평가하는 이미지 기반 벤치마크 SDT-Bench를 제안한 논문이다. 12개 언어와 10개 VLM 평가 및 SafeAgentBench 시뮬레이션 분석을 통해 저자원 언어에서 유해 행동 계획과 말·행동 불일치가 증가함을 보인다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.44628">GoodRUA: A Practical Recipe for Efficient Post-Training of Robot-Use Agents</a><div class="sum">GoodRUA는 이진 종료 보상 환경에서 Robot-Use Agents(RUAs)의 온라인 GRPO 후학습 효율과 시각 일반화를 개선하는 실용적 레시피를 제안한다. 동적 할당량 샘플링, 비특권 교정 on-policy distillation, 그룹 일관 시각 증강을 결합해 롤아웃 낭비와 고난도 과제의 탐색 정체를 동시에 해결한다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.44088">BEHAVIOR Humanoid: A Large-scale Loco-manipulation Simulation Benchmark for Whole-body Intelligence</a><div class="sum">BEHAVIOR Humanoid는 휴머노이드 로봇 Unitree G1의 전신 이동·조작(loco-manipulation) 지능을 평가하기 위해 5개 씬의 50개 다단계 일상 태스크와 대규모 원격조종 시연 데이터를 제공하는 시뮬레이션 벤치마크다. 이 연구는 SONIC 전신 제어기를 공통 인터페이스로 삼아 최신 visuomotor 정책과 GPT-6.3 Astra 기반 agentic 정책을 통합 하네스에서 비교 평가하고, 장기 전신 협응과 일반화의 한계를 규명한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.48218">What Heuristic Learning Leaves Behind</a><div class="sum">이 논문은 coding agent가 프로그램을 실행하고 실패를 분석해 규칙을 수정하는 heuristic learning 과정에서 코드와 경험 속에 실제로 무엇이 남는지를 분석한다. 로봇 제어, 계획, 게임, 온라인 의사결정 전반의 통제된 개입 실험을 통해, 과거 경험이 단순한 반사 규칙뿐 아니라 상황 구분, 오류 감지, 빠른 온라인 학습 및 탐색 능력으로 이어짐을 보여준다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.47970">RoboMurphy: Benchmarking Closed-Loop Recovery of Robot-Use Agents under Chained Physical Traps</a><div class="sum">RoboMurphy는 일반 목적 VLM 기반 robot-use agent(RUA)가 연쇄 물리 함정 속에서 실패 원인을 추론하고 저수준 연속 모터 제어만으로 폐루프 복구를 수행할 수 있는지 평가하는 Isaac Sim 5.1 벤치마크입니다. 101개 Dual Franka Panda 양팔 조작 태스크를 Trap과 Normal 대조 씬으로 짝지어 평가한 결과, 모델들은 함정 단계가 깊어질수록 성능이 급락하며 특히 implicit dynamics 영역과 장기 정체(plateau) 극복에 큰 한계를 보였습니다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.47935">Reflex-RUA: Fast and Cost-Effective Robot Use Agents via Co-Evolved Wrappers and Mixture-of-Policies</a><div class="sum">Reflex-RUA는 frontier VLM(System 2)과 세분화된 subtask 기반 world-action model인 ReflexWAM(System 1)을 결합한 효율적인 계층적 Robot Use Agent(RUA) 프레임워크이다. Fast-slow mixture-of-policies, 경량 VLM advisor와 fast judge로 구성된 learnable wrapper, 그리고 offline recursive co-evolution을 통해 높은 작업 성능과 낮은 API 비용·실행 시간을 동시에 달성한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.47921">PreMo: Decoding Motion Trajectory from Frozen Vision Language Models for Robot Manipulation</a><div class="sum">PreMo는 frozen VLM이 텍스트 명령을 생성하기 전 단일 prefill의 hidden state에 이미 의도된 로봇 궤적이 담겨 있음을 보이고 이를 직접 읽어 제어하는 프레임워크다. 거친 B-spline 궤적 prefix를 VLM에서 추출한 뒤 경량 기하 조건화 정책이 같은 토큰 시퀀스를 이어 정교화함으로써, 텍스트 생성 에이전트보다 빠르고 정확하며 미지 환경과 실물 로봇으로 zero-shot 전이된다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.47917">RoGeTA: A Hierarchical Real-to-Sim-to-Real Agentic AI Framework for General-Purpose Robotic Tasks</a><div class="sum">RoGeTA는 상위 LLM/VLM의 작업 계획·모니터링과 전통 로보틱스 및 학습된 VLA/IL/RL 정책을 결합한 하이브리드 스킬 라이브러리를 통합하는 계층형 Real-to-Sim-to-Real 에이전트 로봇 프레임워크이다. 물리적 실행 하네스와 신체 상태·지식 누적 메모리, 디지털 트윈 기반 사전 검증을 통해 장기 일상 과제의 신뢰성을 높인다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.47752">CellRUA: A shared runtime for industrial robot-use agents</a><div class="sum">CellRUA는 주문이 발행된 이후 다중 산업용 로봇 작업셀에서 작업 배정, 선택적 2뷰 보정 센싱, 연산별 보고서 승인 과정을 조율하는 공유 런타임이다. MuJoCo 기반 SCARA 로봇 라인에서 rollout 배정으로 정시 납품을 개선하고 큐 인지 트리거로 불필요한 보정 요청을 줄이는 효과를 검증했다.</div></li>
     <li><a href="topic_time-series-forecasting.html#p-2612.45194">Tailrace: Severity-Conditioned Heavy-Tailed Flow Matching for Probabilistic Forecasting of Extreme Troughs in Sleep EEG</a><div class="sum">Tailrace는 generalised Pareto tail을 갖는 강도 회귀와 Student-t 노이즈 기반 conditional flow matching을 결합해 시계열의 극단적 하강을 확률적으로 예측하는 모델입니다. 사전등록된 수면 EEG 제거 실험에서 PHINN-2의 persistent-homology skeleton을 뺀 Tailrace가 더 나은 tail 점수를 기록해, 강도 조건화 모델을 기본선으로 삼아야 함을 제안합니다.</div></li>
+    <li><a href="topic_time-series-forecasting.html#p-2612.48031">Rethinking Historical Exogenous Sequence Encoding for Time Series Forecasting with Known Future Exogenous Variables</a><div class="sum">미래 외생 변수가 알려진 시계열 예측(TSF-X)에서 과거 외생 변수의 전체 시퀀스 인코딩을 배제하고 분리된 스케일 통계량만 활용하는 Selective Conditioning Principle을 제안합니다. 이를 구현한 2단계 모델 FERN은 GL-FER로 미래 외생 변수의 전역·국소 반응을 모델링하고 조건부 잔차 보정을 결합해 다양한 TSF-X 벤치마크에서 전반적으로 가장 우수한 정확도를 달성합니다.</div></li>
+    <li><a href="topic_time-series-forecasting.html#p-2612.47692">A causal residual-state correction framework for industrial time-series forecasting: Coordinating observation feedback and operating-state constraints</a><div class="sum">기준 예측 모델을 재학습하지 않고 관측 피드백 기반 잔차 추정과 운전 상태 제약 조건을 고려한 보정 강도 선택을 분리해 수행하는 온라인 후처리 프레임워크 CRSC를 제안한다. Volve 유정 생산량과 Hill of Towie 풍력 발전 예측에서 다양한 기준 모델과 예측 구간에 걸쳐 예측 오차를 줄이며 미래 정보 누출 없는 비예측성(non-anticipativity)을 검증한다.</div></li>
   </ul>
   <h2 class="date">🆕 2026-12-30 추가 · 21편</h2>
   <ul class="dd-list">
@@ -210,8 +218,8 @@ article.dd{padding:22px 18px}
   </ul>
   <h2 class="date">🔎 수집 중인 주제</h2>
   <ul class="dd-list">
-    <li><a href="topic_agentic-robotics.html"><b>Agentic Robotics</b></a> <span class="muted">· 카드 213장 · 최신 2026-12-29 · 대기 170편 · 주제 요약 2026-12-26</span><div class="src">LLM·VLM·코딩 에이전트가 하네스로 로봇을 제어하는 연구 — 직접 명령, 코드, 스킬/도구, 정책 감독, 기억·자기개선, 벤치마크</div></li>
-    <li><a href="topic_time-series-forecasting.html"><b>시계열 예측</b></a> <span class="muted">· 카드 20장 · 최신 2026-12-29 · 대기 46편 · 주제 요약 2026-12-25</span><div class="src">시계열 foundation model · LLM/에이전트 예측 · 확률 예측 · 예측 모델의 강화학습·후학습 · 벤치마크</div></li>
+    <li><a href="topic_agentic-robotics.html"><b>Agentic Robotics</b></a> <span class="muted">· 카드 219장 · 최신 2026-12-30 · 대기 160편 · 주제 요약 2026-12-26</span><div class="src">LLM·VLM·코딩 에이전트가 하네스로 로봇을 제어하는 연구 — 직접 명령, 코드, 스킬/도구, 정책 감독, 기억·자기개선, 벤치마크</div></li>
+    <li><a href="topic_time-series-forecasting.html"><b>시계열 예측</b></a> <span class="muted">· 카드 22장 · 최신 2026-12-30 · 대기 44편 · 주제 요약 2026-12-25</span><div class="src">시계열 foundation model · LLM/에이전트 예측 · 확률 예측 · 예측 모델의 강화학습·후학습 · 벤치마크</div></li>
   </ul>
   <h2 class="date">🗄 레거시 (수집 중단)</h2>
   <ul class="dd-list">
@@ -219,7 +227,7 @@ article.dd{padding:22px 18px}
   </ul>
   <p class="sum"><a class="btn primary" href="request.html">＋ 주제 추가·상태 변경 요청</a> <span class="muted">요청은 수집 PC가 몇 분 안에 처리합니다 (본인 토큰 필요).</span></p>
 </main>
-<footer>built 2026-12-31 03:35 · WM_surveybot</footer>
+<footer>built 2026-12-31 06:19 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');

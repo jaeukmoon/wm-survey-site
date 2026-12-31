@@ -141,11 +141,33 @@ article.dd{padding:22px 18px}
   <div class="nav"><a class="btn ghost on" aria-current=page data-tab="cards" href="topic_time-series-forecasting.html">논문 카드</a><a class="btn ghost" data-tab="rank" href="topic_time-series-forecasting_rankings.html#rank">모델 순위</a><a class="btn ghost" data-tab="papers" href="topic_time-series-forecasting_rankings.html#papers">논문 성적</a><a class="btn ghost" data-tab="data" href="topic_time-series-forecasting_rankings.html#data">학습 데이터</a></div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_time-series-forecasting_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-25 기준 · 카드 4장 · 이후 추가 16장</span></p>
+  <p class="sum">🧭 <a href="topic_time-series-forecasting_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-25 기준 · 카드 4장 · 이후 추가 18장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">20</span></button><button class="chip" data-g="Foundation model" onclick="filterGroup(this.dataset.g,this)">Foundation model<span class="n">7</span></button><button class="chip" data-g="LLM·에이전트" onclick="filterGroup(this.dataset.g,this)">LLM·에이전트<span class="n">2</span></button><button class="chip" data-g="확률 예측" onclick="filterGroup(this.dataset.g,this)">확률 예측<span class="n">2</span></button><button class="chip" data-g="모델 구조" onclick="filterGroup(this.dataset.g,this)">모델 구조<span class="n">3</span></button><button class="chip" data-g="RL·후학습" onclick="filterGroup(this.dataset.g,this)">RL·후학습<span class="n">3</span></button><button class="chip" data-g="벤치마크·분석" onclick="filterGroup(this.dataset.g,this)">벤치마크·분석<span class="n">3</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">22</span></button><button class="chip" data-g="Foundation model" onclick="filterGroup(this.dataset.g,this)">Foundation model<span class="n">7</span></button><button class="chip" data-g="LLM·에이전트" onclick="filterGroup(this.dataset.g,this)">LLM·에이전트<span class="n">2</span></button><button class="chip" data-g="확률 예측" onclick="filterGroup(this.dataset.g,this)">확률 예측<span class="n">2</span></button><button class="chip" data-g="모델 구조" onclick="filterGroup(this.dataset.g,this)">모델 구조<span class="n">4</span></button><button class="chip" data-g="RL·후학습" onclick="filterGroup(this.dataset.g,this)">RL·후학습<span class="n">4</span></button><button class="chip" data-g="벤치마크·분석" onclick="filterGroup(this.dataset.g,this)">벤치마크·분석<span class="n">3</span></button></div>
   <section>
-    <h2 class="date">2026-12-31 추가 · 1편</h2>
+    <h2 class="date">2026-12-31 추가 · 3편</h2>
+    <article class="card big" id="p-2612.48031" data-group="모델 구조">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.48031" target="_blank" rel="noopener">Rethinking Historical Exogenous Sequence Encoding for Time Series Forecasting with Known Future Exogenous Variables</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge org">🔴 Ant/Robbyant</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.48031</span> · 2026-12-30 · <a href="https://arxiv.org/abs/2612.48031" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">미래 외생 변수가 알려진 시계열 예측(TSF-X)에서 과거 외생 변수의 전체 시퀀스 인코딩을 배제하고 분리된 스케일 통계량만 활용하는 Selective Conditioning Principle을 제안합니다. 이를 구현한 2단계 모델 FERN은 GL-FER로 미래 외생 변수의 전역·국소 반응을 모델링하고 조건부 잔차 보정을 결합해 다양한 TSF-X 벤치마크에서 전반적으로 가장 우수한 정확도를 달성합니다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>조건부 중복성 아래 과거 외생 시퀀스 대신 표본 평균·표준편차만으로도 전체 입력과 동일한 Bayes risk를 유지할 수 있음을 이론적으로 보이고, 표적 이력과 미래 외생 변수에 집중하는 Selective Conditioning Principle을 정립했습니다. 내생 동역학 예측과 GL-FER 모듈을 결합한 1단계 기본 예측 위에 미래 외생 변수 조건부 잔차 MLP로 출력 공간을 보정하는 FERN 아키텍처를 설계하고, 과거 외생 궤적 인코딩이 초단기 예측 구간에서 더 자주 유용함을 실증했습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>과거 외생 변수를 학습 경로에서 분리해 스케일 정렬에만 써서 불필요한 과거 간섭을 줄이고 학습 효율을 높입니다.</li><li>GL-FER가 미래 외생 변수의 구간 전역 상호작용과 표적 예측 기반 시점별 국소 조정을 함께 반영합니다.</li><li>공개 다중 도메인 TSF-X 벤치마크와 실운영 기상 예보 기반 성급 전력 부하 과제 모두에서 일관된 우위를 보입니다.</li><li>이론적 충분 조건 분석과 구간별·노이즈 민감도 실험으로 과거 외생 인코딩의 효용 경계를 규명했습니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 미래 외생 변수 의존도가 높아 기상 예보가 부정확하거나 누락될 경우 실제 운영 환경에서 예측 오차가 커질 수 있습니다.</li><li>저자 보고: 초단기 예측 구간에서는 과거 외생 궤적 인코딩이 더 자주 유리하지만, 현 모델은 구간·불확실성에 따른 선택 메커니즘이 없습니다.</li><li>해석: 융합·보정 가중치와 은닉 차원을 데이터셋·구간별로 개별 고정해야 하며 주요 벤치마크 결과가 대부분 단일 시드 기반입니다.</li><li>해석: 다수 벤치마크가 재분석 자료 등 이상적 미래 대리변수를 쓰고 실운영 부하 데이터는 비공개라 외부 검증에 한계가 있습니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">예측 아키텍처</span></div><div class="f"><span class="lbl">데이터셋</span><span>공개 TSF-X 벤치마크 12종(NP, PJM, BE, FR, DE, Energy, Sdwpfm1, Sdwpfm2, Sdwpfh1, Sdwpfh2, Colbun, Rapel) 및 비공개 성급(province-level) 전력 부하 데이터셋</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">DAG</span><span class="cmp">TimeXer</span><span class="cmp">TFT</span><span class="cmp">TiDE</span><span class="cmp">CrossLinear</span><span class="cmp">Amplifier</span><span class="cmp">xPatch</span><span class="cmp">PatchTST</span><span class="cmp">DLinear</span><span class="cmp">GCGNet</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.47692" data-group="RL·후학습">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.47692" target="_blank" rel="noopener">A causal residual-state correction framework for industrial time-series forecasting: Coordinating observation feedback and operating-state constraints</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.47692</span> · 2026-12-30 · <a href="https://arxiv.org/abs/2612.47692" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">기준 예측 모델을 재학습하지 않고 관측 피드백 기반 잔차 추정과 운전 상태 제약 조건을 고려한 보정 강도 선택을 분리해 수행하는 온라인 후처리 프레임워크 CRSC를 제안한다. Volve 유정 생산량과 Hill of Towie 풍력 발전 예측에서 다양한 기준 모델과 예측 구간에 걸쳐 예측 오차를 줄이며 미래 정보 누출 없는 비예측성(non-anticipativity)을 검증한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>관측 시점에 맞춰 과거 예측 기록과 잔차 피드백을 정렬하는 공통 인터페이스를 통해 Residual KF, EWMA, 회귀 기반 추정기를 교체 가능하게 통합한 모델 비종속적 온라인 잔차 보정 프레임워크를 구축한다. 예측 발행 시점의 운전 상태 제약을 적용해 보관된 후보 예측들의 실현 손실로 보정 강도를 적응 선택함으로써, 지연·결측 피드백과 물리적 제약이 존재하는 환경에서도 인과적 예측 보정을 수행한다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>기준 모델 재학습 없이 온라인 잔차 추정과 적응적 보정 강도 선택을 모듈형으로 결합해 다양한 예측기에 쉽게 적용된다.</li><li>미래 레이블 반사실 실험으로 예측 발행 시점 이후 정보가 개입되지 않는 시간적 비예측성을 엄밀히 검증했다.</li><li>지연·결측 피드백과 shut-in gating 등 운전 상태 제약이 있는 산업 환경에서 경량 온라인 보정 효과를 보였다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 제한된 유정·풍력 터빈 데이터와 기간에서만 검증되어 더 다양한 산업 시스템과 운전 체제에 대한 추가 검증이 필요하다.</li><li>저자 보고: 지연과 결측이 동시에 발생하거나 운전 상태에 종속된 피드백 결측, 잔차 모델의 분산 보정 문제는 후속 연구 과제로 남았다.</li><li>해석: 최근 온라인 적응 및 후처리 기준선(EFC 등)이나 범용 다중 도메인 벤치마크와의 직접 비교가 없어 일반화 우위 판단이 제한적이다.</li><li>해석: 보정 강도 선택이 제곱 오차 기준에 맞춰져 있어 MAE 지표에서는 고정 강도 대비 이점이 일관되지 않고 잔차 자기상관도 남는다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">학습 및 적응</span></div><div class="f"><span class="lbl">데이터셋</span><span>Equinor Volve(일별 유정 생산량), Hill of Towie(풍력 발전 SCADA 출력)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Transformer</span><span class="cmp">LSTM</span><span class="cmp">XGBoost</span><span class="cmp">Direct-output KF</span><span class="cmp">Latest residual</span><span class="cmp">EWMA</span><span class="cmp">Frozen Ridge</span><span class="cmp">Rolling Ridge</span><span class="cmp">MLP</span></span></div></details>
+      </div>
+    </article>
     <article class="card" id="p-2612.45194" data-group="확률 예측">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.45194" target="_blank" rel="noopener">Tailrace: Severity-Conditioned Heavy-Tailed Flow Matching for Probabilistic Forecasting of Extreme Troughs in Sleep EEG</a></h3>
@@ -386,7 +408,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-31 수집 · 46편)</summary>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-31 수집 · 44편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.38200" target="_blank" rel="noopener">Causal Zero-Shot State Estimation for Irregular Multivariate Time Series</a></h3>
@@ -717,22 +739,6 @@ article.dd{padding:22px 18px}
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.48031" target="_blank" rel="noopener">Rethinking Historical Exogenous Sequence Encoding for Time Series Forecasting with Known Future Exogenous Variables</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.48031</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — In time series forecasting with exogenous variables (TSF-X), many models encode full covariate histories even when future covariates are known or reliably estimated, although target history may already reflect past exoge…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.47692" target="_blank" rel="noopener">A causal residual-state correction framework for industrial time-series forecasting: Coordinating observation feedback and operating-state constraints</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.47692</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Industrial forecasting models may exhibit persistent errors as operating conditions evolve, while the feedback needed for correction becomes available only after forecast issuance. We propose a causal residual-state corr…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.46883" target="_blank" rel="noopener">A Paired Evaluation of Time-Series Foundation Models Under Subject and Class Shift</a></h3>
         <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
         <div class="meta"><span class="id">2612.46883</span></div>
@@ -781,7 +787,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-31 03:35 · WM_surveybot</footer>
+<footer>built 2026-12-31 06:19 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');
