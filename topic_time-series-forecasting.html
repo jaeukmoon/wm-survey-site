@@ -141,9 +141,23 @@ article.dd{padding:22px 18px}
   <div class="nav"><a class="btn ghost on" aria-current=page data-tab="cards" href="topic_time-series-forecasting.html">논문 카드</a><a class="btn ghost" data-tab="rank" href="topic_time-series-forecasting_rankings.html#rank">모델 순위</a><a class="btn ghost" data-tab="papers" href="topic_time-series-forecasting_rankings.html#papers">논문 성적</a><a class="btn ghost" data-tab="data" href="topic_time-series-forecasting_rankings.html#data">학습 데이터</a></div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_time-series-forecasting_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-25 기준 · 카드 4장 · 이후 추가 15장</span></p>
+  <p class="sum">🧭 <a href="topic_time-series-forecasting_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-25 기준 · 카드 4장 · 이후 추가 16장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">19</span></button><button class="chip" data-g="Foundation model" onclick="filterGroup(this.dataset.g,this)">Foundation model<span class="n">7</span></button><button class="chip" data-g="LLM·에이전트" onclick="filterGroup(this.dataset.g,this)">LLM·에이전트<span class="n">2</span></button><button class="chip" data-g="확률 예측" onclick="filterGroup(this.dataset.g,this)">확률 예측<span class="n">1</span></button><button class="chip" data-g="모델 구조" onclick="filterGroup(this.dataset.g,this)">모델 구조<span class="n">3</span></button><button class="chip" data-g="RL·후학습" onclick="filterGroup(this.dataset.g,this)">RL·후학습<span class="n">3</span></button><button class="chip" data-g="벤치마크·분석" onclick="filterGroup(this.dataset.g,this)">벤치마크·분석<span class="n">3</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">20</span></button><button class="chip" data-g="Foundation model" onclick="filterGroup(this.dataset.g,this)">Foundation model<span class="n">7</span></button><button class="chip" data-g="LLM·에이전트" onclick="filterGroup(this.dataset.g,this)">LLM·에이전트<span class="n">2</span></button><button class="chip" data-g="확률 예측" onclick="filterGroup(this.dataset.g,this)">확률 예측<span class="n">2</span></button><button class="chip" data-g="모델 구조" onclick="filterGroup(this.dataset.g,this)">모델 구조<span class="n">3</span></button><button class="chip" data-g="RL·후학습" onclick="filterGroup(this.dataset.g,this)">RL·후학습<span class="n">3</span></button><button class="chip" data-g="벤치마크·분석" onclick="filterGroup(this.dataset.g,this)">벤치마크·분석<span class="n">3</span></button></div>
+  <section>
+    <h2 class="date">2026-12-31 추가 · 1편</h2>
+    <article class="card" id="p-2612.45194" data-group="확률 예측">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.45194" target="_blank" rel="noopener">Tailrace: Severity-Conditioned Heavy-Tailed Flow Matching for Probabilistic Forecasting of Extreme Troughs in Sleep EEG</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 48 · 프록시 추정">완성도 48</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.45194</span> · 2026-12-28 · <a href="https://arxiv.org/abs/2612.45194" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">Tailrace는 generalised Pareto tail을 갖는 강도 회귀와 Student-t 노이즈 기반 conditional flow matching을 결합해 시계열의 극단적 하강을 확률적으로 예측하는 모델입니다. 사전등록된 수면 EEG 제거 실험에서 PHINN-2의 persistent-homology skeleton을 뺀 Tailrace가 더 나은 tail 점수를 기록해, 강도 조건화 모델을 기본선으로 삼아야 함을 제안합니다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>극단값 이론 기반의 강도 예측·스케일링과 heavy-tailed flow matching을 결합한 확률적 예측 모델 Tailrace를 제시하고, 관측되지 않는 잠재 위상 skeleton 조건화가 추정 오차와 선택 편향을 유발할 수 있음을 이론적으로 분석합니다. 또한 사전등록된 제거 실험과 다중 도메인 선행 결과 종합을 통해 위상적 조건화보다 단순한 강도 조건화 모델을 우선 검증해야 한다는 방법론적 기준을 제안합니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>제거 실험을 사전등록하고 탐색적 비교와 명확히 구분해 사후 가설화 편향을 줄였습니다.</li><li>강도 스케일링과 Student-t flow matching만으로 위상 구조 없이 모든 평가 데이터셋에서 일관된 우위를 보였습니다.</li><li>잠재 skeleton 조건화가 사전분포·구현·선택 오차를 유발해 예측을 해칠 수 있음을 이론적으로 규명했습니다.</li><li>가설과 다른 결과를 투명하게 보고하고 여러 도메인 선행 결과를 종합해 모델 설계 기준을 제시했습니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 수면 EEG에 학습된 Tailrace를 zero-shot TimesFM 3.0과 비교해 공정한 아키텍처 대조가 어렵습니다.</li><li>저자 보고: 다른 diffusion·flow-matching 모델이나 fine-tuned 파운데이션 모델 비교가 없고 tail 확률도 과소추정합니다.</li><li>저자 보고: 단기 단변량 하방 극단값에 국한되며 시점별 주변 점수만 써 전체 생성 경로의 현실성은 검증하지 못했습니다.</li><li>해석: 신규 실험이 수면 EEG 단일 도메인에 집중돼 표준 다중 도메인 시계열 벤치마크에서의 독립적 일반화 검증이 필요합니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">확률적 예측</span></div><div class="f"><span class="lbl">데이터셋</span><span>DREAM database(각성 직전 수면 EEG 공개 데이터셋 모음)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">PHINN-2</span><span class="cmp">TimesFM 3.0</span><span class="cmp">AR(16)</span></span></div></details>
+      </div>
+    </article>
+  </section>
   <section>
     <h2 class="date">2026-12-30 추가 · 4편</h2>
     <article class="card" id="p-2612.46161" data-group="Foundation model">
@@ -372,7 +386,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-30 수집 · 43편)</summary>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-30 수집 · 41편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.38200" target="_blank" rel="noopener">Causal Zero-Shot State Estimation for Irregular Multivariate Time Series</a></h3>
@@ -663,22 +677,6 @@ article.dd{padding:22px 18px}
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.45236" target="_blank" rel="noopener">PHINN-2: Topology-Conditioned Probabilistic Forecasting of Geomagnetic Storm Recovery in Hourly Dst</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.45236</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Probabilistic forecasts of the geomagnetic Dst index are most valuable during intense storms, which are rare and poorly represented in training data. We present PHINN-2, a generative forecaster that conditions a flow-mat…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.45194" target="_blank" rel="noopener">Tailrace: Severity-Conditioned Heavy-Tailed Flow Matching for Probabilistic Forecasting of Extreme Troughs in Sleep EEG</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.45194</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Generative forecasters for rare events are often given extra structure, such as a topological description of the event, on the assumption that structure helps where data are scarce. We describe Tailrace, a probabilistic …</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.44799" target="_blank" rel="noopener">Echo State Networks for Time Series Forecasting: Literature Review and Bibliometric Analysis</a></h3>
         <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
         <div class="meta"><span class="id">2612.44799</span></div>
@@ -743,7 +741,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-30 06:20 · WM_surveybot</footer>
+<footer>built 2026-12-31 00:18 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');
