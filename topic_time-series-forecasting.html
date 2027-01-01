@@ -141,9 +141,23 @@ article.dd{padding:22px 18px}
   <div class="nav"><a class="btn ghost on" aria-current=page data-tab="cards" href="topic_time-series-forecasting.html">논문 카드</a><a class="btn ghost" data-tab="rank" href="topic_time-series-forecasting_rankings.html#rank">모델 순위</a><a class="btn ghost" data-tab="papers" href="topic_time-series-forecasting_rankings.html#papers">논문 성적</a><a class="btn ghost" data-tab="data" href="topic_time-series-forecasting_rankings.html#data">학습 데이터</a></div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_time-series-forecasting_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-25 기준 · 카드 4장 · 이후 추가 18장</span></p>
+  <p class="sum">🧭 <a href="topic_time-series-forecasting_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2027-01-01 기준 · 카드 23장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">22</span></button><button class="chip" data-g="Foundation model" onclick="filterGroup(this.dataset.g,this)">Foundation model<span class="n">7</span></button><button class="chip" data-g="LLM·에이전트" onclick="filterGroup(this.dataset.g,this)">LLM·에이전트<span class="n">2</span></button><button class="chip" data-g="확률 예측" onclick="filterGroup(this.dataset.g,this)">확률 예측<span class="n">2</span></button><button class="chip" data-g="모델 구조" onclick="filterGroup(this.dataset.g,this)">모델 구조<span class="n">4</span></button><button class="chip" data-g="RL·후학습" onclick="filterGroup(this.dataset.g,this)">RL·후학습<span class="n">4</span></button><button class="chip" data-g="벤치마크·분석" onclick="filterGroup(this.dataset.g,this)">벤치마크·분석<span class="n">3</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">23</span></button><button class="chip" data-g="Foundation model" onclick="filterGroup(this.dataset.g,this)">Foundation model<span class="n">7</span></button><button class="chip" data-g="LLM·에이전트" onclick="filterGroup(this.dataset.g,this)">LLM·에이전트<span class="n">2</span></button><button class="chip" data-g="확률 예측" onclick="filterGroup(this.dataset.g,this)">확률 예측<span class="n">2</span></button><button class="chip" data-g="모델 구조" onclick="filterGroup(this.dataset.g,this)">모델 구조<span class="n">4</span></button><button class="chip" data-g="RL·후학습" onclick="filterGroup(this.dataset.g,this)">RL·후학습<span class="n">4</span></button><button class="chip" data-g="벤치마크·분석" onclick="filterGroup(this.dataset.g,this)">벤치마크·분석<span class="n">4</span></button></div>
+  <section>
+    <h2 class="date">2027-01-01 추가 · 1편</h2>
+    <article class="card" id="p-2612.46637" data-group="벤치마크·분석">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.46637" target="_blank" rel="noopener">Understanding the Role of History in Time Series Foundation Models</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.46637</span> · 2026-12-29 · <a href="https://arxiv.org/abs/2612.46637" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">이 논문은 time series foundation model(TSFM)이 사전학습을 통해 긴 과거 이력으로부터 현재 시스템의 동역학(transition pattern)을 추론하고 은닉 상태에 표상하는 메커니즘을 이론과 실험으로 규명한다. GIFT-Eval 실데이터, 제어된 합성 동역학 시스템, 그리고 Chronos-2·TimesFM 2.5·Timestral-209M의 어텐션 경로 개입 분석을 통해 도메인 다양성, 이력 페어링, 학습 패턴 상관관계가 예측 전이에 미치는 역할을 분해한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>서로 상반된 예측을 요구하는 도메인들이 어떻게 과거 전이 추론 능력을 공통으로 강화하는지 이론적으로 유도하고, 실데이터에서 도메인 혼합과 이력-타깃 페어링의 효과를 분리했다. 또한 합성 동역학 개입, 선형 프로빙, 공개 TSFM의 key-value 교환 실험으로 학습 패턴의 스팬과 상관관계, 그리고 어텐션 경로가 이력 활용 방식을 결정함을 보였다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>이력 셔플링과 도메인 홀드아웃 설계로 도메인 다양성과 이력 페어링의 기여를 깔끔하게 분리했다.</li><li>합성 시스템의 이력 편집으로 학습 패턴 상관관계가 상태 간 증거 공유 방향을 결정함을 직접 입증했다.</li><li>선형 프로빙과 key-value 교환으로 은닉 상태의 동역학 표상과 공개 TSFM별 어텐션 경로 차이를 밝혔다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 학습에 없던 시차(lag)나 친숙한 패턴의 시차 이동에서는 예측 성능이 무작위 수준으로 떨어졌다.</li><li>저자 보고: 공개 TSFM의 최근 은닉 상태가 실제 시계열에서 어떤 동역학을 표상하는지는 미해결 과제로 남았다.</li><li>저자 보고: 실데이터 실험에서 소규모 patch Transformer는 단순 계절성 기준선(Calendar Median)을 넘지 못했다.</li><li>해석: 도메인 혼합과 페어링 분리 실험은 소규모 모델에 국한되어 대형 사전학습 TSFM에도 동일하게 성립하는지 추가 검증이 필요하다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">벤치마크 및 분석</span></div><div class="f"><span class="lbl">데이터셋</span><span>GIFT-Eval 다중 도메인 실데이터(Energy, Nature, Transport, Web/CloudOps 등)와 제어된 합성 동역학 시스템(phase 및 bin 전이 계열)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Chronos-2</span><span class="cmp">TimesFM 2.5</span><span class="cmp">Timestral-209M</span><span class="cmp">Patch Transformer</span><span class="cmp">Causal Transformer</span><span class="cmp">Pooled model</span><span class="cmp">Calendar Median</span><span class="cmp">Seasonal Naive</span></span></div></details>
+      </div>
+    </article>
+  </section>
   <section>
     <h2 class="date">2026-12-31 추가 · 3편</h2>
     <article class="card big" id="p-2612.48031" data-group="모델 구조">
@@ -408,7 +422,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <details>
-    <summary class="date">⏳ 요약 전 후보 (2026-12-31 수집 · 44편)</summary>
+    <summary class="date">⏳ 요약 전 후보 (2026-12-31 수집 · 42편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.38200" target="_blank" rel="noopener">Causal Zero-Shot State Estimation for Irregular Multivariate Time Series</a></h3>
@@ -739,22 +753,6 @@ article.dd{padding:22px 18px}
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.46883" target="_blank" rel="noopener">A Paired Evaluation of Time-Series Foundation Models Under Subject and Class Shift</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.46883</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Monitoring models are trained on some patients or machines and deployed on others. A detector should generalize to unseen subjects while still flagging classes that were absent from training. This paper evaluates whether…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.46637" target="_blank" rel="noopener">Understanding the Role of History in Time Series Foundation Models</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.46637</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — A time series foundation model can forecast across domains where the same recent trend calls for opposite predictions. Longer histories often help, but what does pretraining teach a model to do with them? We hypothesize …</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.46635" target="_blank" rel="noopener">TempusRADAR: Exploiting Multi-View Complementarity by Inferring Target-Forecast Geometry for Time Series Forecasting</a></h3>
         <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
         <div class="meta"><span class="id">2612.46635</span></div>
@@ -787,7 +785,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2026-12-31 06:19 · WM_surveybot</footer>
+<footer>built 2027-01-01 00:19 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');
