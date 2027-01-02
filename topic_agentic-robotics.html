@@ -151,9 +151,111 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2026-12-26 기준 · 카드 142장 · 이후 추가 83장</span></p>
+  <p class="sum">🧭 <a href="topic_agentic-robotics_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2027-01-02 기준 · 카드 234장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">225</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">15</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">29</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">22</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">18</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">58</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">79</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">4</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">234</span></button><button class="chip" data-g="Direct control" onclick="filterGroup(this.dataset.g,this)">Direct control<span class="n">17</span></button><button class="chip" data-g="Code as policy" onclick="filterGroup(this.dataset.g,this)">Code as policy<span class="n">30</span></button><button class="chip" data-g="Supervisor" onclick="filterGroup(this.dataset.g,this)">Supervisor<span class="n">22</span></button><button class="chip" data-g="Skills/tools" onclick="filterGroup(this.dataset.g,this)">Skills/tools<span class="n">19</span></button><button class="chip" data-g="Self-improvement" onclick="filterGroup(this.dataset.g,this)">Self-improvement<span class="n">59</span></button><button class="chip" data-g="Harness/benchmark" onclick="filterGroup(this.dataset.g,this)">Harness/benchmark<span class="n">83</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">4</span></button></div>
+  <section>
+    <h2 class="date">2027-01-02 추가 · 9편</h2>
+    <article class="card" id="p-2612.50262" data-group="Direct control">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.50262" target="_blank" rel="noopener">ZYT-MoBoT-0.5: A Generalist Robot Mobility System</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.50262</span> · 2026-12-31 · <a href="https://arxiv.org/abs/2612.50262" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">공간 추론과 실시간 모션 제어를 결합해 장기 자율 주행을 수행하는 로봇 이동 에이전트 시스템인 MoBoT Agent System과 두 VLM(MoBoT 0.5 Flash, MoBoT 0.5 Lite)을 제안합니다. 모빌리티 에이전트는 다양한 로봇 형태에 맞춰 목표점, B-spline 궤적, 이산 행동을 직접 생성하며, 필요 시 외부 도구를 쓰는 일반 에이전트나 하위 에이전트 위임을 통해 복잡한 실세계 주행 과제를 해결합니다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>실측 주행 기록, 3DGS 기반 시뮬레이션, 웹 이미지·영상을 통합한 대규모 데이터 구축 파이프라인과 사전학습·어닐링·공동 SFT(DAgger)·온라인 RL(GSPO)의 4단계 학습 체계를 통해 단일 모델 주행과 다중 에이전트 협업을 모두 지원하는 범용 로봇 이동 시스템을 구축했습니다. 주행 데이터와 공간 추론·주행 장면 이해 VQA 데이터를 함께 학습시켜 내비게이션 벤치마크, 공간·주행 추론 평가, 실세계 장기 주행 시연 전반에서 일반화 성능과 추론 비용 효율을 입증했습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>목표점, B-spline 궤적, 이산 행동을 모두 지원해 사륜·사족·휴머노이드 등 다양한 로봇에 통합 적용할 수 있습니다.</li><li>Flash와 Lite의 적응형 하위 작업 위임과 외부 도구 활용 일반 에이전트를 결합해 장기 주행과 저지연 제어를 함께 달성합니다.</li><li>실측·시뮬레이션·웹 영상과 공간·주행 VQA를 공동 학습하고 DAgger·GSPO RL로 일반화와 추론 효율을 높였습니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 모빌리티 에이전트의 일반 능력과 추론 효율 한계로 외부 일반 에이전트와 하위 에이전트 위임에 의존합니다.</li><li>저자 보고: 현재 시스템은 이동(mobility)에 국한되어 있으며 물체 조작(manipulation) 기능은 향후 과제로 남아 있습니다.</li><li>해석: 다중 에이전트 위임과 일반 에이전트의 도구 활용 효과는 정성 시연만 제시되어 정량적 절제 실험과 실세계 성공률 검증이 부족합니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">직접 제어</span></div><div class="f"><span class="lbl">데이터셋</span><span>학습에는 자체 실세계 주행 기록, 3DGS 기반 실내외 시뮬레이션 궤적, Mapillary·LocateAnything·웹 1인칭 영상과 TextVQA·VQA v2·Visual Genome·GQA·LLaVA-OneVision 기반 VQA 데이터를 사용했으며, 평가는 VLN-CE(R2R, RxR), HM3D-OVON, HM3D v2, ABot OVON, ABot POI, EVT-Bench 및 공간 추론(RoboBench, RoboSpatialHome, MMSI-Bench 등)·주행 이해(DriveAction EN, LingoQA-val, WaymoQA 등) 벤치마크와 실세계 시연에서 수행했습니다.</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Compass 1</span><span class="cmp">Qwen-RobotNav-4B</span><span class="cmp">LightNav-0.5</span><span class="cmp">ABot-N1</span><span class="cmp">DeepSeek-V4.1-Flash-1017</span><span class="cmp">GPT-6.1 Sol</span><span class="cmp">GPT-6 Astra</span><span class="cmp">Qwen3.8-Flash-Next</span><span class="cmp">Qwen3.5-122B-A10B</span><span class="cmp">Qwen3.5-4B Instruct</span><span class="cmp">RynnBrain 4B</span><span class="cmp">MiMo-Embodied-7B</span><span class="cmp">Qwen-Drive-1.0</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.50100" data-group="Harness/benchmark">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.50100" target="_blank" rel="noopener">DexTactile-Harness: Visuotactile In-Context Learning for Dexterous Manipulation</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 56 · 프록시 추정">완성도 56</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.50100</span> · 2026-12-31 · <a href="https://arxiv.org/abs/2612.50100" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">DexTactile-Harness는 가중치 업데이트나 제어기 수정 없이 closed-source multimodal agent가 시각·촉각 시연으로부터 in-context learning을 수행해 다지 로봇 조작을 제어하도록 돕는 프레임워크이다. 오프라인 에이전트가 시연의 접촉 패턴을 작업 단계와 연결해 task package로 정리하고, 온라인 에이전트가 이를 참고해 실시간 촉각 피드백을 해석하며 다음 action chunk를 계획한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>각 벤치마크의 네이티브 촉각 인터페이스를 그대로 유지하면서 오프라인 visuotactile ICL 패키지(지침·참조·도구) 생성과 온라인 촉각 피드백을 결합해 다지 양손 조작으로 확장하였다. Bench2Dex와 접촉 중심의 DexJoCo2 태스크에서 시각 정보만 쓰는 visual ICL 베이스라인 대비 향상된 조작 성공률을 보이며 촉각 기반 하네스 설계의 효과를 검증하였다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>모델 가중치 학습이나 로봇 제어기 수정 없이 각 벤치마크의 네이티브 촉각 인터페이스를 그대로 활용한다.</li><li>오프라인 에이전트가 시연의 접촉 변화를 작업 단계와 연결해 재사용 가능한 읽기 전용 task package로 구조화한다.</li><li>Bench2Dex와 DexJoCo2에서 visual ICL 베이스라인 대비 향상된 성공률을 보이며 태스크 실패를 줄인다.</li><li>오프라인 촉각 준비와 온라인 촉각 피드백을 독립적으로 켜고 끌 수 있는 모듈형 하네스 구조를 제공한다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 오프라인·온라인 촉각 요소의 개별 기여를 분리하는 ablation 실험(B·C 조건)이 아직 수행되지 않았다.</li><li>저자 보고: DexJoCo2에서 visual ICL 대비 에피소드 평균 실행 시간이 길어지고 스텝 한도에 더 자주 도달한다.</li><li>저자 보고: 촉각 피드백이 action chunk 경계에서만 제공되어 진행 중인 동작을 접촉에 따라 즉시 중단·보정하지 못한다.</li><li>해석: 평가가 시뮬레이션 환경과 closed-source 모델에 한정되어 실물 로봇 전이와 오픈 모델 일반화는 검증되지 않았다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">모델 정책 하네스·평가</span></div><div class="f"><span class="lbl">데이터셋</span><span>Bench2Dex, DexJoCo2 (시뮬레이션 양손 다지 조작 벤치마크; Grayscale TacMap 및 TacMap-LI depth·force·torque 센서 포함)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">GPT-6-Astra</span><span class="cmp">GPT-6.2-Astra</span><span class="cmp">RoboRSI</span><span class="cmp">π0.5</span><span class="cmp">Visual ICL (A)</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.50057" data-group="Self-improvement">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.50057" target="_blank" rel="noopener">RoboLesson: Closing the Learning Loop for Robot-Use Agents via Adaptive Curricula</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.50057</span> · 2026-12-31 · <a href="https://arxiv.org/abs/2612.50057" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">RoboLesson은 robot-use agent의 시뮬레이션 실행 피드백으로 약점을 진단하고 맞춤형 장면과 검증된 경험을 생성해 반복 학습하는 폐루프 학습 시스템이다. 적응형 커리큘럼으로 취약한 환경 조건과 오류 의사결정 단계를 함께 선별해 교정 지도를 제공함으로써, 정적 커리큘럼 대비 작업 수행 능력을 꾸준히 높이면서 범용 시각 능력도 유지한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>장면·과제 공급, 통합 도구 인터페이스 기반 시뮬레이션 실행, 약점 진단, 참조 검증 경험 생성, 모델 업데이트 및 재평가를 자동화한 폐루프 시스템 RoboLesson을 제안했다. 통제된 장면 변형 비교와 반사실적 reference continuation을 결합한 장면·행동 통합 적응형 커리큘럼으로 제한된 예산 내 환경 연습과 교정 지도를 공동 배분한다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>장면·행동 통합 적응형 커리큘럼이 여러 Qwen 모델 규모에서 정적 커리큘럼과 단일 축 변형을 일관되게 능가한다.</li><li>반복 학습과 TIES 병합을 결합해 범용 시각 능력을 유지하면서 하위 기술 성과를 미지도 상위 과제(L4)로 전이한다.</li><li>과제 어댑터 구조로 자체 과제군뿐 아니라 R2R-CE와 VIGIL 같은 외부 벤치마크에도 동일 루프를 확장 적용할 수 있다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 자체 벤치마크는 시뮬레이션의 이상화된 도구 실행을 가정하며 L5·L6 장기 과제는 평가 범위에서 제외했다.</li><li>저자 보고: RL과의 비용 비교에서 피드백 기반 SFT의 경험 생성 및 모델 병합 오버헤드는 제외되었다.</li><li>해석: 시뮬레이터 상태 복원과 reference program에 의존하고 실제 로봇 실험이 없어 sim-to-real 검증이 부족하다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">자기 개선</span></div><div class="f"><span class="lbl">데이터셋</span><span>SAGE-3D 및 AVeG 생성 환경 기반 자체 L1–L4 embodied task suite, 외부 벤치마크 R2R-CE·VIGIL, 범용 시각 벤치마크 CV-Bench 2D/3D·BLINK·ERQA·RoboVQA·RealWorldQA·MMBench_DEV_EN</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Qwen3.5-2B</span><span class="cmp">Qwen3.8-27B</span><span class="cmp">Qwen3.6-35B-A3B</span><span class="cmp">StreamVLN-8B</span><span class="cmp">Static-Curriculum</span><span class="cmp">RL fine-tuning</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.50021" data-group="Direct control">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.50021" target="_blank" rel="noopener">StickRUA: From Mind to Humanoid Motion with Stick Figures</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.50021</span> · 2026-12-31 · <a href="https://arxiv.org/abs/2612.50021" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">StickRUA는 사전학습된 추론 에이전트(System 2)가 언어 지시와 온보드 관측으로부터 머리·골반·양 손목·양 발목의 동기화된 stick-figure 모션 프로그램을 직접 작성해 휴머노이드 전신을 제어하는 프레임워크입니다. 단일 전신 정책 StickMimic(System 0)이 정밀 상호작용·고동적 동작·지형 주파에 맞춰 추적 피드백을 전환하며 이를 실행하고, 에이전트가 단계별 실행 결과를 관측해 다음 동작을 폐루프로 재계획합니다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>여섯 신체 부위의 동기화된 궤적 인터페이스와 조건별 추적 피드백·보상·크리틱을 결합한 통합 전신 정책 StickMimic을 공동 설계하여, 별도의 System 1 정책 학습 없이도 추론 에이전트가 장면 기하 질의와 단계별 재계획을 통해 정밀 조작·고동적 동작·지형 주파·복합 과제를 수행할 수 있게 합니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>여섯 신체 부위 궤적으로 에이전트가 전신 협응과 타이밍을 직접 지정하면서도 균형·접촉 제어는 정책에 위임합니다.</li><li>단일 StickMimic 정책이 추적 조건에 따라 피드백과 지형 입력을 전환해 정밀·고동적·지형 과제를 모두 수행합니다.</li><li>LiDAR 투영 기반 기하 질의와 단계별 관측 재계획을 결합해 객체 상호작용과 다단계 복합 과제의 신뢰성을 높였습니다.</li><li>시뮬레이션과 실물 휴머노이드 AGIBOT X2 모두에서 매 시행 새 프로그램을 생성하는 완전 자율 실행을 검증했습니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 정확한 신체 동작만으로는 객체 접촉·변위가 보장되지 않아 객체 상호작용과 단계 간 회복이 과제로 남습니다.</li><li>저자 보고: 다단계 복합 과제에서는 이전 단계의 최종 자세와 정지 위치에 따라 후속 동작이 실패하기 쉽습니다.</li><li>해석: Unitree G1과 AGIBOT X2 등 로봇 플랫폼마다 별도의 StickMimic 정책을 대규모 모션 데이터로 학습해야 합니다.</li><li>해석: 실물 로봇 평가에는 베이스라인 비교가 없고, 자체 벤치마크 성공 판정이 전문가 검증에 의존합니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">직접 제어</span></div><div class="f"><span class="lbl">데이터셋</span><span>StickMimic 학습에는 BONES-SEED, MotionDecode, AMASS 모션 코퍼스를 사용했으며, 평가는 MuJoCo(Unitree G1)와 실물 로봇(AGIBOT X2)에서 Precision, Perception, Interaction, Terrain, Dynamic, Composite 범주로 구성된 자체 벤치마크로 수행했습니다.</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">λ0 + SONIC</span><span class="cmp">HuGo + SONIC</span><span class="cmp">RUA + SONIC</span><span class="cmp">RUA + METATRON</span><span class="cmp">RUA + ScaleBFM</span><span class="cmp">RUA + SteerWBC</span><span class="cmp">RUA + InterTrack</span></span></div></details>
+      </div>
+    </article>
+    <article class="card big" id="p-2612.49995" data-group="Skills/tools">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.49995" target="_blank" rel="noopener">MemoWrist: Spatial Memory for Real-Time Robot Manipulation with a Single Wrist Camera</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge org">🔴 NVIDIA</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.49995</span> · 2026-12-31 · <a href="https://arxiv.org/abs/2612.49995" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">MemoWrist는 단일 손목 RGB-D 카메라 스캔으로 재구성한 3D 공간 메모리를 BEV 이미지와 pointmap으로 변환해, 외부 카메라 없이도 VLA 정책이 시야 밖 맥락을 활용해 실시간 조작하도록 돕는 프레임워크다. 또한 동일한 3D 공간 메모리를 범용 멀티모달 LLM 에이전트에 제공해 미지의 환경에서 pick 및 place 스킬을 계획하고 실행 결과를 검증·재시도하는 폐루프 협업을 보인다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>손목 카메라의 캘리브레이션과 고유수용성 자세로 로봇 기준 좌표계의 TSDF 메쉬 공간 메모리를 구축해 π0.5와 PointmapVLA 같은 기존 VLA 백본에 플러그인 형태로 결합하고, LIBERO-RAND·Glyph·VegiReal2Sim 벤치마크로 일반화와 실로봇 전이를 검증했다. 나아가 ChatGPT 6 Astra 및 Claude Opus 5.5 에이전트가 주석된 BEV 메모리와 객체 좌표를 바탕으로 경로점과 로컬 pick·place 스킬을 호출하고 손목 영상과 그리퍼 상태로 계속·재시도·중단을 결정하는 제로샷 협업 파이프라인을 제시했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>외부 고정 카메라 없이 단일 손목 카메라만으로 시야 가림과 환경 변화에 강건한 실시간 조작을 구현한다.</li><li>재구성한 3D 메쉬에서 BEV 이미지와 pointmap을 렌더링해 RGB 및 기하 기반 VLA 백본에 범용적으로 연결된다.</li><li>동일한 3D 공간 메모리를 LLM 에이전트와 공유해 미지의 환경과 객체에서도 스킬 계획과 실패 재시도를 제로샷으로 수행한다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 스캔 시점의 정적 3D 메모리를 유지해 물체 이동이 반영되지 않으며, 실험도 탁상 pick-and-place 작업에 국한된다.</li><li>저자 보고: LLM 에이전트 계획·검증 지연이 정책 제어보다 훨씬 길어 스킬 간 개입만 가능하며, 잘못된 배치를 허용하는 실패도 발생한다.</li><li>해석: 핵심 방법과 본 실험은 VLA 파인튜닝에 집중돼 있으며, LLM 에이전트 협업 검증은 시뮬레이션 단일 지시 데모에 머문다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">스킬 오케스트레이션</span></div><div class="f"><span class="lbl">데이터셋</span><span>LIBERO-RAND, Glyph, VegiReal2Sim, LIBERO, LIBERO-Plus, RoboCasa, RoboLab 환경</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">π0.5</span><span class="cmp">PointmapVLA</span><span class="cmp">MemoryVLA</span><span class="cmp">MME-VLA</span><span class="cmp">NativeMEM</span><span class="cmp">SimpleMemVLA</span><span class="cmp">Flex-π</span><span class="cmp">ImageWAM</span><span class="cmp">ABot-M0</span><span class="cmp">InternVLA-A1.5</span><span class="cmp">MolmoAct2</span><span class="cmp">ChatGPT 6 Astra</span><span class="cmp">Claude Opus 5.5</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.49932" data-group="Harness/benchmark">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.49932" target="_blank" rel="noopener">InsertHarness: Active Contact Sensing and Seating Verification for Peg-in-Hole Assembly with a Frozen Robot-Use Agent</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 52 · 프록시 추정">완성도 52</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.49932</span> · 2026-12-31 · <a href="https://arxiv.org/abs/2612.49932" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">InsertHarness는 가중치가 고정된 vision-language robot-use agent가 끼임 상태의 peg-in-hole 조립에서 교정 방향을 진단하고 체결 완료 여부를 능동적으로 검증할 수 있도록 설계된 도구 인터페이스입니다. 왕복 탐색 중 외향 끝점의 하중 변화와 복귀 후 잔류 편차를 분리해 제공하고, 하중 해제 후 재접촉 및 횡방향 저항 검사 도구를 노출함으로써 고정 에이전트의 정체 회복과 성공 인식 능력을 크게 높였습니다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>시각 기반 tip 추정과 가드된 탐색·이송·하중 해제·교정 동작을 통합한 도구 인터페이스를 구축하고, 방향성 접촉 탐색(probe_contact)과 능동 체결 검증(verify_bottom)을 독립 도구로 제공했습니다. 동일한 동작 집합에서 여러 접촉 피드백 인터페이스를 통제 비교해, 왕복 탐색의 중간 끝점 응답을 보존하는 것이 고정 에이전트의 교정 의사결정에 핵심임을 보였습니다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>왕복 탐색의 시작·끝점·복귀 응답을 구분해 제공함으로써, 복귀 시 상쇄되는 방향성 하중 신호를 손실 없이 보존합니다.</li><li>그립을 풀지 않고 하중 해제 후 재접촉과 횡방향 저항을 검사해, 단순 정체와 실제 체결 완료의 모호성을 줄였습니다.</li><li>동일한 동작 도구와 초기 정체 조건에서 피드백 정보량만 단계적으로 통제해, 어떤 관측이 교정 결정을 바꾸는지 명확히 분석했습니다.</li><li>무작위 파지 및 고정구 오프셋과 센서 노이즈가 추가된 신규 시작 조건에서도 고정 어드미턴스 제어기 대비 우수한 회복 전이를 보였습니다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 사전 중심 정렬된 정체 상태에서 시작해 자율 파지·입구 탐색·파지 미끄러짐·혼합축 오차 및 실기 로봇 검증이 빠져 있습니다.</li><li>저자 보고: 능동 검증 후속 실험에서 실패 사례의 판정 기록이 없어 위양성률·정밀도 평가와 검사 도중 삽입 완료 여부의 분리가 불가합니다.</li><li>저자 보고: 동일한 방향성 탐색 측정치를 쓰는 결정론적 규칙으로도 회복이 가능할 수 있어, 언어 모델의 필수성은 입증되지 않았습니다.</li><li>해석: 단일 모델(GPT-6 Astra)을 시뮬레이션 정지 조건에서만 평가해, 타 모델 일반화와 실시간 지연 영향은 확인되지 않았습니다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">로봇 정책 하네스·평가</span></div><div class="f"><span class="lbl">데이터셋</span><span>MuJoCo 기반 FINEST 시뮬레이션 환경의 Franka Panda 로봇을 활용한 USB-A, USB Type-C, two-prong plug 부분 삽입 정체 회복 및 체결 검증 과제</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">GPT-6 Astra (InsertHarness)</span><span class="cmp">ForceHarness (adapted)</span><span class="cmp">Contact Harness (adapted)</span><span class="cmp">Tuned fixed admittance</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.49914" data-group="Harness/benchmark">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.49914" target="_blank" rel="noopener">Auto-Adapter: Physics-in-the-Loop Robot Driver Synthesis for Embodied LLM Agents</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 70 · 프록시 추정">완성도 70</span><span class="badge conf">🎓 EMNLP</span></div>
+        <div class="meta"><span class="id">2612.49914</span> · 2026-12-31 · <a href="https://arxiv.org/abs/2612.49914" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">Auto-Adapter는 로봇의 MJCF/URDF 명세를 읽어 물리 시뮬레이터 상태 피드백으로 Python 제어 드라이버를 자동 합성·검증하는 LLM 에이전트 파이프라인이다. 기존 에이전트 프레임워크가 수작업으로 전제하던 로봇 도구 API 계층을 LLM이 직접 생성하고, 하위 에이전트가 이를 호출해 과제를 수행하도록 설계했다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>Study·Generate·Validate·Export·Demo로 이어지는 파이프라인에서 MuJoCo 물리 상태를 검증 신호로 활용해, 로봇별 수작업 없이 재사용 가능한 드라이버를 합성하는 방법을 제안했다. 아울러 AutoAdapter-Bench를 공개해 여러 벤더의 LLM을 대상으로 합성 API 활용 능력과 드라이버 자가 합성 능력 간의 차이를 체계적으로 평가했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>텍스트 로그 대신 MuJoCo 관절·포즈·접촉 등 물리 상태로 드라이버를 검증해 LLM의 허위 완료 보고를 차단한다.</li><li>단일 프롬프트 파이프라인과 하드코딩 금지 린트로 매니퓰레이터, 사족보행, 드론, 휴머노이드까지 폭넓은 형태에 적용된다.</li><li>합성된 API 위에서 추가 학습 없이 새 기술로 일반화하며, API 활용과 합성 능력을 분리해 평가한 벤치마크를 제공한다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 모든 합성·검증이 MuJoCo 시뮬레이션과 특권 상태 관측에 한정되어 실제 로봇 전이와 RGB 기반 인식은 미해결이다.</li><li>저자 보고: 제어기 계열을 프롬프트로 사전 지정하며, 잉여 자유도 로봇팔의 IK 정밀도와 이족 동적 보행 합성에는 한계가 있다.</li><li>저자 보고: 초기 온보딩 검증이 일부 보행 동작에 관대했고, 강화학습 베이스라인도 충분히 튜닝되지 않은 표준 설정이다.</li><li>해석: 일부 평가가 사전 작성된 스켈레톤 템플릿이나 수동 패치에 의존해 완전 자율 드라이버 합성의 일반화 범위가 과대평가될 수 있다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">하네스 및 벤치마크</span></div><div class="f"><span class="lbl">데이터셋</span><span>MuJoCo 기반 AutoAdapter-Bench (SO-101, Piper, UR5e, Franka Panda, KUKA iiwa14, Unitree Go2/A1, ANYmal-C 및 확장 평가용 Skydio X2, Unitree H1)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">Code-as-Policies</span><span class="cmp">PPO</span><span class="cmp">Diffusion Policy</span><span class="cmp">OpenVLA-7B</span><span class="cmp">Claude Sonnet 4.5</span><span class="cmp">Claude Sonnet 4.6</span><span class="cmp">Claude Opus 4.8</span><span class="cmp">Claude Haiku 4.5</span><span class="cmp">Nova Pro</span><span class="cmp">DeepSeek V3.2</span><span class="cmp">Ministral 8B</span><span class="cmp">Qwen3 32B</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.49881" data-group="Harness/benchmark">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.49881" target="_blank" rel="noopener">Who Gets to Interrupt? A Measured-Latency Diagnostic Study of Simulated Audio-Visual Manipulation</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.49881</span> · 2026-12-31 · <a href="https://arxiv.org/abs/2612.49881" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">MidMotion은 ManiSkill3 시뮬레이션 환경에서 실측 GPU 추론 지연을 로봇 명령 반영 시점에 직접 부과해 오디오-비주얼 조작 중 중도 개입을 평가하는 진단 하네스다. 이 연구는 Gemma-4 E4B 기반 네이티브 오디오-비주얼 정책과 모듈형 음성 분리 파이프라인이 단일·다중 화자 발화 및 비음성 박수 개입에서 서로 반대 영역의 실패 양상을 보임을 규명한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>측정된 동기 GPU 추론 지연을 pose servo 명령 가용성에 반영하는 이벤트 게이팅 폐루프 조작 하네스를 구축하고, 오프라인 화자 앵커 스왑 반사실적 프로브 및 실제 녹음 오디오(LibriSpeech, ESC-50) 대조군과 결합했다. 이를 통해 네이티브 정책과 모듈형 파이프라인의 성능 우위가 화자 구성과 비음성 충격음 조건에 따라 역전되는 경계를 체계적으로 분해했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>실측 GPU 추론 지연을 제어 루프 명령 반영 시점에 직접 반영해 지연과 마감 시간의 상호작용을 현실적으로 평가했다.</li><li>체크포인트·임계값·분할을 사전 동결한 단회 블라인드 평가와 사전 등록된 짝지은 통계 검정으로 엄밀성을 높였다.</li><li>오프라인 반사실적 앵커 스왑과 실제 녹음 충격음 대조군을 결합해 집계 성공률이 가리는 화자 결합 및 오작동 원인을 규명했다.</li><li>모든 프로토콜 이탈과 무효화 실험, 연산량 내역을 투명하게 공개하고 재현성 검증 스크립트를 제공했다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 단일 시드와 Gemma-4 E4B 단일 모델군 및 ManiSkill3 시뮬레이션에 국한되어 실물 로봇 검증이 없다.</li><li>저자 보고: 네이티브 정책은 비겹침 오디오만 학습한 반면 모듈형은 사전학습 음성 전문 모델을 써 학습 조건이 비대칭적이다.</li><li>저자 보고: Suite 3A에서 GPU-1 지연 드리프트 중단 규정이 미준수되었고 실제 박수·화자 쌍 표본 수가 적다.</li><li>해석: 세 가지 색상 큐브 집기 단일 과업에 한정되어 다단계 복합 조작이나 실제 환경 소음으로의 일반화는 미검증 상태다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">하네스·벤치마크·평가</span></div><div class="f"><span class="lbl">데이터셋</span><span>ManiSkill3 (Franka Panda 3색 큐브 조작: STATIC_BLIND, DEV_AV_V5, BLIND_TEST_AV_V5), Kokoro-82M TTS, Stage 1.5 반사실적 트윈 프로브, LibriSpeech test-clean 및 ESC-50 (REAL_HUMAN_OOD Suite 3A·3B)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">SFT-V2 (Gemma-4 E4B)</span><span class="cmp">GRPO-V4 (Gemma-4 E4B)</span><span class="cmp">MOD-CAS</span><span class="cmp">MOD-SEP</span><span class="cmp">MOD-SEP-FB</span><span class="cmp">MOD-SEP-ORC</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.49828" data-group="Code as policy">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.49828" target="_blank" rel="noopener">Read, Act, Check: A Code-Writing Robot Agent with Task Knowledge from Human Demonstrations</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 56 · 프록시 추정">완성도 56</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.49828</span> · 2026-12-31 · <a href="https://arxiv.org/abs/2612.49828" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">TermiAgent-RSI는 인간 원격조작 시연을 텍스트 지식 베이스로 증류해 활용하는 코드 작성 로봇 에이전트다. 학습된 정책이나 시뮬레이터 내 시행착오 없이도 RoboCasa365에서 시연이 없는 unseen 과제까지 높은 신뢰도로 해결한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>사전 학습 시연의 핵심 순간을 텍스트 노트로 변환해 지시문 기반 BM25 검색으로 재사용하는 Read, 과제 비의존적 신체화 사전 지식과 관절 조작 프리미티브 turn_part를 제공하는 Act, 고유수용성 신호로 이상 시 코드를 중단·재계획하는 Check 구조를 제안했다. 이를 통해 파라미터 학습이나 과제별 맞춤 코드 없이 컬러 이미지 입력만으로 RoboCasa365 리더보드 최고 성능을 달성했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>시뮬레이터 롤아웃이나 수동 편집 없이 인간 시연만으로 일반화 가능한 텍스트 지식을 자동 구축한다.</li><li>지시문 기반 검색으로 시연이 전혀 없는 unseen 과제에도 유사 과제의 노하우를 효과적으로 전이한다.</li><li>고유수용성 기반 Check 모듈이 미끄러짐이나 막힘 시 코드를 즉시 중단해 시각 확인 후 복구하게 한다.</li><li>시뮬레이터의 깊이·분할 정답 대신 컬러 이미지와 FoundationStereo, SAM 3만 사용한다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 실제 로봇 실험은 수행되지 않았으며 시뮬레이션 환경인 RoboCasa365에서만 평가되었다.</li><li>저자 보고: 지식 베이스가 평가 중 고정되어 로봇 자체 경험으로 개선하는 RSI 루프는 아직 미구현이다.</li><li>저자 보고: 잔여 실패 사례의 상당수가 예산 소진으로 끝나며 사전 계획용 world model이 빠져 있다.</li><li>해석: 고추론 LLM 반복 호출로 에피소드 실행 시간이 길고 모듈 절제 실험 규모가 소수 시드에 그친다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">코드 기반 제어 (Code as Policy)</span></div><div class="f"><span class="lbl">데이터셋</span><span>RoboCasa365 (RoboCasa 1.0.1 / MuJoCo 기반 PandaOmron 주방 조작 벤치마크) 및 pretrain_human300 인간 원격조작 시연 데이터셋</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">TermiAgent-RSI (gpt-6.3-astra)</span><span class="cmp">TermiAgent-RSI (no notes)</span><span class="cmp">TermiAgent-RSI (own page removed)</span><span class="cmp">TermiAgent-RSI (without Check &amp; contact guidance)</span><span class="cmp">TermiAgent-RSI (without turn_part)</span></span></div></details>
+      </div>
+    </article>
+  </section>
   <section>
     <h2 class="date">2027-01-01 추가 · 6편</h2>
     <article class="card" id="p-2612.47702" data-group="Self-improvement">
@@ -2690,7 +2792,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <details>
-    <summary class="date">⏳ 요약 전 후보 (2027-01-01 수집 · 169편)</summary>
+    <summary class="date">⏳ 요약 전 후보 (2027-01-01 수집 · 159편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.24235" target="_blank" rel="noopener">ARISE: Rehearsing Robot Actions with a Self-Evolving Stage-Structured Skill Tree</a></h3>
@@ -3893,86 +3995,6 @@ article.dd{padding:22px 18px}
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.50262" target="_blank" rel="noopener">ZYT-MoBoT-0.5: A Generalist Robot Mobility System</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.50262</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Recent advances in vision-language models have driven substantial progress in embodied navigation, particularly in instruction following and object search. However, specialized navigation models still struggle to interpr…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.50100" target="_blank" rel="noopener">DexTactile-Harness: Visuotactile In-Context Learning for Dexterous Manipulation</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.50100</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Visual demonstrations show how a robot hand moves, but the fingers often obscure where they touch an object. Tactile feedback reveals changes in contact, yet their meaning depends on the task stage. A drop in fingertip f…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.50057" target="_blank" rel="noopener">RoboLesson: Closing the Learning Loop for Robot-Use Agents via Adaptive Curricula</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.50057</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Improving the end-to-end task performance of robot-use agents requires scalable ways to learn from interactions. Simulation provides repeatable task execution and verifiable outcomes, so agents can expose weaknesses and …</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.50021" target="_blank" rel="noopener">StickRUA: From Mind to Humanoid Motion with Stick Figures</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.50021</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Robot-use agents bring pretrained reasoning to embodied tasks, yet directing the whole body of a humanoid remains challenging. Task-level commands leave the coordination of body parts underspecified, while joint control …</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.49995" target="_blank" rel="noopener">MemoWrist: Spatial Memory for Real-Time Robot Manipulation with a Single Wrist Camera</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.49995</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Most vision-language-action (VLA) policies rely on external cameras for broad scene coverage, which assumes a fixed setup and limits deployment in unfamiliar and unstructured environments. While a single wrist camera rem…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.49932" target="_blank" rel="noopener">InsertHarness: Active Contact Sensing and Seating Verification for Peg-in-Hole Assembly with a Frozen Robot-Use Agent</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.49932</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — A peg that stops advancing may be wedged against a wall or fully seated. We present InsertHarness, a tool interface that lets a frozen vision--language agent test which way to move and whether to stop. For recovery, the …</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.49914" target="_blank" rel="noopener">Auto-Adapter: Physics-in-the-Loop Robot Driver Synthesis for Embodied LLM Agents</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.49914</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Deploying a tool-using LLM agent on a new robot requires a tool API: a Python driver exposing motion and perception primitives. Today that driver is hand-authored, at days to weeks of effort per robot. Frameworks such as…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.49909" target="_blank" rel="noopener">FUABench: Benchmarking LLM Agents for Direct Tokamak Plasma Control</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.49909</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Large language model (LLM)-driven agents have made rapid progress in interactive domains such as computer use and robotic control. In comparison, tokamak plasma control in nuclear fusion represents a far more challenging…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.49881" target="_blank" rel="noopener">Who Gets to Interrupt? A Measured-Latency Diagnostic Study of Simulated Audio-Visual Manipulation</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.49881</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — When a moving robot arm hears a nearby person speak or clap, inference latency consumes physical execution time under the prior command. Under this deadline pressure, native audio-visual policies and modular speech-separ…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.49828" target="_blank" rel="noopener">Read, Act, Check: A Code-Writing Robot Agent with Task Knowledge from Human Demonstrations</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.49828</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Where should a robot agent get its knowledge of a task? Code-writing language-model agents can already control a mobile manipulator without a trained policy, but the know-how they need for each task is usually written by…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.49708" target="_blank" rel="noopener">RoGE: Benchmarking Robot Adaptation in a Changing World</a></h3>
         <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
         <div class="meta"><span class="id">2612.49708</span></div>
@@ -4069,7 +4091,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2027-01-01 03:43 · WM_surveybot</footer>
+<footer>built 2027-01-02 00:26 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');
