@@ -151,8 +151,8 @@ article.dd{padding:22px 18px}
   </div>
 </div></header>
 <main>
-  <p class="sum muted health">상태 · 마지막 카드 작성 <b>2027-01-02</b> · 마지막 실행 2027-01-02 00:05 UTC · 대기 205편</p>
-  <h2 class="date">🆕 2027-01-02 추가 · 11편</h2>
+  <p class="sum muted health">상태 · 마지막 카드 작성 <b>2027-01-02</b> · 마지막 실행 2027-01-02 06:05 UTC · 대기 203편 · 마지막 실패 종류 schema</p>
+  <h2 class="date">🆕 2027-01-02 추가 · 20편</h2>
   <ul class="dd-list">
     <li><a href="topic_agentic-robotics.html#p-2612.50262">ZYT-MoBoT-0.5: A Generalist Robot Mobility System</a><div class="sum">공간 추론과 실시간 모션 제어를 결합해 장기 자율 주행을 수행하는 로봇 이동 에이전트 시스템인 MoBoT Agent System과 두 VLM(MoBoT 0.5 Flash, MoBoT 0.5 Lite)을 제안합니다. 모빌리티 에이전트는 다양한 로봇 형태에 맞춰 목표점, B-spline 궤적, 이산 행동을 직접 생성하며, 필요 시 외부 도구를 쓰는 일반 에이전트나 하위 에이전트 위임을 통해 복잡한 실세계 주행 과제를 해결합니다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.50100">DexTactile-Harness: Visuotactile In-Context Learning for Dexterous Manipulation</a><div class="sum">DexTactile-Harness는 가중치 업데이트나 제어기 수정 없이 closed-source multimodal agent가 시각·촉각 시연으로부터 in-context learning을 수행해 다지 로봇 조작을 제어하도록 돕는 프레임워크이다. 오프라인 에이전트가 시연의 접촉 패턴을 작업 단계와 연결해 task package로 정리하고, 온라인 에이전트가 이를 참고해 실시간 촉각 피드백을 해석하며 다음 action chunk를 계획한다.</div></li>
@@ -163,8 +163,17 @@ article.dd{padding:22px 18px}
     <li><a href="topic_agentic-robotics.html#p-2612.49914">Auto-Adapter: Physics-in-the-Loop Robot Driver Synthesis for Embodied LLM Agents</a><div class="sum">Auto-Adapter는 로봇의 MJCF/URDF 명세를 읽어 물리 시뮬레이터 상태 피드백으로 Python 제어 드라이버를 자동 합성·검증하는 LLM 에이전트 파이프라인이다. 기존 에이전트 프레임워크가 수작업으로 전제하던 로봇 도구 API 계층을 LLM이 직접 생성하고, 하위 에이전트가 이를 호출해 과제를 수행하도록 설계했다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.49881">Who Gets to Interrupt? A Measured-Latency Diagnostic Study of Simulated Audio-Visual Manipulation</a><div class="sum">MidMotion은 ManiSkill3 시뮬레이션 환경에서 실측 GPU 추론 지연을 로봇 명령 반영 시점에 직접 부과해 오디오-비주얼 조작 중 중도 개입을 평가하는 진단 하네스다. 이 연구는 Gemma-4 E4B 기반 네이티브 오디오-비주얼 정책과 모듈형 음성 분리 파이프라인이 단일·다중 화자 발화 및 비음성 박수 개입에서 서로 반대 영역의 실패 양상을 보임을 규명한다.</div></li>
     <li><a href="topic_agentic-robotics.html#p-2612.49828">Read, Act, Check: A Code-Writing Robot Agent with Task Knowledge from Human Demonstrations</a><div class="sum">TermiAgent-RSI는 인간 원격조작 시연을 텍스트 지식 베이스로 증류해 활용하는 코드 작성 로봇 에이전트다. 학습된 정책이나 시뮬레이터 내 시행착오 없이도 RoboCasa365에서 시연이 없는 unseen 과제까지 높은 신뢰도로 해결한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.51082">The Weight of Intelligence: How Many Experts Does a Robot Need?</a><div class="sum">대형 MoE LLM을 로봇 제어 에이전트(RUA)로 배포할 때 실제 제어에 거의 쓰이지 않는 expert를 재학습 없이 제거해 경량화하는 WoI-RUA 방법을 제안한다. 시뮬레이터 제어 과정에서 선택 빈도가 높은 expert만 남겨 성능을 거의 유지하면서도 메모리 요구량을 크게 줄여 단일 GPU 기반 로컬 로봇 구동을 가능하게 한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.51061">Evolving Physics Simulators via Next-Frame Prediction with Agent Swarms</a><div class="sum">코딩 에이전트 군집이 실제 로봇 영상의 next-frame prediction 오차를 줄이도록 MuJoCo Warp와 Newton 기반 물리 시뮬레이터 소스 코드를 직접 진화시키는 프레임워크를 제안한다. 이렇게 코드로 구축된 mechanistic world model은 비디오 월드 모델과 기존 물리 엔진을 앞설 뿐만 아니라, frontier LLM이 코드와 시뮬레이터 탐색으로 로봇을 제어해 VLA·WAM을 능가하도록 돕는다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.50975">Physical RSI Gym: An Evaluation Framework for Physical Recursive-Self-Improvement</a><div class="sum">Physical RSI Gym은 물리적 recursive self-improvement(RSI) 알고리즘과 지원 인프라를 분리해 여러 robot-use agent 방법을 고유 로직 그대로 통합 평가하는 프레임워크입니다. 단일 태스크의 향상 동역학(IG, IS, EI)과 태스크 간 능력·향상 전이 및 망각(FWT, AG, BWT)을 함께 측정해 과제별 성능 향상과 지속적 능력 축적 사이의 간극을 드러냅니다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.50728">LFO-BTG: A Symbolic Connection Approach for Decoupling Probabilistic VLM Planning and Execution via First-Principles Skills and Typed Behavior Trees</a><div class="sum">범용 VLM 에이전트의 확률적 계획·디버깅과 결정론적 실행을 typed DAG(workflow.json)로 느슨하게 결합해, 인간 시연 없이도 장기 로봇 작업을 생성하는 LFO-BTG 프레임워크를 제안합니다. Yoshikawa closure theory 기반 grasp skill과 Kuhn-Tucker 접촉 상태 전이 기반 manipulation skill 라이브러리를 GaP 런타임 위에서 조합하고, 시뮬레이션 영상 기반 폐루프 자가 디버깅으로 계획을 보완합니다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.50692">Old Ideas, New Authors: Agent-Tuned Grasp Programs Rival Learned Models</a><div class="sum">코딩 에이전트(Claude Opus 5.5)가 휴리스틱 코드 공간을 탐색해 신경망 없이 superquadric 기반 파지 프로그램 GraspProg와 형상 분해 프로그램 SuperQProg를 직접 작성·튜닝한 연구이다. 에이전트가 작성한 해석 가능한 기하학 프로그램이 시뮬레이션, 분포 외 벤치마크, 실물 로봇 파지 및 형상 분해에서 최신 학습 모델인 GraspGen, GraspGen-X, SuperFlex와 대등하거나 앞서는 성능을 보임을 입증하였다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.50307">Robometrics: Benchmarking Human Capabilities for Generalist Humanoid Robots</a><div class="sum">Robometrics는 표준화된 영유아 발달 평가(Bayley-4)를 기반으로 시뮬레이션된 Unitree G1 휴머노이드의 인지·의사소통·운동 역량을 종합 측정하는 벤치마크다. 시연 모방과 파트너 상호작용을 포함한 태스크에 부분 점수 루브릭을 적용해 실시간 agentic 휴머노이드 시스템의 세부 역량과 지연·비용 병목을 진단한다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.49708">RoGE: Benchmarking Robot Adaptation in a Changing World</a><div class="sum">RoGE는 로봇이 스스로 도달한 공유 실행 접두사(shared prefix) 이후 목표 수정과 환경 변화를 교차 적용하고 action replay로 실제 적응 필요성을 판별하는 시스템 수준 벤치마크입니다. 주요 VLA·WAM 모델과 HexaShell + GPT-6.3 Astra 에이전틱 시스템을 평가한 결과, 종단간 모델은 목표 수정과 복합 적응에 취약한 반면 에이전틱 시스템은 높은 추론 비용에도 뛰어난 적응 잠재력을 보입니다.</div></li>
+    <li><a href="topic_agentic-robotics.html#p-2612.49571">RecoverScope: Physical-State Scoped Skill Recovery for Robot-Use Agents</a><div class="sum">RecoverScope는 동결된 VLM 기반 로봇 조작 에이전트의 파지 실패를 복구하기 위해 오프라인 쌍별 리플레이로 검증된 복구 스킬 라이브러리를 구축하는 2단계 프레임워크다. 관측 가능한 4D 국소 기하와 가림·객체 위치 상태만으로 스킬 적용 범위를 정의해, 온라인 VLM 재계획 없이도 미학습 태스크와 다른 VLM 백본 및 실제 Franka Panda 로봇으로 전이한다.</div></li>
     <li><a href="topic_time-series-forecasting.html#p-2612.50264">Distill, Then Backtest: Evaluating Time Series Foundation Models on Years They May Have Seen</a><div class="sum">데이터 오염 가능성이 있는 pretrained time series foundation model은 출시 이후의 짧은 청정 구간만으로 장기 성능을 정확히 평가하기 어렵습니다. 이 논문은 청정 구간과 역시간 과거 문맥의 모델 예측을 증류한 student를 장기 백테스트하고 잔차 격차를 보정하는 Distill, then backtest 평가 방법을 제안합니다.</div></li>
     <li><a href="topic_time-series-forecasting.html#p-2612.50186">Heuristic Learning for Time Series Forecasting: Beating Neural Forecasters with Code and Common Sense</a><div class="sum">HeurTS는 LLM이 시계열 데이터의 과거 패턴과 도메인 상식을 학습 가중치 없는 실행 코드로 작성해 CPU에서 독립 예측하는 프레임워크다. LLM의 초기 오류 분석에서 도출한 일반 관찰 규칙, 계절·특수일 almanac, 데이터셋별 맞춤형 프로그램을 결합해 기존 신경망 및 사전학습 모델보다 높은 예측 정확도를 달성하고 기존 모델의 예측까지 보정한다.</div></li>
+    <li><a href="topic_time-series-forecasting.html#p-2612.50098">Balancing Accuracy and Efficiency in Time Series Foundation Model Selection</a><div class="sum">CATS는 후보 시계열 파운데이션 모델을 실행하기 전에 시계열 특성만으로 실행할 모델을 결정하는 비용 인식 메타학습 선택기다. 신뢰도 규칙으로 단일 모델 실행과 소규모 가중 앙상블을 적응적으로 전환하고, 합성 시계열만으로 학습하는 CATS-Syn 변형도 제안한다.</div></li>
   </ul>
   <h2 class="date">🆕 2027-01-01 추가 · 7편</h2>
   <ul class="dd-list">
@@ -196,8 +205,8 @@ article.dd{padding:22px 18px}
   </ul>
   <h2 class="date">🔎 수집 중인 주제</h2>
   <ul class="dd-list">
-    <li><a href="topic_agentic-robotics.html"><b>Agentic Robotics</b></a> <span class="muted">· 카드 234장 · 최신 2026-12-31 · 대기 167편 · 주제 요약 2027-01-02</span><div class="src">LLM·VLM·코딩 에이전트가 하네스로 로봇을 제어하는 연구 — 직접 명령, 코드, 스킬/도구, 정책 감독, 기억·자기개선, 벤치마크</div></li>
-    <li><a href="topic_time-series-forecasting.html"><b>시계열 예측</b></a> <span class="muted">· 카드 25장 · 최신 2026-12-31 · 대기 47편 · 주제 요약 2027-01-01</span><div class="src">시계열 foundation model · LLM/에이전트 예측 · 확률 예측 · 예측 모델의 강화학습·후학습 · 벤치마크</div></li>
+    <li><a href="topic_agentic-robotics.html"><b>Agentic Robotics</b></a> <span class="muted">· 카드 242장 · 최신 2026-12-31 · 대기 158편 · 주제 요약 2027-01-02</span><div class="src">LLM·VLM·코딩 에이전트가 하네스로 로봇을 제어하는 연구 — 직접 명령, 코드, 스킬/도구, 정책 감독, 기억·자기개선, 벤치마크</div></li>
+    <li><a href="topic_time-series-forecasting.html"><b>시계열 예측</b></a> <span class="muted">· 카드 26장 · 최신 2026-12-31 · 대기 45편 · 주제 요약 2027-01-01</span><div class="src">시계열 foundation model · LLM/에이전트 예측 · 확률 예측 · 예측 모델의 강화학습·후학습 · 벤치마크</div></li>
   </ul>
   <h2 class="date">🗄 레거시 (수집 중단)</h2>
   <ul class="dd-list">
@@ -205,7 +214,7 @@ article.dd{padding:22px 18px}
   </ul>
   <p class="sum"><a class="btn primary" href="request.html">＋ 주제 추가·상태 변경 요청</a> <span class="muted">요청은 수집 PC가 몇 분 안에 처리합니다 (본인 토큰 필요).</span></p>
 </main>
-<footer>built 2027-01-02 03:17 · WM_surveybot</footer>
+<footer>built 2027-01-02 06:19 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');

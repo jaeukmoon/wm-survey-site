@@ -141,11 +141,11 @@ article.dd{padding:22px 18px}
   <div class="nav"><a class="btn ghost on" aria-current=page data-tab="cards" href="topic_time-series-forecasting.html">논문 카드</a><a class="btn ghost" data-tab="rank" href="topic_time-series-forecasting_rankings.html#rank">모델 순위</a><a class="btn ghost" data-tab="papers" href="topic_time-series-forecasting_rankings.html#papers">논문 성적</a><a class="btn ghost" data-tab="data" href="topic_time-series-forecasting_rankings.html#data">학습 데이터</a></div>
 </div></header>
 <main>
-  <p class="sum">🧭 <a href="topic_time-series-forecasting_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2027-01-01 기준 · 카드 23장 · 이후 추가 2장</span></p>
+  <p class="sum">🧭 <a href="topic_time-series-forecasting_summary.html"><b>주제 요약 보기</b></a> <span class="muted">· 2027-01-01 기준 · 카드 23장 · 이후 추가 3장</span></p>
   <h2 class="date">📚 전체 카드</h2>
-  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">25</span></button><button class="chip" data-g="Foundation model" onclick="filterGroup(this.dataset.g,this)">Foundation model<span class="n">7</span></button><button class="chip" data-g="LLM·에이전트" onclick="filterGroup(this.dataset.g,this)">LLM·에이전트<span class="n">3</span></button><button class="chip" data-g="확률 예측" onclick="filterGroup(this.dataset.g,this)">확률 예측<span class="n">2</span></button><button class="chip" data-g="모델 구조" onclick="filterGroup(this.dataset.g,this)">모델 구조<span class="n">4</span></button><button class="chip" data-g="RL·후학습" onclick="filterGroup(this.dataset.g,this)">RL·후학습<span class="n">4</span></button><button class="chip" data-g="벤치마크·분석" onclick="filterGroup(this.dataset.g,this)">벤치마크·분석<span class="n">5</span></button></div>
+  <div class="chips"><button class="chip on" onclick="filterGroup('ALL',this)">전체<span class="n">26</span></button><button class="chip" data-g="Foundation model" onclick="filterGroup(this.dataset.g,this)">Foundation model<span class="n">7</span></button><button class="chip" data-g="LLM·에이전트" onclick="filterGroup(this.dataset.g,this)">LLM·에이전트<span class="n">3</span></button><button class="chip" data-g="확률 예측" onclick="filterGroup(this.dataset.g,this)">확률 예측<span class="n">2</span></button><button class="chip" data-g="모델 구조" onclick="filterGroup(this.dataset.g,this)">모델 구조<span class="n">4</span></button><button class="chip" data-g="RL·후학습" onclick="filterGroup(this.dataset.g,this)">RL·후학습<span class="n">4</span></button><button class="chip" data-g="벤치마크·분석" onclick="filterGroup(this.dataset.g,this)">벤치마크·분석<span class="n">5</span></button><button class="chip" data-g="기타" onclick="filterGroup(this.dataset.g,this)">기타<span class="n">1</span></button></div>
   <section>
-    <h2 class="date">2027-01-02 추가 · 2편</h2>
+    <h2 class="date">2027-01-02 추가 · 3편</h2>
     <article class="card" id="p-2612.50264" data-group="벤치마크·분석">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.50264" target="_blank" rel="noopener">Distill, Then Backtest: Evaluating Time Series Foundation Models on Years They May Have Seen</a></h3>
@@ -166,6 +166,17 @@ article.dd{padding:22px 18px}
       </div>
       <div class="R">
         <p class="sum">HeurTS는 LLM이 시계열 데이터의 과거 패턴과 도메인 상식을 학습 가중치 없는 실행 코드로 작성해 CPU에서 독립 예측하는 프레임워크다. LLM의 초기 오류 분석에서 도출한 일반 관찰 규칙, 계절·특수일 almanac, 데이터셋별 맞춤형 프로그램을 결합해 기존 신경망 및 사전학습 모델보다 높은 예측 정확도를 달성하고 기존 모델의 예측까지 보정한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>신경망 가중치 학습 대신 LLM 기반 휴리스틱 프로그램 합성만으로 시계열 예측 모델을 구축하는 패러다임을 제시했다. 반복 리플레이 피드백으로 작성된 일반 프로그램(HeurTS-General)과 맞춤형 프로그램(HeurTS-Tailored)이 지식 컷오프 이후 데이터에서도 주요 사전학습 모델과 대등하거나 우수한 성능을 보이며, 플러그인 보정기로 활용 가능함을 입증했다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>학습된 가중치 없이 CPU에서 독립 실행되는 소스 코드만으로 표준 및 컷오프 이후 데이터에서 강력한 예측 성능을 달성한다.</li><li>예측 규칙이 사람이 읽을 수 있는 코드로 표현되어 구성 요소별 기여도 분해와 도메인 전문가의 직접 검증·수정이 가능하다.</li><li>맞춤형 프로그램이 기존 사전학습 모델의 출력을 감싸 보정하는 구조로 Chronos 계열 등 모든 평가 모델의 정확도를 높인다.</li><li>LLM 지식 컷오프 이후 수집된 공개 시계열과 재현·암기 검증으로 데이터 오염 가능성을 체계적으로 점검했다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 서버 모니터링처럼 사람이 설명하기 어려운 비정형 시계열에서는 HeurTS-Tailored의 이점이 제한적이다.</li><li>저자 보고: 생성된 규칙이 틀리거나 시간이 지나 노후화될 수 있어 정기적인 사람 검토와 최신 데이터 검증이 필요하다.</li><li>해석: 데이터셋마다 두 개의 대형 LLM으로 맞춤형 코드를 생성해야 해 다수의 시계열을 자동 운영할 때 초기 구축 비용이 크다.</li><li>해석: 단변량 예측 중심이라 변수 간 상관관계가 핵심인 다변량 환경에서는 Chronos-3 Large 같은 대형 모델 대비 한계가 있다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catknown">LLM·에이전트</span></div><div class="f"><span class="lbl">데이터셋</span><span>장기 예측 표준 데이터셋(ETTh1, ETTh2, ETTm1, ETTm2, Weather, ECL, Traffic, PEMS03, PEMS04, PEMS07, PEMS08), 추가 전력·클라우드 데이터셋, GIFT-Eval, 지식 컷오프 이후 공개 시계열 소스</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">FreTS</span><span class="cmp">DLinear</span><span class="cmp">iTransformer</span><span class="cmp">FilterNet</span><span class="cmp">TQNet</span><span class="cmp">MixLinear</span><span class="cmp">FreqCycle</span><span class="cmp">SparseTSF</span><span class="cmp">CycleNet</span><span class="cmp">PatchTST</span><span class="cmp">PhaseFormer</span><span class="cmp">FITS</span><span class="cmp">AsyTO</span><span class="cmp">Chronos-2</span><span class="cmp">Chronos-Bolt Base</span><span class="cmp">Chronos-3 Tiny</span><span class="cmp">Chronos-3 Large</span><span class="cmp">TiRex-2</span><span class="cmp">Toto 2.0</span><span class="cmp">FLAIR</span><span class="cmp">Moirai 2 Small</span><span class="cmp">TTM-R3</span><span class="cmp">TinyCast</span><span class="cmp">TimeH2O Tiny</span><span class="cmp">PDM-Pico</span><span class="cmp">PDM-Nano</span></span></div></details>
+      </div>
+    </article>
+    <article class="card" id="p-2612.50098" data-group="기타">
+      <div class="L">
+        <h3><a href="https://arxiv.org/abs/2612.50098" target="_blank" rel="noopener">Balancing Accuracy and Efficiency in Time Series Foundation Model Selection</a></h3>
+        <div class="badges"><span class="badge rig" title="모델이 작성한 카드입니다. 원문 대조 검토 전.">검토 전 · gemini-4-neon-high</span><span class="badge rig" title="완성도(rigor) 60 · 프록시 추정">완성도 60</span><span class="badge arxiv">📄 arXiv</span></div>
+        <div class="meta"><span class="id">2612.50098</span> · 2026-12-31 · <a href="https://arxiv.org/abs/2612.50098" target="_blank" rel="noopener">arXiv</a></div>
+        
+      </div>
+      <div class="R">
+        <p class="sum">CATS는 후보 시계열 파운데이션 모델을 실행하기 전에 시계열 특성만으로 실행할 모델을 결정하는 비용 인식 메타학습 선택기다. 신뢰도 규칙으로 단일 모델 실행과 소규모 가중 앙상블을 적응적으로 전환하고, 합성 시계열만으로 학습하는 CATS-Syn 변형도 제안한다.</p><details class="more" open><summary>자세히</summary><div class="f"><span class="lbl">기여</span><span>계산 시간 대비 기여도가 낮은 시계열 특성을 단계적으로 제거하는 비용 인식 특성 선택과 XGBoost 확률 기반 신뢰도 규칙을 결합해 추론 비용을 크게 줄이면서도 경쟁 선택기 수준의 예측 정확도를 달성한다. 또한 표적 데이터 없이 합성 시계열만으로 선택기를 학습하는 CATS-Syn을 통해 신규 데이터셋마다 반복되는 선택기 학습 비용을 없앨 수 있음을 검증한다.</span></div><div class="f"><span class="lbl">강점</span><ul class="pm plus"><li>후보 모델을 실행하기 전에 시계열 특성만으로 실행 대상을 결정해 추론 지연과 연산량을 크게 줄인다.</li><li>비용 인식 특성 제거로 특성 추출 오버헤드를 대폭 낮추면서도 GIFT-Eval 예측 정확도를 유지한다.</li><li>신뢰도 기반 적응적 블렌딩으로 단일 모델과 전체 앙상블 대비 GIFT-Eval·fev-bench에서 우수한 균형을 보인다.</li><li>CATS-Syn은 표적 데이터 없이 합성 시계열만으로 학습해 반복 학습 비용을 없애고 TimeRouter에 필적하는 성능을 낸다.</li></ul></div><div class="f"><span class="lbl">약점</span><ul class="pm minus"><li>저자 보고: 단일 후보 모델 풀에서만 검증되었으며 다변량 시계열과 공변량은 무시하고 단변량으로 처리했다.</li><li>저자 보고: CATS-Syn은 합성 데이터 샘플에 따라 성능 편차가 크며 특성 선택은 GIFT-Eval 검증셋에 의존한다.</li><li>저자 보고: 다중 비교 보정 없이 유의성 검정을 수행했고 일부 후보 모델의 GIFT-Eval 데이터 노출 가능성을 배제하지 못했다.</li><li>해석: 선택기 라벨이 후보별 추론 시간이나 CRPS 대신 MASE만 반영해 모델 간 속도 차이를 라우팅에 직접 최적화하지 못한다.</li></ul></div><div class="f"><span class="lbl">분류</span><span class="catv catnew">파운데이션 모델 선택</span></div><div class="f"><span class="lbl">데이터셋</span><span>GIFT-Eval, fev-bench (CATS-Syn 학습에는 합성 시계열 사용)</span></div><div class="f"><span class="lbl">비교모델</span><span class="cmps"><span class="cmp">TimeRouter</span><span class="cmp">TSOrchestra</span><span class="cmp">FairAMO</span><span class="cmp">Chronos-2</span><span class="cmp">PatchTST-FM</span><span class="cmp">Sundial</span><span class="cmp">FlowState</span></span></div></details>
       </div>
     </article>
   </section>
@@ -447,7 +458,7 @@ article.dd{padding:22px 18px}
     </article>
   </section>
   <details>
-    <summary class="date">⏳ 요약 전 후보 (2027-01-02 수집 · 47편)</summary>
+    <summary class="date">⏳ 요약 전 후보 (2027-01-02 수집 · 45편)</summary>
     <article class="card pending" data-group="pending">
       <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.38200" target="_blank" rel="noopener">Causal Zero-Shot State Estimation for Irregular Multivariate Time Series</a></h3>
@@ -786,14 +797,6 @@ article.dd{padding:22px 18px}
     </article>
     <article class="card pending" data-group="pending">
       <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.50098" target="_blank" rel="noopener">Balancing Accuracy and Efficiency in Time Series Foundation Model Selection</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.50098</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Time-series foundation models can produce accurate zero-shot forecasts, yet no individual model is best for all series. Approaches that choose or average the predictions of multiple such models yield even more accurate f…</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
         <h3><a href="https://arxiv.org/abs/2612.49998" target="_blank" rel="noopener">FuExoMLP: Lightweight state-conditioned mapping of future covariates for time series forecasting</a></h3>
         <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
         <div class="meta"><span class="id">2612.49998</span></div>
@@ -815,14 +818,6 @@ article.dd{padding:22px 18px}
         <div class="meta"><span class="id">2612.42560</span></div>
       </div>
       <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Artificial Intelligence (AI) has advanced rapidly in reasoning and scientific simulation, yet modeling population-scale crises without distortion or extreme compute remains a core challenge. Existing societal simulators …</p></div>
-    </article>
-    <article class="card pending" data-group="pending">
-      <div class="L">
-        <h3><a href="https://arxiv.org/abs/2612.50713" target="_blank" rel="noopener">TimesFM-Picker: Seismic Phase Picking With a General-Purpose Time-Series Foundation Model</a></h3>
-        <div class="badges"><span class="badge arxiv">📄 arXiv</span></div>
-        <div class="meta"><span class="id">2612.50713</span></div>
-      </div>
-      <div class="R"><p class="sum muted">⏳ 요약 전 후보 — Deep-learning phase pickers are typically trained from scratch on large labeled seismogram archives and often lose accuracy in new regions. We test whether a general-purpose time-series foundation model, pretrained witho…</p></div>
     </article>
   </details>
   <script>
@@ -850,7 +845,7 @@ function filterGroup(g, btn){
 }
 </script>
 </main>
-<footer>built 2027-01-02 03:17 · WM_surveybot</footer>
+<footer>built 2027-01-02 06:19 · WM_surveybot</footer>
 <script>
 async function runUpdate(){
   const st = document.getElementById('upd-status');
